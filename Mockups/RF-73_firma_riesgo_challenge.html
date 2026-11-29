@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-73 · Firma y riesgo base en Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:#070d18;color:#c7d4e8;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+h1{font-size:15px;margin:0 0 4px;color:#e8f0fb;font-weight:600}
+.sub{font-size:12px;color:#6b7c96;margin:0 0 26px}
+.lbl{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5d6e88;text-transform:uppercase;margin:0 0 10px}
+.panel{background:#0d1626;border:1px solid #1b2942;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.panel.ko{opacity:.55}
+table{width:100%;border-collapse:collapse}
+th{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:#5d6e88;text-transform:uppercase;text-align:right;padding:0 0 9px;font-weight:400}
+th:first-child{text-align:left}
+td{padding:7px 0;text-align:right;border-top:1px solid #16233a;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+tr.win td{color:#7fd6a3}
+.q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid #2b3c56;border-radius:50%;font-size:10px;color:#6f7f99;margin-left:2px}
+.head{font-size:12px;color:#6b7c96;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid #28384f;border-radius:6px;overflow:hidden}
+.seg span{padding:2px 9px;font-size:12px;color:#6f7f99}
+.seg span.on{background:#1b2c48;color:#e8f0fb}
+.sel{background:#0b1322;color:#c7d4e8;border:1px solid #28384f;border-radius:5px;font-size:12px;padding:1px 6px}
+.inp{display:inline-block;width:52px;background:#0b1322;color:#e8f0fb;border:1px solid #28384f;border-radius:5px;font-size:12px;padding:1px 6px;text-align:right}
+.inp.mod{border-color:#c79a3c;color:#e9c27a}
+.rst{font-size:11px;color:#c79a3c}
+.new{outline:1px dashed #2f6fed;outline-offset:3px;border-radius:5px}
+.hlp{background:#0b1322;border:1px solid #1b2942;border-radius:6px;padding:9px 12px;font-size:12px;color:#8fa0bb;margin:0 0 10px}
+.foot{font-size:11px;color:#55657e;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.drop{background:#0b1322;border:1px solid #28384f;border-radius:6px;padding:6px 0;font-size:12px;width:250px;margin:6px 0 0}
+.drop div{padding:3px 12px;color:#8fa0bb}
+.drop div.on{background:#1b2c48;color:#e8f0fb}
+.drop .g{font-size:10px;color:#55657e;letter-spacing:.08em;text-transform:uppercase;padding-top:6px}
+.note{background:#0b1322;border-left:2px solid #2f6fed;padding:11px 14px;font-size:12px;color:#8fa0bb;border-radius:0 6px 6px 0;margin-top:14px}
+.note b{color:#c7d4e8;font-weight:600}
+.ej{color:#c79a3c}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style></head><body>
+
+<h1>RF-73 · Risk engine → Challenge: firma/producto y riesgo base</h1>
+<p class="sub"><b style="color:#7fd6a3">Aprobado 29/11/2026</b> con las 3 recomendaciones (una opción por versión de normas · riesgo no se recuerda · por defecto 1 % del tamaño). Dónde: la misma fila de controles de la v37 (Paralelo). Sin pantallas, filas ni columnas nuevas: el texto fijo «LucidFlex 25K · riesgo 1 % (250 $)» se cambia por los dos controles (<span style="outline:1px dashed #2f6fed;padding:0 3px">línea azul</span>). <span class="ej">Cifras de ejemplo</span>.</p>
+
+<div class="cols">
+<div>
+<p class="lbl">Ahora (v37)</p>
+<div class="panel ko">
+<div class="head">
+<span class="seg"><span class="on">Paralelo</span><span>Encadenada</span></span>
+<span class="sel">3 cuentas ▾</span>
+<span>LucidFlex 25K · riesgo 1 % (250 $) · pasa +5R · quema −4R</span><span class="q">?</span>
+</div>
+<table>
+<tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>
+<tr class="win"><td>1,5R fijo</td><td>3</td><td>2</td><td>3</td><td>60 %</td><td>17</td></tr>
+<tr><td>1R fijo</td><td>2</td><td>2</td><td>3</td><td>50 %</td><td>24</td></tr>
+<tr><td>2R fijo</td><td>2</td><td>3</td><td>3</td><td>40 %</td><td>13</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · informativa hasta el Monte Carlo (RF-48)</div>
+</div>
+<p class="foot">Normas de Lucid 25K escritas en el código (RE_CH): una firma nueva no se puede simular.</p>
+</div>
+
+<div>
+<p class="lbl">Propuesta</p>
+<div class="panel">
+<div class="head">
+<span class="seg"><span class="on">Paralelo</span><span>Encadenada</span></span>
+<span class="sel">3 cuentas ▾</span>
+<span class="sel new">Lucid 25K · 40 % ▾</span>
+<span class="new">Riesgo <span class="inp">250</span> $</span>
+<span>· pasa +5R · quema −4R</span><span class="q">?</span>
+</div>
+<table>
+<tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>
+<tr class="win"><td>1,5R fijo</td><td>3</td><td>2</td><td>3</td><td>60 %</td><td>18</td></tr>
+<tr><td>1R fijo</td><td>2</td><td>2</td><td>3</td><td>50 %</td><td>25</td></tr>
+<tr><td>2R fijo</td><td>2</td><td>3</td><td>3</td><td>40 %</td><td>13</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · informativa hasta el Monte Carlo (RF-48)</div>
+</div>
+
+<p class="lbl" style="margin-top:18px">Desplegable abierto</p>
+<div class="drop">
+<div class="g">Lucid</div>
+<div class="on">Lucid 25K · 40 %</div>
+<div>Lucid 25K · 50 %</div>
+<div>Lucid 50K</div>
+<div class="g">Otra firma (al darla de alta)</div>
+<div>Apex 50K</div>
+</div>
+<p class="foot">Sale de las fichas de cuenta (normas congeladas al comprar, RF-01). Si una firma/tamaño tiene una sola versión de normas, sin sufijo; si tiene varias, el sufijo dice solo lo que cambia. Primera opción = la compra más reciente.</p>
+
+<p class="lbl" style="margin-top:18px">Riesgo cambiado (prueba de sensibilidad)</p>
+<div class="panel">
+<div class="head">
+<span class="seg"><span class="on">Paralelo</span><span>Encadenada</span></span>
+<span class="sel">3 cuentas ▾</span>
+<span class="sel">Lucid 25K · 40 % ▾</span>
+<span>Riesgo <span class="inp mod">200</span> $ <span class="rst">↺</span></span>
+<span>· pasa +6,25R · quema −5R</span><span class="q">?</span>
+</div>
+<div class="foot" style="margin-top:0">Prueba con 200 $ · no cambia la vigente</div>
+</div>
+
+<p class="lbl" style="margin-top:18px">«?» (texto nuevo)</p>
+<div class="hlp">Simula <b>3 challenges a la vez</b> con las normas de la ficha elegida: objetivo, MLL trailing EOD (con su bloqueo) y consistencia. Riesgo fijo por trade; por defecto el 1 % de la cuenta. Rotación: TP o BE se queda, SL pasa el turno. Consistencia: si el margen del día es ≥ 0,4 % de la cuenta se corta ahí; si es menor, esa cuenta no opera hoy. Cambiar el riesgo es solo para probar: la vigente no cambia. «Encadenada» = simulación antigua (Lucid 25K, regla v7), solo para comparar.</div>
+</div>
+</div>
+
+<div class="note"><b>Decisión 1 · misma firma y tamaño con normas distintas</b> (ya pasa: tus challenges Lucid 25K tienen 50 % y las 3 últimas 40 %).<br>
+<b>Aprobado:</b> una opción por cada versión de normas, la más reciente primero y elegida por defecto. Así simulas lo que compras hoy y puedes comparar con la versión vieja sin tocar nada. Usa la misma función que ya copia normas al dar de alta (<i>ultimaCompra</i>), así que no inventa lógica nueva.<br>
+Alternativa más simple: solo la más reciente (pierdes la comparación 40 % vs 50 %).</div>
+
+<div class="note"><b>Decisión 2 · ¿se recuerda el riesgo base?</b><br>
+<b>Aprobado: no.</b> Al recargar vuelve a 1 % de la cuenta. Si se recordara 200 $, dentro de una semana mirarías el ranking creyendo que es el normal. Mientras esté cambiado, el campo se pone en ámbar con «↺» y debajo «Prueba con X $ · no cambia la vigente». La firma sí se recuerda (como ya pasa con el nº de cuentas).</div>
+
+<div class="note"><b>Decisión 3 · valor por defecto del riesgo</b><br>
+Pediste 250 $. Aprobado: <b>1 % del tamaño</b> (250 $ en 25K, 500 $ en 50K), porque si eliges una 50K con 250 $ fijos la simulación sale al 0,5 % y no coincide con tu regla (1R = 1 %). En 25K da exactamente lo mismo. Si prefieres 250 $ fijos, se deja así.</div>
+
+<div class="note"><b>Fuera de alcance</b> (para no alargar): «Encadenada» se queda como está (Lucid 25K + regla v7 + tope 600 $/día, que no está en la ficha). El simulador solo modela MLL <b>trailing EOD</b>: si una firma tiene otro tipo de DD, su opción aparece en gris con «DD no simulado» en el «?».</div>
+
+</body></html>
