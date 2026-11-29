@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-47 · Motor de Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:#070d18;color:#c7d4e8;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+h1{font-size:15px;margin:0 0 4px;color:#e8f0fb;font-weight:600}
+.sub{font-size:12px;color:#6b7c96;margin:0 0 26px}
+.lbl{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5d6e88;text-transform:uppercase;margin:0 0 10px}
+.panel{background:#0d1626;border:1px solid #1b2942;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.panel.ko{opacity:.55}
+table{width:100%;border-collapse:collapse}
+th{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:#5d6e88;text-transform:uppercase;text-align:right;padding:0 0 9px;font-weight:400}
+th:first-child{text-align:left}
+td{padding:7px 0;text-align:right;border-top:1px solid #16233a;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+tr.win td{color:#7fd6a3}
+tr.est td{color:#5a6a82}
+.n{color:#55657e;font-size:12px}
+.tag{font-size:10px;color:#6f7f99;border:1px solid #28384f;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:1px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid #2b3c56;border-radius:50%;font-size:10px;color:#6f7f99;margin-left:7px;vertical-align:1px}
+.head{font-size:12px;color:#6b7c96;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid #28384f;border-radius:6px;overflow:hidden}
+.seg span{padding:2px 9px;font-size:12px;color:#6f7f99}
+.seg span.on{background:#1b2c48;color:#e8f0fb}
+select{background:#0b1322;color:#c7d4e8;border:1px solid #28384f;border-radius:5px;font-size:12px;padding:1px 4px}
+.hlp{background:#0b1322;border:1px solid #1b2942;border-radius:6px;padding:9px 12px;font-size:12px;color:#8fa0bb;margin:0 0 10px}
+.foot{font-size:11px;color:#55657e;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{background:#0b1322;border-left:2px solid #2f6fed;padding:11px 14px;font-size:12px;color:#8fa0bb;border-radius:0 6px 6px 0;margin-top:22px}
+.note b{color:#c7d4e8;font-weight:600}
+.ej{color:#c79a3c}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style></head><body>
+
+<h1>RF-47 · Risk engine → pestaña Challenge</h1>
+<p class="sub">Dónde: la misma tarjeta y la misma tabla que ya existen. Sin pantallas ni columnas nuevas. <span class="ej">Cifras de ejemplo</span>: las reales salen al programarlo.</p>
+
+<div class="cols">
+<div>
+<p class="lbl">Ahora</p>
+<div class="panel ko">
+<div class="head">LucidFlex 25K · objetivo +1.250 $ · MLL 1.000 $ · consistencia 50 % · máx. 600 $/día · R estrategia × riesgo regla v7</div>
+<table>
+<tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>
+<tr class="win"><td>1,5R fijo</td><td>2</td><td>1</td><td>1</td><td>67 %</td><td>19</td></tr>
+<tr><td>1R fijo</td><td>1</td><td>1</td><td>1</td><td>50 %</td><td>28</td></tr>
+<tr><td>2R fijo</td><td>1</td><td>2</td><td>1</td><td>33 %</td><td>14</td></tr>
+<tr><td>1,5R + BE 1R</td><td>0</td><td>2</td><td>1</td><td>0 %</td><td>—</td></tr>
+<tr><td>2R + BE 1R</td><td>0</td><td>2</td><td>1</td><td>0 %</td><td>—</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · es la ganadora · empate: menos Burned, luego menos trades</div>
+</div>
+<p class="foot">Encadena las cuentas: cada una se come rachas enteras de SL. Castiga de más a 2R y a las de BE.</p>
+</div>
+
+<div>
+<p class="lbl">Propuesta</p>
+<div class="panel">
+<div class="head">
+<span class="seg"><span class="on">Paralelo</span><span>Encadenada</span></span>
+<select><option>3 cuentas</option></select>
+<span>LucidFlex 25K · riesgo 1 % (250 $) · pasa +5R · quema −4R</span><span class="q">?</span>
+</div>
+<div class="hlp">Simula <b>3 challenges a la vez</b> con la rotación real: TP o BE se queda en la cuenta, SL pasa el turno. Riesgo fijo 250 $. Pasa con +1.250 $ y se quema al tocar el mínimo (−1.000 $ desde el mejor cierre del día, se congela en 25.100 $). Consistencia: si el TP máx. de hoy es ≥ 100 $ (0,4 %) el trade se corta ahí; si es menor, la cuenta no opera hoy y lo hace la siguiente. La cuenta que pasa o se quema la sustituye una nueva al final de la cola. Empate: menos Burned, luego más % del objetivo en las abiertas, luego menos trades. «Encadenada» = la simulación de antes, solo para comparar.</div>
+<table>
+<tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>
+<tr class="win"><td>2R fijo</td><td>2</td><td>1</td><td>3</td><td>67 %</td><td>15</td></tr>
+<tr><td>1,5R fijo</td><td>2</td><td>1</td><td>3</td><td>67 %</td><td>18</td></tr>
+<tr><td>1R fijo</td><td>1</td><td>1</td><td>3</td><td>50 %</td><td>26</td></tr>
+<tr><td>2R + BE 1R</td><td>1</td><td>1</td><td>3</td><td>50 %</td><td>17</td></tr>
+<tr><td>1,5R + BE 1R</td><td>1</td><td>2</td><td>3</td><td>33 %</td><td>20</td></tr>
+<tr class="est"><td>Target liq. + BE 1R <span class="tag">en estudio</span></td><td>0</td><td>0</td><td>3</td><td>—</td><td>—</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · la ganadora supera por 0 pp (&lt; 5) → se mantiene · informativo hasta el Monte Carlo</div>
+<div class="foot">50 trades reales · comisión media −0,01R/trade descontada</div>
+</div>
+<p class="foot" style="color:#5d7a5f">Con «Encadenada» la tabla vuelve a ser la de hoy (sin selector de cuentas).</p>
+</div>
+</div>
+
+<div class="note">
+<b>Qué cambia (solo la pestaña Challenge del Risk engine):</b><br>
+1 · Dos botones «Paralelo / Encadenada» (por defecto Paralelo) y un selector de cuentas en paralelo (1 a 5, por defecto 3; se recuerda en el navegador). La línea de reglas se acorta y el detalle va al «?».<br>
+2 · Paralelo = el modelo del 25/11: riesgo plano 1 %, N cuentas con la rotación real, +5R pasa, −4R trailing EOD quema (con el bloqueo de Lucid en 25.100 $ que ya existe), consistencia como corte (≥ 0,4 %) o bloqueo del día (&lt; 0,4 %). Fuera: margen ÷ 2, mínimo 0,4 % de riesgo, reset y redondeo de MNQ. El tope de 600 $/día de la encadenada se sustituye por el TP máx. de la operativa (625 $ − lo ganado hoy).<br>
+3 · Desempate nuevo, para cuando todas quedan a 0 pasadas: tras menos Burned, más % medio del objetivo en las cuentas abiertas.<br>
+4 · Nada más se toca: la tarjeta de Hoy sigue con la regla v7 y la Challenge sigue siendo informativa hasta el Monte Carlo (RF-48), que se montará sobre este simulador.<br>
+<br>
+<b>Test de validación al programarlo:</b> con los trades reales y 3 cuentas en paralelo deben salir ~2 pasadas a 1,5R (las 2 que se aprobaron de verdad). Te paso el resultado antes de subir; si no salen, se revisa el simulador.
+</div>
+
+</body></html>
