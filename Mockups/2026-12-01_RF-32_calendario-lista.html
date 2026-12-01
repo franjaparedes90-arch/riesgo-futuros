@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup RF-32 + RF-70 · Calendario con lista de trades</title>
+<style>
+:root{--bg:#d4e5fa;--card:#eaf3ff;--card-2:#fff;--line:#c5d8f1;--text:#12223b;--muted:#5a6f90;--pos:#0e8a5c;--neg:#c23b3b;--sel:#185FA5;--gd-bg:#dff3e8;--gd-line:#8fd3b6;--rd-bg:#fbe3e3;--rd-line:#eba3a3;--mono:ui-monospace,Menlo,Consolas,monospace;--info-bg:#dbe9fc;--info-tx:#185FA5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,'Segoe UI',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.nota{background:#fff8e1;border:1px solid #e0a800;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.nota b{color:#7a5200}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kpi .l{color:var(--muted);font:600 10px var(--mono);text-transform:uppercase}.kpi .v{font-size:18px;font-weight:700}.kpi .s{color:var(--muted);font-size:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+button{font:inherit;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--text)}
+.link{background:none;border:none;color:var(--sel);font-size:18px;padding:0 6px}
+#tit{margin:0;font-size:15px;cursor:pointer;padding:2px 10px;border-radius:8px;border:2px solid transparent}
+#tit.on{border-color:var(--sel)}
+.q{font-size:12px;padding:0 7px;border-radius:50%;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr) 1.2fr;gap:4px}
+.cal>div{background:var(--card-2);border:1px solid var(--line);border-radius:6px;height:74px;padding:5px;font-size:12px;overflow:hidden;position:relative;cursor:pointer}
+.cal .h{height:auto;text-align:center;color:var(--muted);background:none;border:none;font:600 11px var(--mono);cursor:default}
+.cal .gd{background:var(--gd-bg);border-color:var(--gd-line)}.cal .rd{background:var(--rd-bg);border-color:var(--rd-line)}
+.cal .wk{background:var(--card)}.cal .out{opacity:.35;cursor:default}
+.cal .on{outline:2px solid var(--sel);outline-offset:-1px}
+.cal .ic{position:absolute;top:4px;right:5px;font-size:11px;letter-spacing:1px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--muted)}
+.sec{display:flex;align-items:center;gap:10px;margin-top:14px}.sec h2{margin:0;font-size:16px}
+.chip{background:var(--info-bg);color:var(--info-tx);border-radius:20px;padding:2px 10px;font-size:12px;cursor:pointer;border:none}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--muted);font:600 10px var(--mono);text-transform:uppercase}.num{text-align:right}
+.pill{border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600}.tp{background:var(--gd-bg);color:var(--pos)}.sl{background:var(--rd-bg);color:var(--neg)}.be{background:#eef2f7;color:var(--muted)}
+.pop{display:none;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;margin:0 auto 8px;max-width:520px}
+@media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.cal>div{height:58px;font-size:10px;padding:3px}}
+</style></head><body><div class="wrap">
+
+<div class="nota"><b>Mockup RF-32 + RF-70 · pestaña Calendario.</b> Mismo sitio y mismas piezas que hoy: no hay pantallas nuevas.
+<b>1)</b> Debajo del calendario va la lista de Trades de siempre (mismas columnas, 👁 y ✎). Por defecto muestra el mes.
+<b>2)</b> Tocar un día filtra la lista a ese día. Tocar la columna SEMANA filtra a esa semana. Tocar el título del mes o la ✕ del chip vuelve al mes.
+<b>3)</b> Los KPIs de arriba siguen la selección (día, semana o mes).
+<b>4)</b> Las celdas tienen tamaño fijo. Las noticias pasan a ser solo el icono en la esquina (al pasar el ratón se ve el nombre y la hora).
+<b>5)</b> Fuera el texto fijo del pie: va en el «?».
+<br>Pruébalo pulsando en el calendario. <i>(Esta caja no va en la app.)</i></div>
+
+<div class="kpis" id="kpis"></div>
+<div class="card">
+  <div class="row"><button class="link">‹</button><h3 id="tit" class="on" title="Ver el mes entero">Noviembre 2026</h3><button class="link">›</button><button class="q" id="qBtn">?</button></div>
+  <div class="pop" id="pop">Toca un día o una semana para ver sus trades; el título vuelve al mes. Los iconos son las noticias y los festivos de la checklist (pasa el ratón para verlos). El filtro global también aplica aquí.</div>
+  <div class="cal" id="cal"></div>
+</div>
+<div class="sec"><h2>Trades</h2><button class="chip" id="chip"></button></div>
+<div class="card tbl" id="tabla" style="margin-top:8px"></div>
+
+</div>
+<script>
+const T=[
+['2026-11-02','15:41','LONG','ORB','TEST002','TP',1.5,362],['2026-11-03','15:52','SHORT','AMD+iFVG','TEST003','SL',-1,-251],
+['2026-11-04','16:24','SHORT','ORB','TEST002','SL',-1,-249],['2026-11-05','15:41','LONG','Continuación','TEST003','TP',1.5,371],
+['2026-11-09','15:38','LONG','ORB','TEST002','TP',1.5,366],['2026-11-09','16:05','LONG','Liquidez','TEST002','TP',1.5,360],
+['2026-11-10','15:47','SHORT','ORB','PRO001','BE',0,-6],['2026-11-11','15:35','LONG','AMD+iFVG','PRO001','SL',-1,-247],
+['2026-11-12','15:50','LONG','ORB','TEST003','TP',1,240],['2026-11-13','15:44','SHORT','Continuación','TEST002','TP',2.1,505],
+['2026-11-16','15:39','LONG','ORB','PRO002','SL',-1,-252],['2026-11-17','15:58','SHORT','Liquidez','TEST003','TP',1.5,368],
+['2026-11-17','16:31','SHORT','ORB','TEST003','SL',-1,-250],['2026-11-18','15:46','LONG','ORB','PRO002','TP',1.5,364],
+['2026-11-23','15:42','LONG','AMD+iFVG','TEST005','TP',1.5,355],['2026-11-24','15:55','SHORT','ORB','PRO001','SL',-1,-248],
+['2026-11-25','15:37','LONG','Continuación','PRO002','TP',1.41,313],['2026-11-27','15:49','SHORT','ORB','TEST003','BE',0,-5]
+].map(a=>({f:a[0],h:a[1],dir:a[2],mod:a[3],cta:a[4],res:a[5],r:a[6],usd:a[7]}));
+const NEWS={'2026-11-04':[['🟠','ISM Services 16:00']],'2026-11-06':[['🔴','NFP 14:30']],'2026-11-13':[['🔴','CPI 14:30'],['🟠','Retail Sales 14:30']],'2026-11-26':[['🏖','Thanksgiving']],'2026-11-27':[['🟠','Sesión corta']]};
+let SEL={t:'mes'};
+const fR=v=>(v>0?'+':'')+v.toFixed(2).replace('.',',')+'R',fm=v=>(v<0?'−':'')+Math.abs(v).toLocaleString('es-ES')+' $',c=v=>v>0?'pos':v<0?'neg':'';
+const met=L=>{const tp=L.filter(t=>t.res==='TP').length,sl=L.filter(t=>t.res==='SL').length,be=L.length-tp-sl;return{n:L.length,tp,sl,be,wr:tp+sl?tp/(tp+sl):null,r:L.reduce((s,t)=>s+t.r,0),usd:L.reduce((s,t)=>s+t.usd,0)}};
+const fd=s=>s.slice(8)+'/'+s.slice(5,7);
+function lista(){if(SEL.t==='dia')return T.filter(t=>t.f===SEL.d);if(SEL.t==='sem')return T.filter(t=>SEL.dias.includes(t.f));return T}
+function etiqueta(){const D=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];if(SEL.t==='dia')return D[new Date(SEL.d+'T12:00').getDay()]+' '+fd(SEL.d);if(SEL.t==='sem')return 'Semana '+fd(SEL.dias[0])+'–'+fd(SEL.dias[SEL.dias.length-1]);return 'Noviembre 2026'}
+function render(){
+ const L=lista(),m=met(L),lab=SEL.t==='mes'?'mes':SEL.t==='dia'?'día':'semana';
+ document.getElementById('kpis').innerHTML=[['Trades ('+lab+')',m.n,m.tp+' TP · '+m.sl+' SL'+(m.be?' · '+m.be+' BE':'')],['Winrate',m.wr==null?'—':Math.round(m.wr*100)+' %'],['P&L System',fR(m.r),'',c(m.r)],['P&L Real',fm(m.usd),'',c(m.usd)],['Overtrading',0,'días con más trades que el máx.']]
+  .map(k=>'<div class="kpi"><div class="l">'+k[0]+'</div><div class="v '+(k[3]||'')+'">'+k[1]+'</div><div class="s">'+(k[2]||'')+'</div></div>').join('');
+ document.getElementById('tit').classList.toggle('on',SEL.t==='mes');
+ let h=['LUN','MAR','MIÉ','JUE','VIE','SEMANA'].map(x=>'<div class="h">'+x+'</div>').join('');
+ let d=new Date(Date.UTC(2026,9,26));
+ while(d<=new Date(Date.UTC(2026,10,30))){const dias=[];
+  for(let i=0;i<5;i++){const f=d.toISOString().slice(0,10),out=f.slice(0,7)!=='2026-11',Ld=T.filter(t=>t.f===f),x=Ld.length?met(Ld):null,nw=NEWS[f]||[];
+   if(!out)dias.push(f);
+   const on=SEL.t==='dia'&&SEL.d===f;
+   h+='<div class="'+(out?'out':x?(x.r>0?'gd':x.r<0?'rd':''):'')+(on?' on':'')+'" '+(out?'':'data-d="'+f+'"')+'><b>'+d.getUTCDate()+'</b>'
+    +(nw.length&&!out?'<span class="ic" title="'+nw.map(n=>n[1]).join(' · ')+'">'+nw.map(n=>n[0]).join('')+'</span>':'')
+    +(x&&!out?'<br><b class="'+c(x.r)+'">'+fR(x.r)+'</b> · <span class="'+c(x.usd)+'">'+fm(x.usd)+'</span><br><span class="mut">'+[x.tp?x.tp+' TP':'',x.sl?x.sl+' SL':'',x.be?x.be+' BE':''].filter(Boolean).join(' · ')+'</span>':'')+'</div>';
+   d.setUTCDate(d.getUTCDate()+1)}
+  d.setUTCDate(d.getUTCDate()+2);
+  const W=T.filter(t=>dias.includes(t.f)),w=W.length?met(W):null,on=SEL.t==='sem'&&SEL.dias[0]===dias[0];
+  h+='<div class="wk'+(on?' on':'')+'" data-w="'+dias.join(',')+'">'+(w?w.n+' tr · '+Math.round(w.wr*100)+' % WR<br>R <b class="'+c(w.r)+'">'+fR(w.r)+'</b><br>$ <b class="'+c(w.usd)+'">'+fm(w.usd)+'</b>':'<span class="mut">—</span>')+'</div>'}
+ document.getElementById('cal').innerHTML=h;
+ const chip=document.getElementById('chip');chip.textContent=etiqueta()+' · '+L.length+' trades'+(SEL.t==='mes'?'':'  ✕');chip.style.cursor=SEL.t==='mes'?'default':'pointer';
+ const S=L.slice().sort((a,b)=>(b.f+b.h).localeCompare(a.f+a.h));
+ document.getElementById('tabla').innerHTML=S.length?'<table><thead><tr><th></th><th>Fecha</th><th>Hora</th><th>Dir.</th><th>Modelo</th><th>Cuenta</th><th>Res.</th><th class="num">R system</th><th class="num">$ real</th></tr></thead><tbody>'
+  +S.map(t=>'<tr><td>👁 ✎</td><td>'+fd(t.f)+'</td><td>'+t.h+'</td><td>'+t.dir+'</td><td>'+t.mod+'</td><td>'+t.cta+'</td><td><span class="pill '+t.res.toLowerCase()+'">'+t.res+'</span></td><td class="num '+c(t.r)+'">'+fR(t.r)+'</td><td class="num '+c(t.usd)+'">'+fm(t.usd)+'</td></tr>').join('')+'</tbody></table>'
+  :'<div class="mut" style="padding:10px">Sin trades ese día.</div>';
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-d],[data-w],#tit,#chip,#qBtn');if(!el)return;
+ if(el.id==='qBtn'){const p=document.getElementById('pop');p.style.display=p.style.display==='block'?'none':'block';return}
+ if(el.id==='tit'||el.id==='chip')SEL={t:'mes'};
+ else if(el.dataset.d)SEL=SEL.t==='dia'&&SEL.d===el.dataset.d?{t:'mes'}:{t:'dia',d:el.dataset.d};
+ else if(el.dataset.w)SEL=SEL.t==='sem'&&SEL.dias.join(',')===el.dataset.w?{t:'mes'}:{t:'sem',dias:el.dataset.w.split(',')};
+ render()});
+render();
+</script></body></html>
