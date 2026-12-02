@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-48 · Monte Carlo en Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:#070d18;color:#c7d4e8;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+h1{font-size:15px;margin:0 0 4px;color:#e8f0fb;font-weight:600}
+.sub{font-size:12px;color:#6b7c96;margin:0 0 26px}
+.lbl{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5d6e88;text-transform:uppercase;margin:0 0 10px}
+.panel{background:#0d1626;border:1px solid #1b2942;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.panel.ko{opacity:.55}
+table{width:100%;border-collapse:collapse}
+th{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:#5d6e88;text-transform:uppercase;text-align:right;padding:0 0 9px;font-weight:400}
+th:first-child{text-align:left}
+td{padding:7px 0;text-align:right;border-top:1px solid #16233a;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+td .r{color:#5d6e88;font-size:12px}
+tr.win td{color:#7fd6a3}
+tr.vig td:first-child::after{content:" · vigente";color:#5d6e88;font-size:12px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid #2b3c56;border-radius:50%;font-size:10px;color:#6f7f99;margin-left:2px}
+.head{font-size:12px;color:#6b7c96;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid #28384f;border-radius:6px;overflow:hidden}
+.seg span{padding:2px 9px;font-size:12px;color:#6f7f99}
+.seg span.on{background:#1b2c48;color:#e8f0fb}
+.sel{background:#0b1322;color:#c7d4e8;border:1px solid #28384f;border-radius:5px;font-size:12px;padding:1px 6px}
+.sel.mod{border-color:#c79a3c;color:#e9c27a}
+.new{outline:1px dashed #2f6fed;outline-offset:3px;border-radius:5px}
+.pill{font:11px/1 ui-monospace,Menlo,monospace;border:1px solid #28384f;border-radius:20px;padding:4px 9px;color:#8fa0bb}
+.hlp{background:#0b1322;border:1px solid #1b2942;border-radius:6px;padding:9px 12px;font-size:12px;color:#8fa0bb;margin:0 0 10px}
+.foot{font-size:12px;color:#6b7c96;margin-top:10px}
+.foot2{font-size:11px;color:#55657e;margin-top:4px}
+.warn{background:#2a2110;border:1px solid #6b5220;color:#e9c27a;border-radius:6px;padding:5px 10px;font-size:12px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{background:#0b1322;border-left:2px solid #2f6fed;padding:11px 14px;font-size:12px;color:#8fa0bb;border-radius:0 6px 6px 0;margin-top:14px}
+.note b{color:#c7d4e8;font-weight:600}
+.note li{margin:3px 0}
+.ej{color:#c79a3c}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+</style></head><body>
+
+<h1>RF-48 · Risk engine → Challenge: Monte Carlo</h1>
+<p class="sub"><b style="color:#7fd6a3">Aprobado 02/12/2026</b> (umbral 80 %, empate = media; si los cambios salen muy volátiles, se ajusta). Dónde va: la misma tarjeta Challenge del Risk engine, sin pantallas, filas ni pestañas nuevas. Se añade un chip <b>Monte Carlo</b> delante de «Paralelo / Encadenada», que pasa a ser la vista por defecto y la única que decide. <span class="ej">Los números son de ejemplo.</span></p>
+
+<div class="cols">
+<div>
+<p class="lbl">Ahora (v39)</p>
+<div class="panel ko">
+<div class="head">
+<span class="seg"><span class="on">Paralelo</span><span>Encadenada</span></span>
+<span class="sel">3 cuentas ▾</span><span class="sel">Lucid Trading 25K · 50 % ▾</span>
+<span>Riesgo 250 $ · pasa +5R · quema −4R</span><span class="q">?</span>
+</div>
+<table>
+<tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>
+<tr class="win"><td>2R fijo</td><td>3</td><td>2</td><td>3</td><td>60 %</td><td>7</td></tr>
+<tr><td>1,5R + BE 1R</td><td>1</td><td>1</td><td>2</td><td>50 %</td><td>15</td></tr>
+<tr><td>1,5R fijo</td><td>2</td><td>2</td><td>3</td><td>50 %</td><td>9</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · la ganadora supera por 10 pp (≥ 5) → no cambia (informativo hasta el Monte Carlo)</div>
+</div>
+</div>
+
+<div>
+<p class="lbl">Propuesta · vista Monte Carlo (por defecto)</p>
+<div class="panel">
+<div class="head">
+<span class="seg new"><span class="on">Monte Carlo</span><span>Paralelo</span><span>Encadenada</span></span>
+<span class="sel">3 cuentas ▾</span><span class="sel">Lucid Trading 25K · 40 % ▾</span>
+<span>Riesgo 250 $ · 10.000 secuencias</span><span class="q">?</span>
+<span class="pill new">Manda: Monte Carlo</span>
+</div>
+<table>
+<tr><th>Management</th><th>Pass rate</th><th class="new">P10–P90</th><th class="new">Beats vigente</th><th>Trades to pass</th></tr>
+<tr><td>2R fijo</td><td>52 %</td><td><span class="r">25–75 %</span></td><td>74 %</td><td>14</td></tr>
+<tr class="vig"><td>1,5R fijo</td><td>45 %</td><td><span class="r">20–67 %</span></td><td>—</td><td>18</td></tr>
+<tr><td>1,5R + BE 1R</td><td>43 %</td><td><span class="r">17–67 %</span></td><td>38 %</td><td>21</td></tr>
+<tr><td>2R + BE 1R</td><td>40 %</td><td><span class="r">14–63 %</span></td><td>35 %</td><td>19</td></tr>
+<tr><td>1R fijo</td><td>36 %</td><td><span class="r">0–60 %</span></td><td>22 %</td><td>27</td></tr>
+</table>
+<div class="foot">Vigente: 1,5R fijo · 2R fijo gana en el 74 % de las secuencias (&lt; 80 %) → se mantiene</div>
+<div class="foot2">48 trades reales · 31 días barajados · comisión media −0,03R/trade descontada</div>
+</div>
+
+<p class="lbl" style="margin-top:18px">Si una gestión llega al 80 %</p>
+<div class="panel">
+<table>
+<tr><th>Management</th><th>Pass rate</th><th>P10–P90</th><th>Beats vigente</th><th>Trades to pass</th></tr>
+<tr class="win"><td>2R fijo</td><td>58 %</td><td><span class="r">33–80 %</span></td><td>84 %</td><td>13</td></tr>
+<tr class="vig"><td>1,5R fijo</td><td>41 %</td><td><span class="r">17–63 %</span></td><td>—</td><td>19</td></tr>
+</table>
+<div class="foot">Vigente: 2R fijo · gana en el 84 % (≥ 80 %) → cambia. La tarjeta de Hoy pasa a target 2R en las Evaluación.</div>
+</div>
+
+<p class="lbl" style="margin-top:18px">Si se toca un selector (solo para mirar)</p>
+<div class="panel">
+<div class="head">
+<span class="seg"><span class="on">Monte Carlo</span><span>Paralelo</span><span>Encadenada</span></span>
+<span class="sel mod">5 cuentas ▾</span><span class="sel">Lucid Trading 25K · 40 % ▾</span>
+<span>Riesgo 250 $ · 10.000 secuencias</span><span class="q">?</span>
+</div>
+<div class="warn" style="margin:0">Prueba con 5 cuentas · no cambia la vigente (decide la configuración real: 3 cuentas · 40 %)</div>
+</div>
+</div>
+</div>
+
+<p class="lbl" style="margin-top:18px">Texto del «?» (Monte Carlo)</p>
+<div class="hlp">Baraja los días reales (los trades de cada día van juntos y en su orden) y simula 10.000 secuencias con la rotación real: cada trade va a la cuenta en turno, TP o BE se queda y SL pasa el turno. Usa las normas de las fichas: objetivo, MLL trailing EOD y consistencia. <b>Pass rate</b> es la media de cuentas pasadas sobre cerradas, y <b>P10–P90</b> el rango donde cae en 8 de cada 10 secuencias. <b>Beats vigente</b> es el % de secuencias en que esa gestión pasa más cuentas que la vigente, jugando las mismas secuencias; un empate cuenta como media. Manda si llega al 80 %. Decide siempre con tu configuración real (challenges en rotación y su consistencia); los selectores son solo para probar.</div>
+
+<div class="note">
+<b>Qué cambia y qué no</b>
+<ul style="margin:6px 0 0;padding-left:18px">
+<li><b>Sin pantallas nuevas:</b> un chip más en la fila de controles y dos columnas en la tabla de Challenge.</li>
+<li><b>Decide solo el Monte Carlo.</b> «Paralelo» (la única secuencia real) y «Encadenada» quedan para comparar.</li>
+<li><b>Configuración real:</b> se lee de Cuentas (challenges en rotación y su consistencia, la más restrictiva). Si se toca un selector, aviso ámbar como el de «Riesgo».</li>
+<li><b>Resultado estable:</b> semilla fija según los trades. Al recargar sale lo mismo y solo cambia cuando entra un trade nuevo.</li>
+<li><b>Se calcula solo</b> al abrir la pestaña, sin botón «Correr».</li>
+<li><b>Funded no se toca.</b> Con esto también entra RF-52: al pasar a mandar, la calibración del motor queda congelada hasta la revisión trimestral.</li>
+</ul>
+</div>
+</body></html>
