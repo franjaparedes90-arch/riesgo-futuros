@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup · Pasar a Funded (07/12/2026)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#dfe8f5;margin:0;padding:24px;color:#14213d}
+h1{font-size:15px;margin:0 0 4px}.sub{font-size:12px;color:#5b6b85;margin:0 0 18px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.pan{background:#fff;border-radius:12px;box-shadow:0 6px 24px #0002;width:440px;padding:18px}
+.pan h2{font-size:16px;margin:0 0 10px;display:flex}.pan h2 span{margin-left:auto;color:#2f6fd6;font-weight:400}
+.nfi{background:#eef4ff;border-radius:8px;padding:8px 10px;font-size:12px;color:#33415c;margin-bottom:12px}
+.sep{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7a879c;margin:14px 0 6px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:flex;flex-direction:column;font-size:11px;color:#5b6b85;gap:4px}
+input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #c9d3e3;border-radius:8px;color:#14213d}
+.new input{border-color:#2f6fd6;background:#f6f9ff}.new{color:#2f6fd6}
+.q{display:inline-block;width:15px;height:15px;border-radius:50%;background:#e3ebf8;color:#2f6fd6;font-size:10px;text-align:center;line-height:15px;margin-left:4px;cursor:help}
+.calc{grid-column:1/-1;font-size:13px;background:#ecf8f1;color:#1f7a4d;border-radius:8px;padding:8px 10px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:13px;color:#14213d;margin-top:12px}
+.btn{margin-top:14px;width:100%;background:#2f6fd6;color:#fff;border:0;border-radius:8px;padding:11px;font-weight:600;font-size:14px}
+.card{background:#fff;border:2px solid #2f6fd6;border-radius:12px;width:470px;padding:14px 16px}
+.card .t{display:flex;font-weight:700;font-size:14px}.chip{margin-left:auto;font-size:11px;font-weight:500;background:#e3ebf8;color:#2f6fd6;border-radius:6px;padding:2px 8px}
+.big{display:flex;align-items:baseline;margin:8px 0 6px}.big b{font-size:22px}.big span{margin-left:auto;color:#7a879c;font-size:13px}
+.bar{height:6px;background:#d7e1f0;border-radius:3px;margin-bottom:8px}
+.l{font-size:12px;color:#5b6b85;margin:2px 0}.l b{color:#1f7a4d}
+.notes{max-width:940px;font-size:12px;color:#33415c;background:#fff;border-radius:10px;padding:12px 16px;margin-top:22px}
+.notes li{margin:3px 0}.tag{font-size:11px;color:#7a879c;margin:0 0 6px}
+</style></head><body>
+<h1>Mockup · «★ Pasar a funded» con normas de funded (07/12/2026) · RF-77 · aprobado</h1>
+<p class="sub">Dónde: Cuentas → tarjeta de la challenge → botón «★ Pasar a funded». Se reutiliza el panel lateral que ya abre (v34) y la tarjeta de Funded de siempre: ni pantallas ni botones nuevos.</p>
+<div class="wrap">
+
+<div>
+<p class="tag">① Panel lateral (modo Funded: solo las normas de funded)</p>
+<div class="pan">
+  <h2>Pasar a Funded · Cuenta 003 <span>✕</span></h2>
+  <div class="nfi">Normas de tu última funded Lucid 25K: <b>Cuenta 002</b> · 13/11/2026. Comprueba que sigan igual.</div>
+  <div class="sep">Cuenta</div>
+  <div class="g">
+    <label>ID nuevo de la firma<input placeholder="LFF025-…"></label>
+    <label>Nombre<input value="Lucid 25K F2"></label>
+  </div>
+  <div class="sep">Arranque</div>
+  <div class="g">
+    <label>Balance inicial ($)<input value="25000"></label>
+    <label>Min balance inicial ($)<input value="24000"></label>
+    <label>Mínimo bloqueado en ($)<input value="25100"></label>
+    <div class="calc" style="background:#eef4ff;color:#33415c">Se bloquea con un cierre de <b>26.100 $</b> (mínimo bloqueado + DD)</div>
+  </div>
+  <div class="sep">Normas de la funded</div>
+  <div class="g">
+    <label>Consistency (%)<input placeholder="Sin consistency"></label>
+    <label>Inactivity (días naturales)<input value="30"></label>
+    <label>Tope diario de ganancia ($)<input value="600"></label>
+    <label class="new">Retiro mínimo ($)<input placeholder="de la firma"></label>
+    <label class="new">Margen tras retiro (DD)<span class="q" title="Margen sobre el mínimo bloqueado que tiene que quedar después de retirar. 1 DD = el mismo margen que el primer día de funded.">?</span><input value="1"></label>
+    <label class="new">Retiros hasta real (nº)<span class="q" title="Con el último retiro permitido se retira el máximo y la cuenta se abandona (pasa a Cerrada), antes de que la firma la pase a real.">?</span><input placeholder="de la firma"></label>
+    <div class="calc">Primer retiro desde <b>26.600 $</b> (25.100 + 1.000 + 500)</div>
+  </div>
+  <label class="chk"><input type="checkbox"> He comprobado las normas de la funded</label>
+  <button class="btn">Pasar a Funded y guardar</button>
+</div>
+</div>
+
+<div>
+<p class="tag">② Tarjeta en Funded tras guardar (misma tarjeta, una sola línea cambia)</p>
+<div class="card">
+  <div class="t">Lucid 25K F2<span class="chip">Funded · en turno</span></div>
+  <div class="big"><b>25.000 $</b><span>0,00 %</span></div>
+  <div class="bar"></div>
+  <div class="l">MLL margen 1000 $ · DD consumido 0 $ de 1000 $</div>
+  <div class="l">Retiro desde 26.600 $ · retiros 0/5</div>
+  <div class="l">Sin operar 0 días · 0 trades</div>
+</div>
+<p class="tag" style="margin-top:14px">③ Último retiro permitido (misma línea)</p>
+<div class="card" style="border-color:#e0a326">
+  <div class="l"><b style="color:#b7791f">Último retiro → retira el máximo y abandona la cuenta</b></div>
+</div>
+</div>
+</div>
+
+<div class="notes"><b>Qué cambia</b>
+<ul>
+<li>En modo Funded, el panel solo enseña Arranque + Normas de la funded, ya rellenos con la última funded de esa firma y ese tamaño (como el alta de v17); el resto de campos queda oculto.</li>
+<li>Arreglo del fallo: al guardar, balance y mínimo pasan a los de arranque y la sincronización queda hecha ese momento, así que la cuenta no sale en «Sincronizar balances» hasta que se opere como funded. El %, el DD consumido y trades/WR de la tarjeta cuentan desde que pasó a funded (los de la challenge quedan en su historial).</li>
+<li>Campos nuevos (en azul): Retiro mínimo, Margen tras retiro (en DD, por defecto el de la última funded) y Retiros hasta real. La primera vez se rellenan desde la web de la firma y después se copian solos.</li>
+<li>La meta se calcula sola: Mínimo bloqueado + Margen × DD + Retiro mínimo. «Retiros 0/5» cuenta los 💵 Retiro ya registrados.</li>
+<li>«Se bloquea con un cierre de» deja de ser campo: se calcula como Mínimo bloqueado + DD (también en el alta de cuentas).</li>
+<li>ID nuevo: se guarda el ID de la firma (LFF…) y la cuenta conserva su ID interno, así no se pierde el historial ni la vida challenge → funded. Nombre propuesto con la numeración de funded de la firma («Lucid 25K F2»), editable. Tope diario de ganancia copiado de la última funded.</li>
+<li>Se lee igual para cualquier firma y tamaño (MFFU 50K incluida).</li>
+</ul></div>
+</body></html>
