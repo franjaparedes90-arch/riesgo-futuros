@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riesgo Futuros</title>
-<!-- Riesgo Futuros · app multiusuario (Firebase) · v43 (07/12/2026) · v43: RF-77 · «★ Pasar a funded» arreglado y ampliado (mockup 2026-12-07_RF-77_pasar-a-funded, aprobado 07/12): el panel lateral en modo Funded solo enseña Cuenta + Arranque + Normas de la funded, copiadas de la última funded de la misma firma y el mismo tamaño (primera = vacías; lo guardado es la base de la siguiente; cuentas/{id}.normasFunded); ID nuevo de la firma (idFunded, se conserva el ID interno y el historial), nombre propuesto «<firma> <tamaño> F<n>» editable; campos nuevos Retiro mínimo, Margen tras retiro (DD, «?») y Retiros hasta real (nº, «?»); checkbox «He comprobado las normas de la funded» · funded anteriores a v43: el mismo «★ Pasar a funded» sale en su tarjeta hasta guardar sus normas, con «Fecha funded» (si ya operó como funded, balance y mínimo no se tocan y se sincronizan con la firma) · al guardar balance y mínimo = los de arranque, DD = balance − mínimo, syncAt = fundedAt = ahora (sale de «Sincronizar balances»), fechaFunded = hoy, ficha de la challenge guardada en cuentas/{id}.challenge (simulador y normas de compra la siguen usando) · tarjeta de Funded: %, trades/WR, racha SL y curva desde el paso (sin salto; los trades de la challenge siguen en su historial) + línea «Retiro desde X $ · retiros n/N» (X = mínimo bloqueado + margen × DD + retiro mínimo; n = 💵 registrados) y en el último retiro permitido «Último retiro → retira el máximo y abandona la cuenta» en ámbar · «Se bloquea con un cierre de» deja de ser campo (también en el alta): mínimo bloqueado + DD · v42 (05/12/2026) · v42: RF-87 · «Cuenta para estadística» = No SOLO con P1 (setup no válido); P0, P2–P5 y Reset con setup válido → Sí (plan = No no cambia); línea de lectura con «?» bajo las preguntas del formulario; aviso en Trades con lista («Ver») si un trade desde W49 no cuadra; migración única de #52, #54 y #55 (Javier) a Sí, marcada en meta/migraciones.rf87 · RF-86 · chip ámbar fijo «⚠ Verificá lotes» al lado del nombre de la cuenta (o grupo) en turno en Hoy, con tooltip; no sale en las «siguiente» · v41 (05/12/2026) · v41: RF-80 · Risk engine › Funded sin contradicción: la columna Management muestra la que MANDA (funded[est].k, la de la tarjeta de Hoy) con su Expectancy y Win rate; si la ganadora por criterio es otra, debajo atenuada con sus números y «?» con el motivo; fuera la línea «Vigente: …»; Ranking con etiqueta «vigente · estados» en vez de la fila verde · RF-83 + RF-79 · Risk engine › Challenge: Monte Carlo con columna «Avg P / B / O» (medias por secuencia) y «?» con todas las columnas; bloque «Decisión» (trades reales n/50, vigente vs mejor candidata, barra de Beats vigente con raya en el 80 %, «?» con la regla) en lugar de la línea «Vigente: … → se mantiene»; Paralelo con columna «Total» = Passed + Burned + Open y «?»; motor sin cambios · RF-85 · Gestión de copias: grupo solo de challenges → una challenge puede ser líder; con alguna funded la líder tiene que ser funded (aviso y no guarda); con 2+ funded manda el estado más deteriorado (Crítica > Defensa > Normal > Aceleración): su riesgo, target y reglas, visible en el grupo y en Hoy («Crítica · de <cuenta>»); nombre del grupo editable con ✎ (sin vacíos ni repetidos); «funded líder» → «líder» · v40.2 (02/12/2026) · v40.2: RF-81 · Risk engine › Funded: el umbral de cambio se mide en el criterio de cada estado (Aceleración/Normal: Expectancy ≥ 0,1R/trade; Defensa/Crítica: Win rate ≥ 5 puntos, RE_MEJORA_WR, con la candidata elegible); texto con el umbral por criterio y detalle en el «?» · v40.1 (02/12/2026) · v40.1: arreglo · la vigente de Funded vuelve a guardarse en meta/riskEngine (desde v38 la línea había quedado dentro de un comentario en reGuardar) · v40 (02/12/2026) · v40: RF-48 + RF-52 · Risk engine › Challenge con Monte Carlo (chip «Monte Carlo» por defecto delante de Paralelo / Encadenada): 10.000 secuencias remuestreando días enteros con reposición sobre reSimParalelo; todas las gestiones juegan las mismas secuencias; columnas Pass rate (media) · P10–P90 · Beats vigente (empate = 0,5) · Trades to pass; manda la que gana a la vigente en ≥ 80 % (fila verde); decide la configuración real de Cuentas (challenges en rotación, consistencia más restrictiva, riesgo 1 %); selectores solo para probar (aviso ámbar, no guarda); semilla fija derivada de los trades; cálculo por trozos al abrir la pestaña y en segundo plano al cargar; RE_CH_MANDA = true: la decisión se guarda en meta/riskEngine y la tarjeta de Hoy la usa en las Evaluación desde 50 trades reales (sustituye la puerta de RF-50/RF-51); Funded sin cambios; RF-52: calibración congelada hasta la revisión trimestral · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
+<!-- Riesgo Futuros · app multiusuario (Firebase) · v44 (07/12/2026) · v44: RF-91 · importes pegados de la firma en formato americano: único parser parseImporte/importe para todos los campos de dinero (Sincronizar balances y sincronizar una cuenta, Pasar a funded, Agregar/editar cuenta, Retiro/Compra/Reset, registro rápido y formulario de trades, tope del grupo de copias); reglas: sin espacios ni «$», con «,» y «.» el último es el decimal, con un solo tipo seguido de 3 cifras (o grupos de 3) = miles y de 1–2 cifras = decimal; esos campos pasan a texto con teclado decimal (el type=number del navegador convertía «25,035» en 25,035), sin cambios visuales · v43 (07/12/2026) · v43: RF-77 · «★ Pasar a funded» arreglado y ampliado (mockup 2026-12-07_RF-77_pasar-a-funded, aprobado 07/12): el panel lateral en modo Funded solo enseña Cuenta + Arranque + Normas de la funded, copiadas de la última funded de la misma firma y el mismo tamaño (primera = vacías; lo guardado es la base de la siguiente; cuentas/{id}.normasFunded); ID nuevo de la firma (idFunded, se conserva el ID interno y el historial), nombre propuesto «<firma> <tamaño> F<n>» editable; campos nuevos Retiro mínimo, Margen tras retiro (DD, «?») y Retiros hasta real (nº, «?»); checkbox «He comprobado las normas de la funded» · funded anteriores a v43: el mismo «★ Pasar a funded» sale en su tarjeta hasta guardar sus normas, con «Fecha funded» (si ya operó como funded, balance y mínimo no se tocan y se sincronizan con la firma) · al guardar balance y mínimo = los de arranque, DD = balance − mínimo, syncAt = fundedAt = ahora (sale de «Sincronizar balances»), fechaFunded = hoy, ficha de la challenge guardada en cuentas/{id}.challenge (simulador y normas de compra la siguen usando) · tarjeta de Funded: %, trades/WR, racha SL y curva desde el paso (sin salto; los trades de la challenge siguen en su historial) + línea «Retiro desde X $ · retiros n/N» (X = mínimo bloqueado + margen × DD + retiro mínimo; n = 💵 registrados) y en el último retiro permitido «Último retiro → retira el máximo y abandona la cuenta» en ámbar · «Se bloquea con un cierre de» deja de ser campo (también en el alta): mínimo bloqueado + DD · v42 (05/12/2026) · v42: RF-87 · «Cuenta para estadística» = No SOLO con P1 (setup no válido); P0, P2–P5 y Reset con setup válido → Sí (plan = No no cambia); línea de lectura con «?» bajo las preguntas del formulario; aviso en Trades con lista («Ver») si un trade desde W49 no cuadra; migración única de #52, #54 y #55 (Javier) a Sí, marcada en meta/migraciones.rf87 · RF-86 · chip ámbar fijo «⚠ Verificá lotes» al lado del nombre de la cuenta (o grupo) en turno en Hoy, con tooltip; no sale en las «siguiente» · v41 (05/12/2026) · v41: RF-80 · Risk engine › Funded sin contradicción: la columna Management muestra la que MANDA (funded[est].k, la de la tarjeta de Hoy) con su Expectancy y Win rate; si la ganadora por criterio es otra, debajo atenuada con sus números y «?» con el motivo; fuera la línea «Vigente: …»; Ranking con etiqueta «vigente · estados» en vez de la fila verde · RF-83 + RF-79 · Risk engine › Challenge: Monte Carlo con columna «Avg P / B / O» (medias por secuencia) y «?» con todas las columnas; bloque «Decisión» (trades reales n/50, vigente vs mejor candidata, barra de Beats vigente con raya en el 80 %, «?» con la regla) en lugar de la línea «Vigente: … → se mantiene»; Paralelo con columna «Total» = Passed + Burned + Open y «?»; motor sin cambios · RF-85 · Gestión de copias: grupo solo de challenges → una challenge puede ser líder; con alguna funded la líder tiene que ser funded (aviso y no guarda); con 2+ funded manda el estado más deteriorado (Crítica > Defensa > Normal > Aceleración): su riesgo, target y reglas, visible en el grupo y en Hoy («Crítica · de <cuenta>»); nombre del grupo editable con ✎ (sin vacíos ni repetidos); «funded líder» → «líder» · v40.2 (02/12/2026) · v40.2: RF-81 · Risk engine › Funded: el umbral de cambio se mide en el criterio de cada estado (Aceleración/Normal: Expectancy ≥ 0,1R/trade; Defensa/Crítica: Win rate ≥ 5 puntos, RE_MEJORA_WR, con la candidata elegible); texto con el umbral por criterio y detalle en el «?» · v40.1 (02/12/2026) · v40.1: arreglo · la vigente de Funded vuelve a guardarse en meta/riskEngine (desde v38 la línea había quedado dentro de un comentario en reGuardar) · v40 (02/12/2026) · v40: RF-48 + RF-52 · Risk engine › Challenge con Monte Carlo (chip «Monte Carlo» por defecto delante de Paralelo / Encadenada): 10.000 secuencias remuestreando días enteros con reposición sobre reSimParalelo; todas las gestiones juegan las mismas secuencias; columnas Pass rate (media) · P10–P90 · Beats vigente (empate = 0,5) · Trades to pass; manda la que gana a la vigente en ≥ 80 % (fila verde); decide la configuración real de Cuentas (challenges en rotación, consistencia más restrictiva, riesgo 1 %); selectores solo para probar (aviso ámbar, no guarda); semilla fija derivada de los trades; cálculo por trozos al abrir la pestaña y en segundo plano al cargar; RE_CH_MANDA = true: la decisión se guarda en meta/riskEngine y la tarjeta de Hoy la usa en las Evaluación desde 50 trades reales (sustituye la puerta de RF-50/RF-51); Funded sin cambios; RF-52: calibración congelada hasta la revisión trimestral · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
      Misma lógica que la app de Apps Script (Real_Codigo.gs): Tabla maestra para Funded, regla v7 para challenges,
      rotación (SL → siguiente cuenta), plan B y registro rápido. Cada usuario ve solo sus cuentas y trades.
      La Tabla maestra es compartida (config/tablaMaestra) y solo la edita el admin. -->
@@ -288,7 +288,7 @@ td.num,th.num{text-align:right}
       <div>
         <div class="form" id="fMainForm">
           <label>Firma<input id="fFirma" value="Lucid"></label>
-          <div class="flab">Monto<span class="seg" id="fTamSeg"></span><input id="fTam" type="number" value="25000" style="margin-top:4px"></div>
+          <div class="flab">Monto<span class="seg" id="fTamSeg"></span><input id="fTam" type="text" inputmode="decimal" value="25000" style="margin-top:4px"></div>
           <label>ID cuenta<input id="fId" placeholder="LFE025-…"></label>
           <label>Fecha de compra<input id="fAlta" type="date"></label>
           <label>Nombre<input id="fNombre" placeholder="Lucid 25K #1"></label>
@@ -296,24 +296,24 @@ td.num,th.num{text-align:right}
           <div class="nfi" id="fNormInfo" hidden></div>
           <div class="nfsep">Normas de la firma</div>
           <label data-nf="tipoDD">Drawdown type<select id="fTipo"><option value="">—</option><option>Trailing EOD</option><option>Estático</option></select><small class="chgt"></small></label>
-          <label data-nf="dd">Drawdown ($)<input id="fDd" type="number" value="1000"><small class="chgt"></small></label>
-          <label data-nf="minimo"><span id="fMinLab">Min balance ($)</span><input id="fMin" type="number" step="0.01"><small class="chgt"></small></label>
+          <label data-nf="dd">Drawdown ($)<input id="fDd" type="text" inputmode="decimal" value="1000"><small class="chgt"></small></label>
+          <label data-nf="minimo"><span id="fMinLab">Min balance ($)</span><input id="fMin" type="text" inputmode="decimal"><small class="chgt"></small></label>
           <div class="flab" data-nf="cons">Consistency<span class="seg" id="fConsSeg"><button type="button" data-cons="sin">Sin consistency</button><button type="button" data-cons="con" class="on">Con %</button></span><input id="fCons" type="number" value="50" style="margin-top:4px"><small class="mut" style="text-transform:none;letter-spacing:0">Lo que se compró (lo dice la firma). Con «Con %» y vacío, la app pone 50 %; con «Sin consistency» no aplica ninguno.</small><small class="chgt"></small></div>
-          <label data-nf="objetivo">Profit target ($)<input id="fObj" type="number" value="1250"><small class="chgt"></small></label>
+          <label data-nf="objetivo">Profit target ($)<input id="fObj" type="text" inputmode="decimal" value="1250"><small class="chgt"></small></label>
           <label data-nf="maxContratos">Max contracts<input id="fMaxC" type="number"><small class="chgt"></small></label>
           <label data-nf="plataforma">Plataforma<input id="fPlat" placeholder="Tradovate"><small class="chgt"></small></label>
           <label data-nf="inactividad">Inactivity (días naturales)<input id="fInact" type="number" min="1" step="1"><small class="chgt"></small></label>
           <label>Expiry (opcional)<input id="fCad" type="date"></label>
           <label id="fVerL" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text)"><input type="checkbox" id="fVer" style="width:auto"> He comprobado que las normas son las vigentes</label>
           <div class="nfsep">Otros datos</div>
-          <label id="fBalL">Balance actual ($)<input id="fBal" type="number" step="0.01"></label>
-          <label>Daily loss limit ($, vacío = sin tope)<input id="fDll" type="number"></label>
-          <label>Mínimo bloqueado en ($)<input id="fLockMin" type="number" value="25100"></label>
+          <label id="fBalL">Balance actual ($)<input id="fBal" type="text" inputmode="decimal"></label>
+          <label>Daily loss limit ($, vacío = sin tope)<input id="fDll" type="text" inputmode="decimal"></label>
+          <label>Mínimo bloqueado en ($)<input id="fLockMin" type="text" inputmode="decimal" value="25100"></label>
           <div class="mut" id="fLockTx" style="align-self:end;font-size:12px;padding-bottom:8px"></div>
           <label>Orden<input id="fOrden" type="number"></label>
           <label>En rotación<select id="fActiva"><option>Sí</option><option>No</option></select></label>
           <label id="fEstadoL">Estado<select id="fEstado"><option>Activa</option><option>Pasada</option><option>Quemada</option></select></label>
-          <label>Coste ($)<input id="fCoste" type="number" step="0.01"></label>
+          <label>Coste ($)<input id="fCoste" type="text" inputmode="decimal"></label>
         </div>
         <!-- v43 · RF-77 (mockup 2026-12-07_RF-77_pasar-a-funded, aprobado 07/12/2026): modo Funded del panel = Cuenta + Arranque + Normas de la funded -->
         <div class="form" id="fFundForm" hidden>
@@ -323,15 +323,15 @@ td.num,th.num{text-align:right}
           <label>Nombre<input id="ffNom"></label>
           <label id="ffFechaL" hidden>Fecha funded<input id="ffFecha" type="date"></label>
           <div class="nfsep">Arranque</div>
-          <label>Balance inicial ($)<input id="ffBal" type="number" step="0.01"></label>
-          <label>Min balance inicial ($)<input id="ffMin" type="number" step="0.01"></label>
-          <label>Mínimo bloqueado en ($)<input id="ffLock" type="number" step="0.01"></label>
+          <label>Balance inicial ($)<input id="ffBal" type="text" inputmode="decimal"></label>
+          <label>Min balance inicial ($)<input id="ffMin" type="text" inputmode="decimal"></label>
+          <label>Mínimo bloqueado en ($)<input id="ffLock" type="text" inputmode="decimal"></label>
           <div class="mut" id="ffLockTx" style="align-self:end;font-size:12px;padding-bottom:8px"></div>
           <div class="nfsep">Normas de la funded</div>
           <label>Consistency (%)<input id="ffCons" type="number" placeholder="Sin consistency"></label>
           <label>Inactivity (días naturales)<input id="ffInact" type="number" min="1" step="1"></label>
-          <label>Tope diario de ganancia ($)<input id="ffTope" type="number" placeholder="sin tope"></label>
-          <label>Retiro mínimo ($)<input id="ffRet" type="number"></label>
+          <label>Tope diario de ganancia ($)<input id="ffTope" type="text" inputmode="decimal" placeholder="sin tope"></label>
+          <label>Retiro mínimo ($)<input id="ffRet" type="text" inputmode="decimal"></label>
           <div class="flab">Margen tras retiro (DD) <button type="button" class="hlp" data-hlp="hlpFfMar">?</button><input id="ffMar" type="number" step="0.1" value="1"></div>
           <div class="flab">Retiros hasta real (nº) <button type="button" class="hlp" data-hlp="hlpFfNRet">?</button><input id="ffNRet" type="number" min="1" step="1"></div>
           <div class="mut hlpTx" id="hlpFfMar" hidden style="grid-column:1/-1">Margen sobre el mínimo bloqueado que tiene que quedar después de retirar. 1 DD = el mismo margen que el primer día de funded.</div>
@@ -362,7 +362,7 @@ td.num,th.num{text-align:right}
             <label>Tipo<select id="mTipo"><option>Compra</option><option>Reset</option><option>Retiro</option></select></label>
             <label>Cuenta<select id="mCta"></select></label>
             <label>Fecha<input id="mFecha" type="date"></label>
-            <label>Importe ($) · en retiro, bruto<input id="mImp" type="number" step="0.01"></label>
+            <label>Importe ($) · en retiro, bruto<input id="mImp" type="text" inputmode="decimal"></label>
             <label id="mSplitL">Split trader (%) · solo retiro<input id="mSplit" type="number" value="90"></label>
             <label>Nota<input id="mNota" placeholder="cupón, pedido…"></label>
             <button class="pri" type="button" id="btnMov">Agregar</button>
@@ -429,6 +429,25 @@ const money = x => (x == null || isNaN(x)) ? '—' : (x < 0 ? '−' : '') + Math
 const money2 = x => (x == null || isNaN(x)) ? '—' : (x < 0 ? '−' : '') + Math.abs(x).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' $';
 const pct = x => (x * 100).toFixed(1).replace('.', ',') + ' %';
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+// v44 · RF-91: único parser de importes ($) para todos los campos de dinero (pegados de la firma en formato americano o escritos en español).
+// Sin espacios ni «$». Con «,» y «.» a la vez: el último es el decimal y el otro, de miles. Con un solo tipo: seguido de 3 cifras al final
+// (o repetido en grupos de 3) = miles; seguido de 1 o 2 cifras = decimal. Vacío o ilegible → NaN. (num sigue para R y demás: 0,125 R no es 125.)
+function parseImporte(v) {
+  if (typeof v === 'number') return v;
+  let s = String(v ?? '').replace(/[\s$\u00a0]/g, '').replace(/[\u2212\u2013]/g, '-');
+  if (s === '') return NaN;
+  const c = s.lastIndexOf(','), p = s.lastIndexOf('.');
+  if (c >= 0 && p >= 0) { const dec = c > p ? ',' : '.'; s = s.split(dec === ',' ? '.' : ',').join('').replace(dec, '.'); }
+  else if (c >= 0 || p >= 0) {
+    const ps = s.split(c >= 0 ? ',' : '.'), cola = ps.slice(1);
+    if (cola.every(x => x.length === 3) && ps[0].replace('-', '') !== '') s = ps.join('');
+    else if (ps.length === 2 && cola[0].length <= 2) s = ps.join('.');
+    else return NaN;
+  }
+  const n = /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+  return isFinite(n) ? n : NaN;
+}
+const importe = v => { const n = parseImporte(v); return isNaN(n) ? 0 : n; };
 const fmtTz = (d, tz, o) => new Intl.DateTimeFormat('en-CA', Object.assign({ timeZone: tz, hour12: false }, o)).format(d);
 const diaTz = (d, tz) => fmtTz(d, tz, { year: 'numeric', month: '2-digit', day: '2-digit' });
 const horaTz = (d, tz) => fmtTz(d, tz, { hour: '2-digit', minute: '2-digit' });
@@ -1500,7 +1519,7 @@ function operasteDiaHtml() {
 function qrHtml(e) {
   const G = e && e.grupo;
   return '<div class="qr"><div class="qb3">' + ['TP', 'SL', 'BE'].map(s => '<button type="button" data-qr="' + s + '">' + s + '</button>').join('') + '</div>'
-    + '<div class="qr2"><input id="qrAmt" type="number" step="0.5" placeholder="Monto $"><input id="qrNota" type="text" placeholder="Nota rápida (opcional)"><button type="button" class="pri" id="qrGo">Guardar</button></div>'
+    + '<div class="qr2"><input id="qrAmt" type="text" inputmode="decimal" placeholder="Monto $"><input id="qrNota" type="text" placeholder="Nota rápida (opcional)"><button type="button" class="pri" id="qrGo">Guardar</button></div>'
     + (G ? '<div class="mut" style="font-size:11px;margin-top:4px">P&amp;L de la líder (' + esc(e.c.nombre) + '); las copias llevan el mismo trade (1:1).</div>' : '')
     + '<div class="qm" id="qrMsg">' + esc(QR_MSG) + '</div></div>';
 }
@@ -1513,7 +1532,7 @@ async function qrGuardar(enReset) {
   const E = estadoCuentas(), e = cuentaOperar(E), tu = cola(E).find(x => x.c.enTurno);
   if (!e) return msg(tu ? 'No queda cuenta para operar hoy (consistencia alcanzada).' : 'No hay cuenta en turno.');
   const firma = v => QR_SAL === 'SL' ? -Math.abs(v) : QR_SAL === 'TP' ? Math.abs(v) : v;
-  let usd = parseFloat($('qrAmt') ? $('qrAmt').value : '');
+  let usd = parseImporte($('qrAmt') ? $('qrAmt').value : '');
   if (isNaN(usd)) return msg('Poné el monto.');
   usd = firma(usd);
   // v16: en un grupo el P&L se vincula a la líder y las copias llevan el mismo trade (1:1)
@@ -1717,7 +1736,7 @@ function renderCopias() {
         + '<div class="cp2"><div><p class="cpl">♛ Líder (1)</p><div class="cpz" data-cpz="' + gi + '|lead">' + (l ? cpTarjeta(l) : '') + '</div></div>'
         + '<div><p class="cpl">⧉ Seguidoras</p><div class="cpz" data-cpz="' + gi + '|fol">' + (g.copias || []).map(cta).filter(Boolean).map(cpTarjeta).join('') + '</div></div></div>'
         + (cpLiderMal(g) ? '<div class="msg err" style="margin-top:8px">' + CP_LIDER_TXT + '</div>' : gest)
-        + '<label style="display:block;margin-top:10px;font-size:12px;color:var(--muted)">Tope diario en el broker · líder ($)<input type="number" data-cpt="' + gi + '" value="' + esc(g.tope ?? '') + '" placeholder="sin tope" style="display:block;margin-top:4px"><small class="mut">Copias: sin tope. Recordatorio: la app no lo calcula; el corte de las copias lo marca la tarjeta.</small></label>'
+        + '<label style="display:block;margin-top:10px;font-size:12px;color:var(--muted)">Tope diario en el broker · líder ($)<input type="text" inputmode="decimal" data-cpt="' + gi + '" value="' + esc(g.tope ?? '') + '" placeholder="sin tope" style="display:block;margin-top:4px"><small class="mut">Copias: sin tope. Recordatorio: la app no lo calcula; el corte de las copias lo marca la tarjeta.</small></label>'
         + '<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="pri" data-cpg="' + gi + '">Guardar grupo</button><button type="button" data-cpd="' + gi + '">Deshacer grupo</button></div></div>';
     }).join('') : '<div class="empty">Sin grupos de copia. «＋ Nuevo grupo» para crear uno.</div>')
     + '</div></div><div class="mut" style="font-size:12px;margin-top:8px">La Consistency del grupo se calcula sola: el % más restrictivo de las fichas. Sacar una cuenta de un grupo = devolverla a «Cuentas sin grupo». Los cambios se aplican al pulsar «Guardar grupo».</div><div class="msg" id="cpMsg">' + esc(CP_MSG) + '</div>';
@@ -1771,7 +1790,7 @@ async function guardarCopias(gi) {
     if (!g.copias.length) return m('Añadí al menos una cuenta copia.');
     if (new Set([g.lider].concat(g.copias)).size !== g.copias.length + 1) return m('Una cuenta no puede estar dos veces en el grupo.');
     if (CPW.some((x, k) => k !== gi && [x.lider].concat(x.copias || []).some(id => id === g.lider || g.copias.includes(id)))) return m('Alguna cuenta ya está en otro grupo.');
-    g.tope = g.tope === '' || g.tope == null ? '' : num(g.tope);
+    g.tope = g.tope === '' || g.tope == null ? '' : importe(g.tope);
   }
   const grupos = CPW.filter(x => x.lider && (x.copias || []).filter(Boolean).length).map(x => ({ id: x.id, nombre: x.nombre, lider: x.lider, copias: (x.copias || []).filter(Boolean), tope: x.tope ?? '' }));
   const b = writeBatch(db);
@@ -1968,14 +1987,14 @@ function chips(k, list, multi, lab) {
   const v = F[k];
   return '<div class="chips">' + list.map(o => '<button type="button" class="chip' + ((multi ? v.includes(o) : v === o) ? ' on' : '') + '" data-fk="' + k + '" data-fv="' + esc(o) + '"' + (multi ? ' data-multi="1"' : '') + '>' + esc(o) + (lab && lab[o] ? ' <span class="mut">' + esc(lab[o]) + '</span>' : '') + '</button>').join('') + '</div>';
 }
-const inp = (k, type, ph) => '<input data-fin="' + k + '" type="' + (type || 'text') + '"' + (type === 'number' ? ' step="any"' : '') + ' value="' + esc(F[k]) + '" placeholder="' + esc(ph || '') + '">';
+const inp = (k, type, ph) => '<input data-fin="' + k + '" type="' + (type === 'importe' ? 'text" inputmode="decimal' : type || 'text') + '"' + (type === 'number' ? ' step="any"' : '') + ' value="' + esc(F[k]) + '" placeholder="' + esc(ph || '') + '">';
 const sel = (k, list, ph) => '<select data-fin="' + k + '"><option value="">' + esc(ph || 'Elegí…') + '</option>' + list.map(o => '<option' + (F[k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
 const campo = (l, h, cls) => '<label class="fc' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span>' + h + '</label>';
 function renderForm() {
   if (!$('frmBox')) return;
   if (!F) nuevoForm();
   const ctas = F_EDIT ? CUENTAS : CUENTAS.filter(c => c.estado === 'Activa' && !grupoDeCopia(c.id)), num = v => parseFloat(String(v).replace(',', '.')), mfe = num(F.mfe), rr = num(F.rr), hayPoi = F.poi && F.poi !== 'Ninguno';
-  const c = CUENTAS.find(x => x.id === F.cuenta), usd = num(F.usd), cap = F.captura, rrCap = cap ? rrCaptura(cap, F.salida) : null;
+  const c = CUENTAS.find(x => x.id === F.cuenta), usd = importe(F.usd), cap = F.captura, rrCap = cap ? rrCaptura(cap, F.salida) : null;
   const riesgo = cap ? cap.riesgo : rr === 0 ? num(F.riesgoManual) : (isNaN(usd) || isNaN(rr) || !rr ? NaN : Math.abs(usd / rr));
   const t = F_EDIT ? TRADES.find(x => x._id === F_EDIT) : null;
   if (F_ADV && t && hayCopias(t) && !RO()) { $('frmBox').innerHTML = renderAvanzada(t); return; }
@@ -1986,7 +2005,7 @@ function renderForm() {
     + campo(F.ejL.length ? 'Cuenta / grupo *' : 'Cuenta *', '<select data-fin="cuenta"><option value="">Elegí…</option>' + ctas.map(x => { const g = !F_EDIT ? grupoDeLider(x.id) : null; return '<option value="' + esc(x.id) + '"' + (F.cuenta === x.id ? ' selected' : '') + '>' + (g ? esc(g.nombre) + ' · ' + esc([x.id].concat(g.copias || []).map(id => (CUENTAS.find(c => c.id === id) || {}).nombre || id).join(' + ')) : esc(x.nombre)) + (x.enTurno ? (g ? ' (en turno)' : ' · en turno') : '') + '</option>'; }).join('') + '</select>')
     + campo('Estado de la cuenta al entrar *', sel('estado', ESTADOS.concat(['Challenge'])))
     + campo('Cómo saliste *', chips('salida', CAT.salida))
-    + campo('Resultado ($) *' + (F.ejL.length ? ' · P&amp;L de la líder, copias 1:1' : ''), inp('usd', 'number', '−79,50'))
+    + campo('Resultado ($) *' + (F.ejL.length ? ' · P&amp;L de la líder, copias 1:1' : ''), inp('usd', 'importe', '−79,50'))
     + (cap && F.salida === 'TP' ? campo('% P&amp;L sistema (R) · R de salida *' + (F.rrProv ? ' <span class="mut">· provisional ' + fmtR(cap.targetR) + ', confirmalo</span>' : ' <span class="mut">· recomendado ' + fmtR(cap.targetR) + '</span>'), inp('rr', 'number', 'R') + (casoR(cap, parseFloat(String(F.rr).replace(',', '.'))) ? motRHtml(casoR(cap, parseFloat(String(F.rr).replace(',', '.'))), F.motR, F.motRTxt, true) : ''))
     : cap && rrCap != null ? campo('% P&amp;L sistema (R) · automático desde la captura', '<input type="text" readonly value="' + (rrCap > 0 ? '+' : '') + String(rrCap).replace('.', ',') + '">')
       : campo('% P&amp;L sistema (R) * · 2 = TP, −1 = SL', inp('rr', 'number', '−1')))
@@ -1998,7 +2017,7 @@ function renderForm() {
       return '<div style="grid-column:1/-1;font-size:13px">Cuenta para estadística: <span class="' + (cs === 'Sí' ? 'cs-si' : 'cs-no') + '">' + cs + '</span> <span class="mut">· ' + (cs === 'Sí' ? 'solo P1 (setup no válido) la pone en No' : 'setup no válido (P1)') + '</span> <button type="button" class="hlp" data-hlp="hlpCs">?</button>'
         + '<div class="mut hlpTx" id="hlpCs" hidden style="margin:6px 0 0">Un trade cuenta para las métricas si el setup era válido, aunque no siguieras el plan (P0, P2–P5) o estuvieras en Reset. Solo un setup no válido (P1) lo deja fuera. Se calcula sola; rige desde W49.</div></div>'; })()
     + campo('Sensación al ejecutar *', sel('sensacion', CAT.sensaciones))
-    + (pasaCorte(cap, F.salida, num(F.usd)) ? campo('Si el resultado pasó el corte del día *', motivoHtml(cap, num(F.usd), F.motivo, true), 'w3') : '') + '</div></div>';
+    + (pasaCorte(cap, F.salida, importe(F.usd)) ? campo('Si el resultado pasó el corte del día *', motivoHtml(cap, importe(F.usd), F.motivo, true), 'w3') : '') + '</div></div>';
   h += '<div class="card fsec"><div class="ft">2 · Setup</div><div class="fg">'
     + campo('Fecha *', inp('fecha', 'date')) + campo('Hora apertura * (Madrid)', inp('horaAp', 'time')) + campo('Hora cierre *', inp('horaCi', 'time'))
     + campo('Setup *', chips('setup', CAT.setup)) + campo('Modelo de entrada *', sel('modelo', CAT.modelos)) + campo('Zona *', sel('zona', CAT.zonas))
@@ -2041,7 +2060,7 @@ function validarTrade(f) {
   if (!en(CAT.salida, f.salida)) return falta('Cómo saliste', 'salida');
   const cap = f.captura || null, rrC = cap ? rrCaptura(cap, f.salida) : null;
   const rrTP = !!cap && f.salida === 'TP'; // RF-36: en TP el R de salida se escribe
-  const usd = n(f.usd), rr = rrTP ? n(f.rr) : rrC != null ? rrC : n(f.rr);
+  const usd = parseImporte(f.usd), rr = rrTP ? n(f.rr) : rrC != null ? rrC : n(f.rr);
   if (isNaN(usd)) return falta('Resultado ($)', 'usd');
   if (isNaN(rr)) return falta(rrTP ? 'el R de salida (% P&L sistema)' : '% P&L sistema (R)', 'rr');
   if (rrTP && rr <= 0) return err('R de salida: en un TP tiene que ser mayor que 0', 'rr');
@@ -2352,7 +2371,7 @@ function nfLeer() {
   const v = id => String($(id).value).trim();
   return { tipoDD: $('fTipo').value, dd: v('fDd'), minimo: v('fMin'), sinCons: $('fCons').hidden, consistencia: v('fCons'), objetivo: v('fObj'), maxContratos: v('fMaxC'), plataforma: v('fPlat'), inactividad: v('fInact') };
 }
-const nfNum = x => x === '' || x == null ? '' : String(num(x));
+const nfNum = x => x === '' || x == null ? '' : String(importe(x));
 const nfTxt = (k, n) => {
   if (k === 'cons') return n.sinCons ? 'Sin consistency' : (n.consistencia === '' || n.consistencia == null ? '—' : num(n.consistencia) + ' %');
   const x = n[k]; if (x === '' || x == null) return '—';
@@ -2373,13 +2392,13 @@ function nfMarcar() {
   });
 }
 function pintarTamSeg() {
-  const t = num($('fTam').value), L = Array.from(new Set([25000, 50000].concat(CUENTAS.map(c => c.tam)).filter(x => x > 0))).sort((a, b) => a - b);
+  const t = importe($('fTam').value), L = Array.from(new Set([25000, 50000].concat(CUENTAS.map(c => c.tam)).filter(x => x > 0))).sort((a, b) => a - b);
   $('fTamSeg').innerHTML = L.map(x => '<button type="button" data-tamq="' + x + '" class="' + (x === t ? 'on' : '') + '">' + (x % 1000 ? money(x) : x / 1000 + 'K') + '</button>').join('');
 }
 function aplicarNormas(forzar) {
   pintarTamSeg();
   if (EDIT_ID) { NF_BASE = null; NF_KEY = null; nfMarcar(); return; }
-  const firma = $('fFirma').value, tam = num($('fTam').value), u = tam > 0 && firma.trim() ? ultimaCompra(firma, tam) : null;
+  const firma = $('fFirma').value, tam = importe($('fTam').value), u = tam > 0 && firma.trim() ? ultimaCompra(firma, tam) : null;
   const key = firmaKey(firma) + '|' + tam + '|' + (u ? u.id : '');
   if (!forzar && key === NF_KEY) return nfMarcar(); // misma firma + monto: no pisar lo que ya se escribió
   NF_KEY = key; NF_BASE = u ? normasDe(u) : null;
@@ -2409,7 +2428,7 @@ function ultimaFunded(c) {
     .sort((a, b) => String(normasFundDe(b).fecha || '').localeCompare(String(normasFundDe(a).fecha || '')))[0] || null;
 }
 function ffPintar() { // líneas calculadas: cierre que bloquea (mínimo bloqueado + DD) y primer retiro (mínimo bloqueado + margen × DD + retiro mínimo)
-  const bal = num($('ffBal').value), min = num($('ffMin').value), lk = num($('ffLock').value), dd = bal - min, ret = num($('ffRet').value), mar = $('ffMar').value === '' ? 1 : num($('ffMar').value);
+  const bal = importe($('ffBal').value), min = importe($('ffMin').value), lk = importe($('ffLock').value), dd = bal - min, ret = importe($('ffRet').value), mar = $('ffMar').value === '' ? 1 : num($('ffMar').value);
   const ok = bal > 0 && min > 0 && dd > 0 && lk > 0;
   $('ffLockTx').innerHTML = ok ? 'Se bloquea con un cierre de <b>' + money(lk + dd) + '</b> (mínimo bloqueado + DD)' : '';
   $('ffRetTx').hidden = !(ok && ret > 0);
@@ -2437,8 +2456,8 @@ function abrirPasoFunded(c) {
 async function guardarFunded() {
   const m = (t, ok) => { $('ctaMsg').textContent = t; $('ctaMsg').className = 'msg ' + (ok ? 'ok' : 'err'); };
   const c = CUENTAS.find(x => x.id === FUND_ID); if (!c) return m('No encuentro la cuenta.');
-  const idF = $('ffId').value.trim(), bal = num($('ffBal').value), min = num($('ffMin').value), lk = num($('ffLock').value), dd = r2(bal - min);
-  const consV = $('ffCons').value.trim(), inact = num($('ffInact').value), ret = num($('ffRet').value), mar = $('ffMar').value === '' ? 1 : num($('ffMar').value), nRet = num($('ffNRet').value);
+  const idF = $('ffId').value.trim(), bal = importe($('ffBal').value), min = importe($('ffMin').value), lk = importe($('ffLock').value), dd = r2(bal - min);
+  const consV = $('ffCons').value.trim(), inact = num($('ffInact').value), ret = importe($('ffRet').value), mar = $('ffMar').value === '' ? 1 : num($('ffMar').value), nRet = num($('ffNRet').value);
   if (!idF) return m('Falta el ID nuevo de la firma.');
   if (!(bal > 0 && min > 0 && dd > 0)) return m('Completá balance y min balance inicial (el mínimo, por debajo del balance).');
   if (!(lk > 0)) return m('Completá el mínimo bloqueado.');
@@ -2450,7 +2469,7 @@ async function guardarFunded() {
   const corr = c.fase === 'Funded', fF = corr ? $('ffFecha').value : hoyES(); // v43 · RF-77: corrección de funded anteriores (con su fecha de paso)
   if (!fF || fF > hoyES()) return m('Pon la fecha en que pasó a Funded.');
   const operada = corr && trCuenta(c.id).some(t => t.fecha > fF); // ya operó como funded: balance y mínimo no se tocan (se sincronizan con la firma)
-  const ahora = Date.now(), hoy = fF, sinCons = consV === '', cons = sinCons ? 0 : num(consV), tope = num($('ffTope').value);
+  const ahora = Date.now(), hoy = fF, sinCons = consV === '', cons = sinCons ? 0 : num(consV), tope = importe($('ffTope').value);
   const nf = { balance: bal, minimo: min, lockMin: lk, sinCons, consistencia: cons, inactividad: inact, topeGanancia: tope, retiroMin: ret, margenRetiro: mar, retirosMax: nRet, fecha: hoy, verificadas: ahora };
   const d = { fase: 'Funded', fechaFunded: hoy, fundedAt: operada ? 0 : ahora, syncAt: ahora, idFunded: idF, nombre: $('ffNom').value.trim() || c.nombre,
     balance: bal, minimo: min, dd, lockMin: lk, lockCierre: lk + dd, sinCons, consistencia: cons, inactividad: inact, topeGanancia: tope, retiroMin: ret, margenRetiro: mar, retirosMax: nRet, normasFunded: nf,
@@ -2474,7 +2493,7 @@ function llenarForm(c) {
   $('ctaMsg').textContent = c ? 'Para sincronizar: copiá balance y mínimo de la firma y guardá.' : ''; $('ctaMsg').className = 'msg';
 }
 function lockTx() { // v43 · RF-77: «Se bloquea con un cierre de» ya no es campo: mínimo bloqueado + DD
-  const lk = num($('fLockMin').value), dd = num($('fDd').value);
+  const lk = importe($('fLockMin').value), dd = importe($('fDd').value);
   $('fLockTx').innerHTML = lk > 0 && dd > 0 ? 'Se bloquea con un cierre de <b>' + money(lk + dd) + '</b> (mínimo bloqueado + DD)' : '';
 }
 function consSeg(sin) {
@@ -2494,12 +2513,12 @@ async function guardarCuenta() {
   const inact = num($('fInact').value);
   if (!(inact > 0) || inact !== Math.round(inact)) return m('Pon el límite de inactividad de la firma (días naturales).');
   if (nueva) { $('fFase').value = 'Evaluación'; $('fEstado').value = 'Activa'; $('fBal').value = $('fTam').value; } // toda cuenta nueva entra como Evaluación
-  const tam = num($('fTam').value), dd = num($('fDd').value), bal = num($('fBal').value), min = num($('fMin').value);
+  const tam = importe($('fTam').value), dd = importe($('fDd').value), bal = importe($('fBal').value), min = importe($('fMin').value);
   if (!(tam > 0 && dd > 0 && bal > 0 && min > 0)) return m('Completá tamaño, DD inicial, balance y mínimo.');
   const prev = CUENTAS.find(c => c.id === EDIT_ID);
-  const d = { id, nombre: $('fNombre').value.trim() || id, firma: $('fFirma').value.trim(), fase: $('fFase').value, tam, dd, dll: num($('fDll').value), balance: bal, minimo: min,
-    tipoDD: $('fTipo').value, lockMin: num($('fLockMin').value), lockCierre: num($('fLockMin').value) > 0 ? num($('fLockMin').value) + dd : 0, objetivo: num($('fObj').value), sinCons: $('fCons').hidden, consistencia: $('fCons').hidden ? 0 : (num($('fCons').value) || 50), orden: num($('fOrden').value), activa: $('fActiva').value === 'Sí' && $('fEstado').value === 'Activa',
-    estado: $('fEstado').value, alta: $('fAlta').value, coste: num($('fCoste').value), inactividad: inact, caducidad: $('fCad').value,
+  const d = { id, nombre: $('fNombre').value.trim() || id, firma: $('fFirma').value.trim(), fase: $('fFase').value, tam, dd, dll: importe($('fDll').value), balance: bal, minimo: min,
+    tipoDD: $('fTipo').value, lockMin: importe($('fLockMin').value), lockCierre: importe($('fLockMin').value) > 0 ? importe($('fLockMin').value) + dd : 0, objetivo: importe($('fObj').value), sinCons: $('fCons').hidden, consistencia: $('fCons').hidden ? 0 : (num($('fCons').value) || 50), orden: num($('fOrden').value), activa: $('fActiva').value === 'Sí' && $('fEstado').value === 'Activa',
+    estado: $('fEstado').value, alta: $('fAlta').value, coste: importe($('fCoste').value), inactividad: inact, caducidad: $('fCad').value,
     enTurno: prev ? prev.enTurno : !CUENTAS.some(c => c.enTurno), maxContratos: $('fMaxC').value === '' ? '' : num($('fMaxC').value), plataforma: $('fPlat').value.trim() };
   if (nueva) d.normas = { tipoDD: d.tipoDD, dd, minimo: min, sinCons: d.sinCons, consistencia: d.consistencia, objetivo: d.objetivo, maxContratos: d.maxContratos, plataforma: d.plataforma, inactividad: d.inactividad, caducidad: d.caducidad, fecha: d.alta, verificadas: Date.now() };
   if (!prev || prev.balance !== bal || prev.minimo !== min || !prev.syncAt) d.syncAt = Date.now(); else d.syncAt = prev.syncAt;
@@ -2591,11 +2610,11 @@ function abrirSync(id) {
     + '<div class="mut" style="font-size:13px;margin:4px 0 12px">Copiá los dos datos de la web de la firma. Lo que no toques no se guarda.</div>'
     + '<div class="syg syh"><span>Cuenta</span><span>Balance</span><span>Min balance (DD)</span><span style="text-align:right">Dif.</span></div>'
     + SYNC_L.map((s, i) => '<div class="syg"><div><div>' + esc(s.c.nombre) + (s.c.enTurno ? ' <span class="tag f">en turno</span>' : '') + '</div><div class="mut" style="font-size:12px">Últ. sync ' + fs(s.c.syncAt) + '</div></div>'
-      + '<input type="number" step="0.01" data-syb="' + i + '" placeholder="' + n2(s.balance) + '"><input type="number" step="0.01" data-sym="' + i + '" placeholder="' + n2(s.minimo) + '"><span class="syd mut" id="syd' + i + '">—</span></div>').join('')
+      + '<input type="text" inputmode="decimal" data-syb="' + i + '" placeholder="' + n2(s.balance) + '"><input type="text" inputmode="decimal" data-sym="' + i + '" placeholder="' + n2(s.minimo) + '"><span class="syd mut" id="syd' + i + '">—</span></div>').join('')
     + '<div class="row" style="justify-content:space-between;margin-top:12px"><span class="mut" id="sySum" style="font-size:13px">Ningún cambio todavía</span><div class="row"><button type="button" id="syC">Cancelar</button><button class="pri" type="button" id="syG">Guardar</button></div></div>'
     + '<div class="msg" id="syMsg"></div></div></div>');
 }
-const syVal = (k, i) => { const el = document.querySelector('[data-sy' + k + '="' + i + '"]'); const v = el ? String(el.value).trim() : ''; return v === '' ? null : num(v); };
+const syVal = (k, i) => { const el = document.querySelector('[data-sy' + k + '="' + i + '"]'); const v = el ? String(el.value).trim() : ''; return v === '' ? null : importe(v); };
 function syncDif() {
   let n = 0;
   SYNC_L.forEach((s, i) => {
@@ -2678,7 +2697,7 @@ function pintarSyncB(s) {
       if (c.id === SB_ID) {
         const v = valoresApp(c);
         return '<div class="sbr on"><div class="h"><b>' + esc(c.nombre) + gn(c) + '</b>' + (ok ? '<span class="pos" style="font-size:12px">Guardada</span>' : '') + '</div>'
-          + '<div class="f"><label class="mut" style="font-size:12px">Balance<input type="number" step="0.01" id="sbB" placeholder="' + n2(v.balance) + '"></label><label class="mut" style="font-size:12px">Min balance<input type="number" step="0.01" id="sbM" placeholder="' + n2(v.minimo) + '"></label></div>'
+          + '<div class="f"><label class="mut" style="font-size:12px">Balance<input type="text" inputmode="decimal" id="sbB" placeholder="' + n2(v.balance) + '"></label><label class="mut" style="font-size:12px">Min balance<input type="text" inputmode="decimal" id="sbM" placeholder="' + n2(v.minimo) + '"></label></div>'
           + '<div class="mut" id="sbD" style="font-size:12px;margin-top:6px" data-bal="' + v.balance + '" data-tam="' + c.tam + '">App: ' + money2(v.balance) + '</div>'
           + '<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="pri" type="button" id="sbG" data-id="' + esc(c.id) + '">Guardar ' + esc(c.nombre) + '</button></div></div>';
       }
@@ -2691,14 +2710,14 @@ function pintarSyncB(s) {
 function sbDif() {
   const d = $('sbD'), b = $('sbB'); if (!d || !b) return;
   const ap = num(d.dataset.bal), v = String(b.value).trim();
-  d.innerHTML = 'App: ' + money2(ap) + (v === '' ? '' : ' · ' + difTxt(num(v) - ap, num(d.dataset.tam)));
+  d.innerHTML = 'App: ' + money2(ap) + (v === '' ? '' : ' · ' + difTxt(importe(v) - ap, num(d.dataset.tam)));
 }
 async function guardarSyncB(id) {
   const c = CUENTAS.find(x => x.id === id), m = t => { $('sbMsg').textContent = t; $('sbMsg').className = 'msg err'; };
   if (!c) return;
   const v = valoresApp(c), bv = String($('sbB').value).trim(), mv = String($('sbM').value).trim();
   if (bv === '') return m('Poné el balance de ' + c.nombre + '.');
-  const bal = num(bv), min = mv === '' ? v.minimo : num(mv);
+  const bal = importe(bv), min = mv === '' ? v.minimo : importe(mv);
   if (!(bal > 0) || !(min > 0)) return m('Los importes tienen que ser mayores que 0.');
   const s = syncEstado(), ahora = Date.now(), b = writeBatch(db);
   b.set(uref('cuentas', id), { balance: bal, minimo: min, syncAt: ahora }, { merge: true }); // al guardar se re-anclan las curvas (RF-27)
@@ -2894,7 +2913,7 @@ function renderConta() {
   }
 }
 async function guardarMov() {
-  const m = { tipo: $('mTipo').value, cuenta: $('mCta').value, fecha: $('mFecha').value, importe: num($('mImp').value), split: $('mTipo').value === 'Retiro' ? (num($('mSplit').value) || 100) : 0, nota: $('mNota').value.trim(), registrado: Date.now() };
+  const m = { tipo: $('mTipo').value, cuenta: $('mCta').value, fecha: $('mFecha').value, importe: importe($('mImp').value), split: $('mTipo').value === 'Retiro' ? (num($('mSplit').value) || 100) : 0, nota: $('mNota').value.trim(), registrado: Date.now() };
   if (!m.cuenta || !m.fecha || !(m.importe > 0)) { $('movMsg').textContent = 'Completá cuenta, fecha e importe.'; $('movMsg').className = 'msg err'; return; }
   await setDoc(doc(ucol('movimientos')), m);
   $('mImp').value = ''; $('mNota').value = ''; $('movMsg').textContent = m.tipo + ' guardado.'; $('movMsg').className = 'msg ok';
@@ -2990,7 +3009,7 @@ document.addEventListener('click', async ev => {
     if (k === 'preguntas' && v === 'P1') F.p1Auto = false;
     if (k === 'motR' && (F.motR === 'target' || F.motR === 'antes')) { const fl = F.motR === 'target' ? 'P2' : 'P4'; F.plan = 'No'; if (!F.preguntas.includes(fl)) F.preguntas = F.preguntas.concat([fl]); }
     if (k === 'motivo' && F.motivo === 'target') { F.plan = 'No'; if (!F.preguntas.includes('P2')) F.preguntas = F.preguntas.concat(['P2']); }
-    if (k === 'salida') { const u = parseFloat(String(F.usd).replace(',', '.')); if (!isNaN(u)) F.usd = String(v === 'SL' ? -Math.abs(u) : v === 'TP' ? Math.abs(u) : u); if (v === 'SL') F.rr = '-1'; else if (v === 'BE') F.rr = '0'; else if (v === 'TP' && parseFloat(F.rr) < 0) F.rr = ''; }
+    if (k === 'salida') { const u = parseImporte(F.usd); if (!isNaN(u)) F.usd = String(v === 'SL' ? -Math.abs(u) : v === 'TP' ? Math.abs(u) : u); if (v === 'SL') F.rr = '-1'; else if (v === 'BE') F.rr = '0'; else if (v === 'TP' && parseFloat(F.rr) < 0) F.rr = ''; }
     renderForm(); return; }
   if (el.id === 'frmSave') return guardarTrade();
   if (el.id === 'frmAdv') { if (JSON.stringify(F) !== F_SNAP) { F_PREG = true; return renderForm(); } return irAvanzada(); }
@@ -3046,7 +3065,7 @@ document.addEventListener('change', ev => {
   const fk = ev.target.dataset && ev.target.dataset.fin;
   if (fk && F) {
     F[fk] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value;
-    if (fk === 'usd' && (F.salida === 'SL' || F.salida === 'TP')) { const u = parseFloat(String(F.usd).replace(',', '.')); if (!isNaN(u)) F.usd = String(F.salida === 'SL' ? -Math.abs(u) : Math.abs(u)); }
+    if (fk === 'usd' && (F.salida === 'SL' || F.salida === 'TP')) { const u = parseImporte(F.usd); if (!isNaN(u)) F.usd = String(F.salida === 'SL' ? -Math.abs(u) : Math.abs(u)); }
     if (fk === 'fecha') autoP0();
     if (fk === 'poi' || fk === 'distPoi') autoP1();
     if (fk === 'cuenta' && TM) { const e = estadoCuentas().find(x => x.c.id === F.cuenta); if (e) F.estado = e.estado; }
