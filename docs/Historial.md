@@ -4,6 +4,22 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v48 · 08/12/2026 · RF-40 · Solicitar payout
+Mockup aprobado: `Mockups/2026-12-08_RF-40_solicitar-payout.html` (v2). Reutiliza RF-77 (normas de la funded) y el 💵 Retiro de Contabilidad; sin pantallas, filas ni estados de cuenta nuevos.
+- **Aviso en Hoy** (verde, mismo patrón que «🎯 challenge superada»): funded activa con *Retiros hasta real* > 0 y disponible = balance − (mínimo bloqueado o mínimo + margen × DD) ≥ retiro mínimo → «💵 <Grupo · cuenta> · X $ disponibles para retirar… hoy se opera <siguiente>» con botón **💵 Solicitar payout**. En el retiro N−1: «Último retiro → retira el máximo y abandona la cuenta». Paso manual: nada se pausa sin pulsar.
+- **Pausa**: `cuentas/{id}.pausaPayout = 'AAAA-MM-DD'` (el estado sigue Activa · Funded). Se pausa solo esa cuenta: su posición en la cola (grupo o cuenta suelta) pasa al final y, si estaba en turno, el turno va a la siguiente. El grupo sigue operando sin ella (si la pausada es la líder, actúa la primera copia no pausada en la misma posición de la cola). La cuenta suelta se salta mientras esté pausada (también cuando el turno pasa por SL).
+- **Tarjetas de Hoy**: «⏸ <cuenta> pausada por payout (dd/mm)» en la tarjeta del grupo (en turno o apagada) y etiqueta «al final». Si al grupo le vuelve a tocar con la pausa activa → aviso ámbar «Revisa el copiador… o regístralo con 💵 para reactivarla».
+- **Cobro**: guardar un 💵 Retiro de esa cuenta en Contabilidad quita la pausa sola. En Cuentas › tarjeta: «⏸ Payout en trámite desde dd/mm · reanudar» (reanudar = quitar la pausa sin retiro, con confirmación).
+- **✏️ de una funded con normas**: muestra y deja editar Retiro mínimo ($), Margen tras retiro (DD) y Retiros hasta real (nº) con los mismos campos del panel «Pasar a Funded» y la línea «Primer retiro desde…» («Retiro desde…» si ya hay retiros). También se guardan en `normasFunded` (base de la próxima funded).
+- **Arreglo**: «Pasar a Funded» no precargaba Retiro mínimo / Margen / Retiros (desde v46 esas asignaciones habían quedado dentro de un comentario).
+- Sin cambios: motor, rotación de challenges y consistencia.
+
+**Archivos**: `index.html`.
+**Cómo se probó**: sustituciones con recuento exacto; JS sin errores de sintaxis (node --check) y la página carga sin errores. Las pantallas con datos necesitan sesión de Firebase: comprobar al abrir la app.
+**Queda:** RF-40 Hecho en el Tablero.
+
+---
+
 ## v47 · 08/12/2026 · IN-1 · Nombres de métricas en inglés
 Lista aprobada por Javier el 08/12/2026 (filas 1–22 + título del heatmap; WR y PF se quedan como abreviatura en tablas).
 - **Unificados**: Winrate → Win rate (Trades, Dashboard, Calendario, ficha de cuenta); Profit Factor → Profit factor; Max TP Streak → Max TP streak.
