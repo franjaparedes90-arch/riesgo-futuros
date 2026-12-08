@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup · Risk engine › Funded · bloque Decisión</title>
+<style>
+:root{--bg:#d4e5fa;--card:#eaf3ff;--card-2:#fff;--line:#c5d8f1;--line-2:#a8c3e8;--text:#12223b;--text-2:#36506f;--muted:#5a6f90;--pos:#0e8a5c;--neg:#c23b3b;--real:#2f6fd1;--warn:#7a5200;--info-bg:#dbe9fc;--info-tx:#185FA5;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+.wrap{max-width:980px;margin:0 auto}
+.note{background:#fff8e1;border:1px dashed #e0a800;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px;color:#5a4200}
+.note b{color:#3d2c00}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.chip{padding:3px 10px;border:1px solid var(--line-2);border-radius:14px;font-size:12px;background:var(--card-2);color:var(--text-2)}.chip.on{background:var(--real);color:#fff;border-color:var(--real)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mut{color:var(--muted)}.row{display:flex;align-items:center}
+.hlp{width:17px;height:17px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:var(--card-2);color:var(--text-2);font-size:11px;line-height:1;cursor:pointer}
+table.re{width:100%;border-collapse:collapse;font-size:13px}table.re th,table.re td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}table.re th{font-weight:500;color:var(--muted)}table.re th:nth-child(-n+3),table.re td:nth-child(-n+3){text-align:left}
+.dec{margin-top:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;position:relative}
+.new{outline:2px dashed #e0a800;outline-offset:3px}
+.tagnew{position:absolute;top:-11px;right:10px;background:#e0a800;color:#fff;font:700 10px var(--mono);padding:2px 7px;border-radius:5px}
+.dr{display:grid;grid-template-columns:118px 1fr 290px;gap:10px;align-items:center;font-size:12px;padding:5px 0;border-top:1px solid var(--line)}
+.dr:first-of-type{border-top:0}
+.T{color:var(--text);font-weight:700}
+.bar{display:inline-block;width:120px;height:6px;background:var(--line);border-radius:3px;vertical-align:middle;position:relative;margin:0 6px}
+.bar i.f{position:absolute;left:0;top:0;height:6px;border-radius:3px;background:var(--real)}
+.bar i.m{position:absolute;right:0;top:-3px;width:2px;height:12px;background:#eab308}
+.ok{color:var(--pos);font-weight:700}
+.vig{font:600 10px var(--mono);background:var(--info-bg);color:var(--info-tx);border-radius:5px;padding:2px 6px;margin-left:6px}
+.hlpTx{font-size:12px;margin-top:6px;background:var(--card-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.gone{opacity:.45;text-decoration:line-through}
+.foot{font-size:11px;margin-top:6px}
+</style></head><body><div class="wrap">
+
+<div class="note"><b>Mockup (datos de ejemplo)</b> · Risk engine › pestaña <b>Funded</b>. Debajo de la tabla de estados, que ya existe, va un bloque <b>Decisión</b> con el mismo estilo que el de Challenge. La barra mide la <b>ventaja que tiene la candidata más cercana</b> frente a la regla de hoy: +0,1R/trade en Expectancy y +5 pts en Win rate. La raya amarilla marca la meta. El motor no cambia.<br>
+<b>Quito (tachado):</b> la línea «↳ X gana en … pero no cambia» de cada fila, porque el bloque ya la explica, y el texto del umbral de la cabecera, que pasa al «?» del bloque.</div>
+
+<div class="tabs"><span class="chip">Challenge</span><span class="chip on">Funded</span></div>
+
+<div class="card">
+  <div class="mut row" style="font-size:12px;margin-bottom:8px;gap:6px">R de estrategia normalizado · comisión media descontada <span class="gone">· cambia si mejora ≥ 0,1R/trade (Expectancy) o ≥ 5 pts (Win rate)</span> <button class="hlp">?</button></div>
+
+  <table class="re"><tr><th>State</th><th>Criterion</th><th>Management</th><th>Expectancy</th><th>Win rate</th></tr>
+    <tr><td>🚀 Aceleración</td><td>Expectancy</td><td><b>1,5R + BE 1R</b><div class="mut gone" style="font-size:12px">↳ 2R fijo gana en Expectancy (+0,22R) pero no cambia ?</div></td><td>+0,18R</td><td>46 %</td></tr>
+    <tr><td>🟢 Normal</td><td>Expectancy</td><td><b>1,5R + BE 1R</b></td><td>+0,18R</td><td>46 %</td></tr>
+    <tr><td>🟡 Defensa</td><td>Win rate</td><td><b>1R fijo</b><div class="mut gone" style="font-size:12px">↳ 1R + BE 0,5R gana en Win rate (55 %) pero no cambia ?</div></td><td>+0,09R</td><td>53 %</td></tr>
+    <tr><td>🔴 Crítica</td><td>Win rate</td><td><b>1R fijo</b></td><td>+0,09R</td><td>53 %</td></tr>
+  </table>
+
+  <div class="dec new"><span class="tagnew">NUEVO</span>
+    <div class="row" style="font-size:13px;gap:6px"><b>Decisión</b><button class="hlp" onclick="document.getElementById('h').hidden=!document.getElementById('h').hidden">?</button>
+      <span class="mut" style="font-size:12px;margin-left:10px">Trades reales: <span class="T">56 / 50</span> ✓</span></div>
+    <div class="mut hlpTx" id="h" hidden>Para cada estado se compara la gestión vigente con la candidata más cercana según el criterio de ese estado. Aceleración y Normal (Expectancy): cambia si la candidata gana por <b>≥ 0,1R/trade</b>. Defensa y Crítica (Win rate): cambia si gana por <b>≥ 5 pts</b>, siempre que tenga Expectancy positiva y siga en positivo sin su 5 % de mejores trades. La barra muestra cuánto le falta; la raya amarilla es la meta. Con menos de 50 trades reales manda la Tabla maestra.</div>
+    <div style="margin-top:6px">
+      <div class="dr mut"><span>🚀 🟢 Acel. · Normal</span><span>Vigente <span class="T">1,5R + BE 1R</span> · más cercana <span class="T">2R fijo</span></span>
+        <span>+0,04R<span class="bar"><i class="f" style="width:40%"></i><i class="m"></i></span>de +0,10R → <span class="T">se mantiene</span></span></div>
+      <div class="dr mut"><span>🟡 🔴 Defensa · Crítica</span><span>Vigente <span class="T">1R fijo</span> · más cercana <span class="T">1R + BE 0,5R</span></span>
+        <span>+2 pts<span class="bar"><i class="f" style="width:40%"></i><i class="m"></i></span>de +5 pts → <span class="T">se mantiene</span></span></div>
+    </div>
+  </div>
+  <div class="mut foot">Ejemplo: así se vería cuando una candidata llega a la meta ↓</div>
+  <div class="dec" style="margin-top:6px">
+    <div class="dr mut" style="border:0"><span>🚀 🟢 Acel. · Normal</span><span>Vigente <span class="T">1,5R + BE 1R</span> · más cercana <span class="T">2R fijo</span></span>
+      <span>+0,12R<span class="bar"><i class="f" style="width:100%;background:var(--pos)"></i><i class="m"></i></span>de +0,10R → <span class="ok">cambia → 2R fijo</span></span></div>
+  </div>
+  <div class="mut foot" style="margin-top:8px">Sin candidata válida (no pasa el filtro del 5 %) → la fila muestra «Vigente … · <b>sin candidata válida</b>» sin barra. Si los dos estados de un grupo tienen distinta vigente, salen en filas separadas (una por estado).</div>
+
+  <div class="mut row" style="font-size:12px;margin:16px 0 6px;gap:6px">Ranking completo <button class="hlp">?</button> <span style="margin-left:6px">(sin cambios)</span></div>
+  <table class="re"><tr><th>Management</th><th></th><th></th><th>Expectancy</th><th>Win rate</th></tr>
+    <tr><td>2R fijo</td><td></td><td></td><td>+0,22R</td><td>36 %</td></tr>
+    <tr><td>1,5R + BE 1R <span class="vig">vigente · Acel. · Normal</span></td><td></td><td></td><td>+0,18R</td><td>46 %</td></tr>
+    <tr><td class="mut" colspan="5">…</td></tr>
+  </table>
+</div>
+</div></body></html>
