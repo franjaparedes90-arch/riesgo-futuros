@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v47 · 08/12/2026 · IN-1 · Nombres de métricas en inglés
+Lista aprobada por Javier el 08/12/2026 (filas 1–22 + título del heatmap; WR y PF se quedan como abreviatura en tablas).
+- **Unificados**: Winrate → Win rate (Trades, Dashboard, Calendario, ficha de cuenta); Profit Factor → Profit factor; Max TP Streak → Max TP streak.
+- **Traducidos**: Trades (day / week / month) en Calendario; trades/day, Cumulative avg (Monthly P&L), Streaks & DD · Duration y Heatmap WR · day × slot en Dashboard; Start balance (calc.) en Portfolio equity; Net withdrawn, Invested, Gross / Net (Retiros) en la ficha de cuenta; Cumulative net, Cost / Net (Ranking), Invested (Detalle), Funded / Cost / Net withdrawn / Net profit (Firmas) en Contabilidad; Today P&L y Max TP today en Hoy (también en los avisos de consistencia); Beats current en Risk engine (cabecera y «?»); Failed en la tabla de cuentas falladas de Trades.
+- Sin cambios: subtextos explicativos, campos de la cuenta y claves del CSV («Preguntas Fallidas»).
+
+**Cómo se probó**: sustituciones con recuento exacto; JS sin errores de sintaxis (node --check) y la página carga sin errores en Chromium. Las pantallas con datos necesitan sesión de Firebase: comprobar al abrir la app.
+**Queda:** IN-1 Hecho en el Tablero.
+
+---
+
 ## v46 · 07/12/2026 · RF-93 · Sesión de Londres (LND)
 Mockup aprobado por Javier el 07/12/2026 (Mockups/2026-12-07_RF-93_sesion_LND.html).
 - **Sesión del trade** (`sesion` = LND | NY): auto por la hora de apertura Madrid (< 13:00 = LND), registro rápido con la hora actual, formulario con chips «Sesión *» editables («auto por la hora · editable»). Aviso fino «Fuera de horario (P5)» fuera de 09:00–11:00 y 15:30–17:00. Trades viejos sin el campo = NY. La ventana de Nasdaq (09:30–12:00 NY) solo bloquea trades NY.
