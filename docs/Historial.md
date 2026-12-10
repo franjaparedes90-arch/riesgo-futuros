@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.4 · 10/12/2026 · arreglo · estado de la funded sin el daily loss limit
+Javier 10/12: al pasar la MFFU 50K a funded (DD 2.000 $, DLL 1.000 $) la tarjeta salía en Defensa (300 $ · 1R) estando en máximos: `calcEstado` medía el % con `min(margen, quedaDia)`, así que una cuenta con DLL = 50 % del DD nunca podía pasar de Defensa.
+- **calcEstado**: el % del estado = margen ÷ DD (sin el DLL). `efectivo` (con el DLL de hoy) se queda para los SL que aguanta, el riesgo en rojo y el bloqueo del día de v46. Devuelve también `quedaDia`.
+- **Aviso** de la tarjeta: si el riesgo supera lo que queda y lo que limita es el DLL → «⚠ No se puede arriesgar X: la pérdida diaria que queda hoy es Y» (si no, «el margen efectivo», como antes).
+- Lucid (sin DLL): sin cambios. MFFU hoy → Aceleración, 500 $, 2R.
+
+**Archivos**: `index.html`. Mockup aprobado: `Mockups/2026-12-10_RF-dll-estado.html`. Diff: `Claude outputs/RF-dll-estado_v49.4_diff.txt`.
+**Prueba**: `node --check` del módulo; comprobación en la web publicada (tarjeta de la MFFU).
+
 ## v49.3 · 10/12/2026 · RF-87 · «Cuenta para estadística» se corrige sola
 Javier 10/12: el campo se guarda solo, no es algo que se elija; el aviso «1 trade no cuadra…» le salía a Pedro (#53, guardado antes de v42) y no se podía arreglar (Guardar cambios desactivado sin cambios).
 - **csAutoFix** (sustituye a `migrarRF87`, que solo corría para el admin y solo con #52/#54/#55): al cargar, cada usuario (no en vista de solo lectura) recalcula con `csRegla` y guarda `cuentaStats` + `detalle['Cuenta para Estadística']` de sus trades desde W49 que no cuadran; marca `csAutoFix` con la hora.

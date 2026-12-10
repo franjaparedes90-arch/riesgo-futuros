@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup · Estado sin DLL (MFFU)</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;background:#eef3fb;color:#14213d;margin:0;padding:24px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:#5b6b86;font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b86;margin:0 0 8px}
+.card{background:#fff;border:2px solid #2f6fd6;border-radius:12px;padding:14px 16px}
+.card.off{border-color:#c9d5ea}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nm{font-weight:700;font-size:16px}
+.chip{font-size:11px;border:1px solid #e2c36b;background:#fff7dd;color:#7a5a00;border-radius:6px;padding:2px 6px;font-family:monospace}
+.turno{margin-left:auto;font-size:11px;background:#dbe8fb;color:#1f4f9a;border-radius:10px;padding:2px 8px;font-family:monospace}
+.st{font-family:monospace;font-size:12px;color:#5b6b86;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#eaf1fd;border-radius:8px;padding:10px 12px}.tile .k{font-size:12px;color:#5b6b86}.tile .v{font-size:26px;font-weight:800}
+.chg{outline:3px solid #22a06b;outline-offset:2px}
+.amb{margin-top:10px;background:#fff4dc;border:1px solid #e9c46a;color:#7a5a00;border-radius:8px;padding:8px 10px;font-size:13px}
+.note{font-size:12.5px;color:#43546f;margin-top:10px;line-height:1.45}
+.rule{background:#fff;border-radius:10px;padding:14px 16px;margin-top:22px;font-size:13.5px;line-height:1.55}
+code{background:#eef3fb;padding:1px 4px;border-radius:4px}
+</style></head><body>
+<h1>Mockup · el estado de la funded se mide solo con el drawdown</h1>
+<p class="sub">Dónde: tarjeta de Hoy (Journal · riesgo). No se añade nada a la pantalla; cambian el estado, el riesgo y el target que ya salen. Verde = lo que cambia.</p>
+
+<div class="grid">
+ <div class="col"><h3>Hoy (v49.3)</h3>
+  <div class="card"><div class="top"><span class="nm">MyFundedFutures 50K F1</span><span class="chip">⚠ Verificá lotes</span><span class="turno">En turno</span></div>
+  <div class="st">Funded · Defensa</div>
+  <div class="tiles"><div class="tile"><div class="k">Riesgo</div><div class="v">300 $</div></div><div class="tile"><div class="k">Target</div><div class="v">1R</div></div></div>
+  <div class="note">Margen 2.000 $, pero el daily loss limit (1.000 $) lo recorta a 1.000 $ = 50 % → nunca pasa de Defensa.</div></div>
+ </div>
+
+ <div class="col"><h3>Con el arreglo · día nuevo</h3>
+  <div class="card"><div class="top"><span class="nm">MyFundedFutures 50K F1</span><span class="chip">⚠ Verificá lotes</span><span class="turno">En turno</span></div>
+  <div class="st chg">Funded · Aceleración</div>
+  <div class="tiles"><div class="tile chg"><div class="k">Riesgo</div><div class="v">500 $</div></div><div class="tile chg"><div class="k">Target</div><div class="v">2R</div></div></div>
+  <div class="note">Estado = 2.000 $ de 2.000 $ (100 %). El daily loss limit solo cuenta para hoy: aguanta 2 SL.</div></div>
+ </div>
+
+ <div class="col"><h3>Tras 1 SL (−500 $) · pasa el turno</h3>
+  <div class="card off"><div class="top"><span class="nm">MyFundedFutures 50K F1</span><span class="turno" style="background:#eef1f6;color:#5b6b86">siguiente</span></div>
+  <div class="st">Funded · Normal</div>
+  <div class="tiles"><div class="tile"><div class="k">Riesgo</div><div class="v">400 $</div></div><div class="tile"><div class="k">Target</div><div class="v">2R</div></div></div>
+  <div class="note">1.500 $ de 2.000 $ = 75 % → Normal (0,8 %). Hoy le quedan 500 $ de daily loss.</div></div>
+ </div>
+
+ <div class="col"><h3>Si hoy ya no entra un trade (ya existe, v46)</h3>
+  <div class="card off"><div class="top"><span class="nm">MyFundedFutures 50K F1</span></div>
+  <div class="st">Funded · Normal</div>
+  <div class="amb">Bloqueada hoy · Daily loss limit: quedan 100 $ (&lt; 0,4 %) → opera la siguiente; mañana vuelve.</div></div>
+ </div>
+</div>
+
+<div class="rule"><b>Regla nueva (para cualquier firma con daily loss limit):</b><br>
+· <b>Estado</b> (Aceleración / Normal / Defensa / Crítica) = margen hasta el mínimo ÷ DD. El daily loss limit ya no entra.<br>
+· <b>Daily loss limit</b> = solo lo de hoy: los SL que aguanta y el bloqueo del día si queda menos del 0,4 % (eso ya funciona desde v46). El riesgo nunca puede superar lo que queda de daily loss hoy.<br>
+· Lucid (sin daily loss limit): no cambia nada.<br>
+<span style="color:#5b6b86">Código: en <code>calcEstado</code>, el % sale de <code>margen</code> y no de <code>min(margen, quedaDia)</code>; <code>efectivo</code> se queda para los SL que aguanta y el riesgo en rojo.</span></div>
+</body></html>
