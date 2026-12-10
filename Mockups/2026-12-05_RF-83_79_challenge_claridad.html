@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF-83 + RF-79 · Challenge: Paralelo y Monte Carlo más claros</title>
+<style>
+html[data-theme=dark]{--bg:#0b1220;--card:#111a2e;--card-2:#0d1528;--line:#1f2b45;--line-2:#2c3d61;--text:#dbe4f3;--text-2:#a9b7cf;--muted:#7d8aa5;--pos:#22c55e;--neg:#f87171;--real:#3b82f6;--sel:#2563eb;--info-bg:#1e2a4a;--info-tx:#93c5fd;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,'Segoe UI',sans-serif}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+#sb{background:var(--card-2);border-right:1px solid var(--line);padding:14px 10px}
+#sb .sbg{color:var(--muted);font:600 10px var(--mono);letter-spacing:.08em;margin:12px 8px 4px}
+#sb a{display:flex;gap:10px;padding:8px;border-radius:8px;color:var(--text)}#sb a.on{background:#1b2a4a;color:#fff}
+main{padding:20px 26px;max-width:980px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:22px}.sub{color:var(--muted);font:12px var(--mono)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mut{color:var(--muted)}.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tabs span{font:600 13px Inter;border:1px solid var(--line-2);border-radius:8px;padding:6px 12px;color:var(--text-2)}.tabs span.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+table.re{width:100%;border-collapse:collapse;font-size:13px}table.re th,table.re td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.re th{font-weight:500;color:var(--muted)}table.re th:first-child,table.re td:first-child,table.re th:nth-child(2),table.re td:nth-child(2),table.re th:nth-child(3),table.re td:nth-child(3){text-align:left}
+.cand{display:block;color:var(--muted);font-size:12px;margin-top:3px;opacity:.75}
+.hlp{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border:1px solid var(--line-2);border-radius:50%;background:var(--card-2);color:var(--text-2);font-size:11px}
+.hlpTx{font-size:12px;margin:6px 0 0;padding:7px 10px;border-left:2px solid var(--line-2);background:var(--card-2);border-radius:0 6px 6px 0;color:var(--text-2);max-width:620px}
+.vig{font:600 10px var(--mono);background:var(--info-bg);color:var(--info-tx);border-radius:5px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+.nuevo{outline:1px dashed #4FB3BF;outline-offset:3px;border-radius:6px}
+.marca{font:700 10px var(--mono);background:#14303A;color:#7CCBD4;border-radius:5px;padding:2px 6px;margin-left:6px}
+.tach{text-decoration:line-through;color:var(--muted)}
+.titulo-sec{font:700 11px var(--mono);letter-spacing:.06em;color:#7CCBD4;text-transform:uppercase;margin:6px 0 -6px}
+.st{color:#eab308}
+.chips span{font:12px Inter;border:1px solid var(--line-2);border-radius:14px;padding:3px 9px;color:var(--text-2)}.chips span.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+.col-n{background:rgba(79,179,191,.08)}
+.bar{display:inline-block;width:140px;height:6px;background:var(--line);border-radius:3px;vertical-align:middle;position:relative}.bar i{position:absolute;left:0;top:0;height:6px;border-radius:3px;background:var(--real)}.bar b{position:absolute;left:80%;top:-3px;width:2px;height:12px;background:#eab308}
+.notas{background:var(--card-2);border:1px dashed var(--line-2);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--text-2);line-height:1.6}.notas b{color:var(--text)}
+</style></head><body>
+<div class="app">
+  <nav id="sb"><div style="font-weight:700;padding:4px 8px 10px">RF · Riesgo Futuros</div>
+    <div class="sbg">GESTIÓN</div><a>🏦 Cuentas</a><a class="on">⚖ Risk engine</a></nav>
+  <main>
+    <div><h1>Risk engine</h1><div class="sub">Challenge · solo cambia cómo se ve; el motor, la rotación, el 80 % y la vigente no se tocan</div></div>
+
+    <div class="titulo-sec">1 · Monte Carlo (el que manda)</div>
+    <div class="card">
+      <div class="row chips" style="margin-bottom:10px"><span class="on">Monte Carlo</span><span>Paralelo</span><span>Encadenada</span><span class="mut" style="border:0">2 cuentas · Lucid 25K · 40 % · riesgo 250 $ · 10.000 secuencias</span> <span class="hlp">?</span></div>
+      <div class="hlpTx nuevo">Baraja los días reales y simula 10.000 secuencias con la rotación real; todas las gestiones juegan las mismas secuencias.<br>
+        <b>Pass rate</b>: media de cuentas pasadas sobre cerradas. <b>P10–P90</b>: en 8 de cada 10 secuencias el pass rate cae en ese rango. <b>Avg P / B / O</b>: cuentas pasadas / quemadas / abiertas al final, de media por secuencia. <b>Beats vigente</b>: % de secuencias en que pasa más cuentas que la vigente (empate = media). <b>Trades to pass</b>: media redondeada de trades de las cuentas que pasaron.</div>
+      <table class="re" style="margin-top:10px">
+        <tr><th>Management</th><th></th><th></th><th>Pass rate</th><th>P10–P90</th><th class="col-n">Avg P / B / O <span class="marca">NUEVO</span></th><th>Beats vigente</th><th>Trades to pass</th></tr>
+        <tr><td>1R fijo</td><td></td><td></td><td>71 %</td><td class="mut">33–100 %</td><td class="col-n">2,1 / 0,9 / 0,4</td><td>60 %</td><td>12</td></tr>
+        <tr><td>2R + BE 1R</td><td></td><td></td><td>61 %</td><td class="mut">0–100 %</td><td class="col-n">1,7 / 1,1 / 0,5</td><td>45 %</td><td>12</td></tr>
+        <tr><td>1,5R fijo <span class="vig">vigente</span></td><td></td><td></td><td>49 %</td><td class="mut">17–100 %</td><td class="col-n">1,4 / 1,4 / 0,3</td><td>—</td><td>11</td></tr>
+        <tr><td>2R fijo</td><td></td><td></td><td>33 %</td><td class="mut">0–67 %</td><td class="col-n">1,0 / 2,0 / 0,2</td><td>34 %</td><td>9</td></tr>
+      </table>
+      <div class="nuevo" style="margin-top:12px;padding:8px 10px">
+        <div class="row" style="font-size:13px"><b>Decisión</b> <span class="marca">RF-79</span> <span class="hlp">?</span></div>
+        <div class="row mut" style="font-size:12px;margin-top:6px;gap:14px">
+          <span>Trades reales: <b style="color:var(--text)">53 / 50</b> ✓</span>
+          <span>Vigente: <b style="color:var(--text)">1,5R fijo</b> · mejor candidata: <b style="color:var(--text)">1R fijo</b></span>
+          <span>Beats vigente <b style="color:var(--text)">60 %</b> <span class="bar"><i style="width:60%"></i><b></b></span> necesita 80 % → <b style="color:var(--text)">se mantiene</b></span>
+        </div>
+        <div class="hlpTx">Con menos de 50 trades reales el Monte Carlo solo muestra, no decide. Desde 50, si una gestión gana a la vigente en ≥ 80 % de las secuencias, pasa a mandar y la tarjeta de Hoy cambia. La barra muestra cuánto falta (raya amarilla = 80 %).</div>
+      </div>
+      <div class="mut" style="font-size:11px;margin-top:6px">53 trades reales · 27 días barajados · comisión media −0,01R/trade descontada</div>
+    </div>
+
+    <div class="titulo-sec">2 · Paralelo (solo para comparar)</div>
+    <div class="card">
+      <div class="row chips" style="margin-bottom:10px"><span>Monte Carlo</span><span class="on">Paralelo</span><span>Encadenada</span><span class="hlp">?</span></div>
+      <div class="hlpTx nuevo">Una sola secuencia real con N cuentas a la vez (N huecos en rotación). Cuando una cuenta pasa o se quema, entra una nueva en su hueco: por eso Passed + Burned + Open no da N. <b>Passed / Burned</b>: acumulados de toda la secuencia. <b>Open</b>: cuentas vivas al final que ya operaron. <b>Total</b>: cuentas usadas. <b>Pass rate</b> = Passed ÷ (Passed + Burned).</div>
+      <table class="re" style="margin-top:10px">
+        <tr><th>Management</th><th></th><th></th><th>Passed</th><th>Burned</th><th>Open</th><th class="col-n">Total <span class="marca">NUEVO</span></th><th>Pass rate</th><th>Trades to pass</th></tr>
+        <tr><td>1R fijo</td><td></td><td></td><td>3</td><td>1</td><td>1</td><td class="col-n">5</td><td>75 %</td><td>12</td></tr>
+        <tr><td>2R + BE 1R</td><td></td><td></td><td>2</td><td>2</td><td>1</td><td class="col-n">5</td><td>50 %</td><td>13</td></tr>
+        <tr><td>1,5R fijo</td><td></td><td></td><td>2</td><td>2</td><td>0</td><td class="col-n">4</td><td>50 %</td><td>11</td></tr>
+      </table>
+      <div class="mut" style="font-size:12px;margin-top:10px">Vigente: 1,5R fijo · solo para comparar (decide el Monte Carlo)</div>
+    </div>
+
+    <div class="notas">
+      <b>Qué cambia (solo visual)</b><br>
+      · Monte Carlo: columna nueva «Avg P / B / O» (medias por secuencia; mismas secuencias para todas) y «?» que explica cada columna.<br>
+      · RF-79: bloque «Decisión» debajo de la tabla (sustituye a la línea «Vigente: … → se mantiene»): trades reales n/50, vigente vs mejor candidata y una barra de «Beats vigente» con la raya del 80 %; «?» con la regla.<br>
+      · Paralelo: columna «Total» = Passed + Burned + Open y «?» que explica por qué no suman N.<br>
+      · Fuera (no prioritario, como dice RF-83): Burned ÷ Passed. Los números del mockup son de ejemplo.<br>
+      · No se toca: criterios de pasar/quemar, rotación, sustitución, umbral 80 %, vigente, ganadora, consistencia ni comisiones.
+    </div>
+  </main>
+</div>
+</body></html>

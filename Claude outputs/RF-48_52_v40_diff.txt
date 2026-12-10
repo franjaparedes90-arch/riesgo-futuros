@@ -1,0 +1,295 @@
+diff --git a/index.html b/index.html
+index 276a59f..7a06175 100644
+--- a/index.html
++++ b/index.html
+@@ -2,5 +2,5 @@
+ <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Riesgo Futuros</title>
+-<!-- Riesgo Futuros · app multiusuario (Firebase) · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
++<!-- Riesgo Futuros · app multiusuario (Firebase) · v40 (02/12/2026) · v40: RF-48 + RF-52 · Risk engine › Challenge con Monte Carlo (chip «Monte Carlo» por defecto delante de Paralelo / Encadenada): 10.000 secuencias remuestreando días enteros con reposición sobre reSimParalelo; todas las gestiones juegan las mismas secuencias; columnas Pass rate (media) · P10–P90 · Beats vigente (empate = 0,5) · Trades to pass; manda la que gana a la vigente en ≥ 80 % (fila verde); decide la configuración real de Cuentas (challenges en rotación, consistencia más restrictiva, riesgo 1 %); selectores solo para probar (aviso ámbar, no guarda); semilla fija derivada de los trades; cálculo por trozos al abrir la pestaña y en segundo plano al cargar; RE_CH_MANDA = true: la decisión se guarda en meta/riskEngine y la tarjeta de Hoy la usa en las Evaluación desde 50 trades reales (sustituye la puerta de RF-50/RF-51); Funded sin cambios; RF-52: calibración congelada hasta la revisión trimestral · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
+      Misma lógica que la app de Apps Script (Real_Codigo.gs): Tabla maestra para Funded, regla v7 para challenges,
+      rotación (SL → siguiente cuenta), plan B y registro rápido. Cada usuario ve solo sus cuentas y trades.
+@@ -782,8 +782,18 @@ const GESTIONES = [
+   { k: 'be15', n: '1,5R + BE 1R', tm: '1,5R + BE en 1R', r: 1.5 }, { k: 'be2', n: '2R + BE 1R', tm: '2R + BE en 1R', r: 2 },
+   { k: 'liqBe1', n: 'Target liq. + BE 1R', tm: 'Target liquidez + BE en 1R', r: null, est: 1 }];
+-const RE_MIN = 50, RE_FUND_MEJORA = 0.1, RE_CH_MEJORA = 5;
+-// v33 · RF-50: Challenge NO manda con RE_MIN; queda informativa hasta que exista el Monte Carlo (RF-48) con intervalos de confianza sin solaparse.
+-// Mientras sea false, la tarjeta de Evaluación sigue la regla v7 (1,5R; 1R si la consistencia recorta) y la gestión vigente de Challenge no se guarda.
+-const RE_CH_MANDA = false;
++const RE_MIN = 50, RE_FUND_MEJORA = 0.1;
++// v40 · RF-48 (mockup 2026-12-02_RF-48_monte-carlo-challenge, aprobado 02/12/2026): Challenge MANDA con el Monte Carlo.
++// Sustituye la puerta de RF-50/RF-51 («intervalos de confianza sin solaparse») y la de +5 pp del simulador en paralelo (v37).
++// La decisión (comparación por parejas sobre las mismas secuencias) se guarda en meta/riskEngine (vig[scope].challenge) y la tarjeta
++// de Hoy usa ese target en las cuentas en Evaluación desde 50 trades reales (antes, regla v7). Funded no cambia.
++const RE_CH_MANDA = true;
++// ==================== RF-52 · CALIBRACIÓN CONGELADA (02/12/2026, v40) ====================
++// Esta calibración del motor de Challenge queda FIJADA. NO se cambia en el día a día:
++//   métricas (pass rate medio, P10–P90, «Beats vigente», trades to pass), umbral (80 %), empate (= 0,5), gestiones comparadas
++//   (GESTIONES, sin las «en estudio»), nº de secuencias (10.000), remuestreo por días con reposición, semilla derivada de los trades
++//   y configuración real (challenges en rotación + consistencia más restrictiva + riesgo 1 % del tamaño).
++// Cualquier cambio va al Tablero de pendientes (pestaña «Riesgo Futuros») y se aplica solo en la revisión trimestral.
++const RE_MC_N = 10000, RE_MC_UMBRAL = 80;
++// ==========================================================================================
+ const RE_EX_PCT = 5; // v30 · robustez: la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades (v33 · RF-46: solo en Funded)
+ let RE_EX = 0;  // v30 · selector de la vista (0/5/10/20 %), solo mirar: no cambia lo que decide el motor
+@@ -792,9 +802,9 @@ const RE_CRIT = { 'Aceleración': 'Expectancy', 'Normal': 'Expectancy', 'Defensa
+ let RE_VIG = {}, RE_TAB = 'c', RE_MOD = '', MODELO_SEL = '';
+ // v37 · RF-47 (mockup RF-47_motor_challenge_paralelo, aprobado 29/11/2026): vista Paralelo (motor) / Encadenada (informativa) y nº de cuentas en paralelo.
+-let RE_CHV = 'p', RE_CHN = 3;
+-try { const v = parseInt(localStorage.getItem('rf-re-chn'), 10); if (v >= 1 && v <= 5) RE_CHN = v; } catch (e) {}
+-// v38 · RF-73 (mockup RF-73_firma_riesgo_challenge, aprobado 29/11/2026): firma / producto del simulador (se recuerda) y riesgo de prueba (null = 1 % del tamaño; no se recuerda).
++// v40 · RF-48: vista Monte Carlo (la única que decide; por defecto) delante de Paralelo / Encadenada (solo para comparar).
++// Cuentas, firma y riesgo arrancan en la configuración real (leída de Cuentas) y ya no se recuerdan: tocar un selector es solo para probar.
++let RE_CHV = 'm', RE_CHN = null;
++// v38 · RF-73 (mockup RF-73_firma_riesgo_challenge, aprobado 29/11/2026): firma / producto del simulador y riesgo de prueba (null = 1 % del tamaño).
+ let RE_CHF = '', RE_CHR = null;
+-try { RE_CHF = localStorage.getItem('rf-re-chf') || ''; } catch (e) {}
+ const gestK = k => GESTIONES.find(g => g.k === k);
+ // Texto de la Tabla maestra («1,5R + BE en 1R») → gestión del motor
+@@ -882,11 +892,16 @@ function reSimChallenge(lista, k, com) {
+ const reChDef = () => ({ key: '', firma: 'LucidFlex', nom: 'LucidFlex 25K', tam: RE_CH.tam, objetivo: RE_CH.objetivo, dd: RE_CH.dd, minimo: RE_CH.tam - RE_CH.dd, sinCons: false, cons: RE_CH.cons, tipoDD: 'Trailing EOD', lockMin: RE_CH.lockMin, lockCierre: RE_CH.lockCierre, fecha: '', ok: true });
+ const tamK = t => t % 1000 === 0 ? t / 1000 + 'K' : money(t);
++const reChKey = o => [firmaKey(o.firma), o.tam, o.objetivo, o.dd, o.minimo, o.sinCons ? 'sin' : o.cons, o.tipoDD, o.lockMin, o.lockCierre].join('|');
++function reChOpc(c) { // normas de una cuenta como opción del simulador (null si no tiene objetivo)
++  const n = normasDe(c), obj = num(n.objetivo); if (!(obj > 0) || !(c.tam > 0)) return null;
++  const o = { firma: String(c.firma || '').trim() || 'Sin firma', tam: c.tam, objetivo: obj, dd: num(n.dd), minimo: num(n.minimo), sinCons: !!n.sinCons, tipoDD: n.tipoDD || 'Trailing EOD', lockMin: num(c.lockMin), lockCierre: num(c.lockCierre), fecha: String(n.fecha || '') };
++  o.cons = o.sinCons ? 0 : (num(n.consistencia) || 50) / 100;
++  o.key = reChKey(o);
++  return o;
++}
+ function reChOpciones() {
+   const vs = {};
+   CUENTAS.forEach(c => {
+-    const n = normasDe(c), obj = num(n.objetivo); if (!(obj > 0) || !(c.tam > 0)) return;
+-    const o = { firma: String(c.firma || '').trim() || 'Sin firma', tam: c.tam, objetivo: obj, dd: num(n.dd), minimo: num(n.minimo), sinCons: !!n.sinCons, tipoDD: n.tipoDD || 'Trailing EOD', lockMin: num(c.lockMin), lockCierre: num(c.lockCierre), fecha: String(n.fecha || '') };
+-    o.cons = o.sinCons ? 0 : (num(n.consistencia) || 50) / 100;
+-    o.key = [firmaKey(o.firma), o.tam, o.objetivo, o.dd, o.minimo, o.sinCons ? 'sin' : o.cons, o.tipoDD, o.lockMin, o.lockCierre].join('|');
++    const o = reChOpc(c); if (!o) return;
+     if (!vs[o.key] || o.fecha > vs[o.key].fecha) vs[o.key] = o;
+   });
+@@ -905,8 +920,30 @@ function reChOpciones() {
+   return L.length ? L : [reChDef()];
+ }
+-// Opción elegida (la recordada si existe; si no, la primera que se puede simular) + riesgo (prueba o 1 % del tamaño).
++// v40 · RF-48 · configuración REAL del motor de Challenge (la que decide): challenges (Evaluación) en rotación, normas de la compra más reciente
++// de esas cuentas con la consistencia más restrictiva de todas, y riesgo del 1 % del tamaño. Sin challenges en rotación → N = 0 (no decide).
++function reChReal(L) {
++  L = L || reChOpciones();
++  // en rotación = activa (no reserva), sola o dentro de un grupo de copia
++  const os = CUENTAS.filter(c => c.activa && c.estado === 'Activa' && c.fase === 'Evaluación').map(reChOpc).filter(Boolean).sort((a, b) => b.fecha.localeCompare(a.fecha));
++  if (!os.length) { const P = L.find(o => o.ok) || L[0]; return { N: 0, P, R1: Math.round(P.tam * CH_R_PCT) }; }
++  const cs = os.filter(o => !o.sinCons).map(o => o.cons), P = Object.assign({}, os[0], cs.length ? { sinCons: false, cons: Math.min.apply(null, cs) } : { sinCons: true, cons: 0 });
++  P.key = reChKey(P); P.ok = P.tipoDD === 'Trailing EOD';
++  const igual = L.find(o => o.key === P.key);
++  if (igual) return { N: os.length, P: igual, R1: Math.round(igual.tam * CH_R_PCT) };
++  P.nom = P.firma + ' ' + tamK(P.tam) + ' · ' + (P.sinCons ? 'sin consistency' : Math.round(P.cons * 100) + ' %');
++  return { N: os.length, P, R1: Math.round(P.tam * CH_R_PCT), extra: true };
++}
++const reConsTxt = P => P.sinCons ? 'sin consistency' : Math.round(P.cons * 100) + ' %';
++// Configuración de la vista: la real salvo que se toque un selector (cuentas, firma o riesgo) → «prueba» (aviso ámbar, no se guarda nada).
+ function reChSel() {
+-  const L = reChOpciones(), P = L.find(o => o.key === RE_CHF) || L.find(o => o.ok) || L[0], def = Math.round(P.tam * CH_R_PCT);
+-  return { L, P, def, R1: RE_CHR > 0 ? RE_CHR : def, prueba: RE_CHR > 0 && RE_CHR !== def };
++  const L = reChOpciones(), real = reChReal(L);
++  if (real.extra && !L.some(o => o.key === real.P.key)) L.unshift(real.P);
++  const P = (RE_CHF && L.find(o => o.key === RE_CHF)) || real.P, def = Math.round(P.tam * CH_R_PCT), R1 = RE_CHR > 0 ? RE_CHR : def;
++  const N = RE_CHN || Math.max(1, real.N), parts = [];
++  if (N !== real.N) parts.push(N + ' cuenta' + (N === 1 ? '' : 's'));
++  if (P.key !== real.P.key) parts.push(P.nom);
++  if (R1 !== real.R1) parts.push(money(R1));
++  return { L, P, N, def, R1, real, prueba: parts.length > 0, pruebaTxt: parts.join(' · '),
++    realTxt: real.N + ' cuenta' + (real.N === 1 ? '' : 's') + ' · ' + reConsTxt(real.P) };
+ }
+ const fmtRn = x => String(Math.round(x * 100) / 100).replace('.', ',') + 'R';
+@@ -952,4 +989,50 @@ function reSimParalelo(lista, k, com, N, P, R1) {
+ // Orden: Pass rate → menos Burned → (RF-47) más % medio del objetivo en las abiertas → menos trades para pasar.
+ const reOrdCh = (p, q) => ((q.rate ?? -1) - (p.rate ?? -1)) || (p.burned - q.burned) || ((q.prog ?? -1) - (p.prog ?? -1)) || ((p.ttp ?? 1e9) - (q.ttp ?? 1e9));
++// ---------- v40 · RF-48 · Monte Carlo del motor de Challenge (calibración congelada: ver RF-52 arriba) ----------
++// Semilla fija derivada de los trades (FNV-1a sobre fecha, hora, nº, MFE y R de cada gestión): al recargar sale lo mismo; solo cambia si entra o cambia un trade.
++function reSemilla(lista) {
++  let h = 2166136261 >>> 0;
++  const s = lista.map(x => [x.fecha, x.hora, x.num, x.mfe, x.mfeBE].concat(GESTIONES.map(g => x.g[g.k])).join(',')).join(';');
++  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
++  return h;
++}
++const reRng = a => () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // mulberry32
++const reCuantil = (v, q) => v.length ? v[Math.min(v.length - 1, Math.max(0, Math.round(q * (v.length - 1))))] : null;
++// Remuestreo POR DÍAS con reposición (mismo nº de días que la muestra real; los trades de cada día juntos y en su orden; cada día sorteado es un día nuevo
++// para el MLL y la consistencia). Todas las gestiones juegan las MISMAS secuencias con reSimParalelo (rotación real: TP o BE se queda, SL pasa el turno).
++// «Beats vigente» = % de secuencias en que la gestión pasa más cuentas que la vigente (empate = 0,5). Por trozos, para no bloquear la interfaz.
++async function reMonteCarlo(lista, com, N, P, R1, vigK) {
++  const dias = []; let ult = null;
++  lista.forEach(x => { if (x.fecha !== ult) { dias.push([]); ult = x.fecha; } dias[dias.length - 1].push(x); });
++  const G = GESTIONES.map(g => g.k), rnd = reRng(reSemilla(lista)), D = dias.length;
++  const pas = G.map(() => new Int32Array(RE_MC_N)), rates = G.map(() => []), tps = G.map(() => [0, 0]);
++  for (let s = 0; s < RE_MC_N; s++) {
++    const seq = [];
++    for (let i = 0; i < D; i++) { const d = dias[Math.floor(rnd() * D)], f = 'd' + i; for (const x of d) seq.push({ fecha: f, g: x.g, mfe: x.mfe, mfeBE: x.mfeBE }); }
++    G.forEach((k, gi) => { const o = reSimParalelo(seq, k, com, N, P, R1); pas[gi][s] = o.passed; if (o.rate != null) rates[gi].push(o.rate); o.tp.forEach(v => { tps[gi][0] += v; tps[gi][1]++; }); });
++    if (s % 200 === 199) await new Promise(r => setTimeout(r, 0));
++  }
++  const vi = G.indexOf(vigK), filas = G.map((k, gi) => {
++    const n = lista.filter(x => x.g[k] != null).length, R = rates[gi].slice().sort((a, b) => a - b);
++    let b = 0; if (vi >= 0) for (let s = 0; s < RE_MC_N; s++) b += pas[gi][s] > pas[vi][s] ? 1 : pas[gi][s] === pas[vi][s] ? 0.5 : 0;
++    return { k, n, rate: R.length ? R.reduce((p, q) => p + q, 0) / R.length : null, p10: reCuantil(R, 0.1), p90: reCuantil(R, 0.9),
++      beats: vi >= 0 ? b / RE_MC_N * 100 : null, ttp: tps[gi][1] ? Math.round(tps[gi][0] / tps[gi][1]) : null };
++  }).filter(s => s.n > 0);
++  return { filas, vigK, dias: D, n: lista.length };
++}
++// Decisión: entre las elegibles (sin «en estudio»), la que gane a la vigente en ≥ 80 % de las secuencias; si hay varias, la de más «Beats vigente» (luego más Pass rate).
++function reMcManda(mc, total) {
++  const el = mc.filas.filter(s => s.k !== mc.vigK && !(gestK(s.k) || {}).est && (s.n >= total || s.n >= RE_MIN)).sort((p, q) => (q.beats ?? -1) - (p.beats ?? -1) || (q.rate ?? -1) - (p.rate ?? -1));
++  const mejor = el[0] || null;
++  return { mejor, k: mejor && mejor.beats >= RE_MC_UMBRAL ? mejor.k : mc.vigK };
++}
++// Caché en memoria por clave (trades + configuración + vigente + comisión): cada combinación se calcula una sola vez por sesión.
++const RE_MC = {};
++function reMcClave(lista, com, N, P, R1, vigK) { return [reSemilla(lista), lista.length, N, P.key, R1, vigK, com.toFixed(6)].join('#'); }
++function reMcPedir(lista, com, N, P, R1, vigK) {
++  const key = reMcClave(lista, com, N, P, R1, vigK);
++  if (!RE_MC[key]) { RE_MC[key] = { res: null }; RE_MC[key].pro = reMonteCarlo(lista, com, N, P, R1, vigK).then(r => (RE_MC[key].res = r)); }
++  return RE_MC[key];
++}
+ // Decisión para un modelo: tablas + gestión vigente (con los umbrales de cambio). Con fuente «tm» todo es informativo.
+ function reDecidir(modelo, B) {
+@@ -966,12 +1049,13 @@ function reDecidir(modelo, B) {
+   // v37 · RF-47: manda el simulador en paralelo; la encadenada queda como comparativa informativa.
+   const chS = reChSel(); // v38 · RF-73: normas de la firma elegida y riesgo del campo
+-  const ch = chS.P.ok ? GESTIONES.map(g => reSimParalelo(L, g.k, B.com, RE_CHN, chS.P, chS.R1)).filter(s => s.n > 0).sort(reOrdCh) : [];
++  const ch = chS.P.ok ? GESTIONES.map(g => reSimParalelo(L, g.k, B.com, chS.N, chS.P, chS.R1)).filter(s => s.n > 0).sort(reOrdCh) : [];
+   const chEnc = GESTIONES.map(g => reSimChallenge(L, g.k, B.com)).filter(s => s.n > 0).sort(reOrdCh);
+   const guard = real ? (RE_VIG[F0.scope] || {}) : {};
+-  // Challenge: vigente 1,5R fijo (regla v7) salvo decisión real guardada; cambia si la ganadora supera por ≥ 5 pp.
+-  const chElig = ch.filter(elegibleCh), chWin = chElig[0] || null;
++  // v40 · RF-48: Challenge = gestión vigente guardada (la decide el Monte Carlo con la configuración real, en segundo plano: reMcDecidir);
++  // sin decisión guardada, 1,5R fijo (regla v7). La tarjeta de Hoy usa siempre esta (chK). Paralelo y Encadenada ya no deciden.
+   const chVigK = (RE_CH_MANDA && guard.challenge) || 'g15', chVig = ch.find(s => s.k === chVigK) || { k: chVigK, rate: null };
+-  let chK = chVigK, chDif = null;
+-  if (chWin && chWin.k !== chVigK) { chDif = (chWin.rate ?? 0) - (chVig.rate ?? 0); if (real && RE_CH_MANDA && chDif >= RE_CH_MEJORA) chK = chWin.k; }
++  const chK = chVigK;
++  // Monte Carlo de la vista (configuración de los selectores): se pide solo desde renderRisk (al abrir la pestaña)
++  const mcArgs = chS.P.ok && chS.N > 0 && L.length ? [L, B.com, chS.N, chS.P, chS.R1, chVigK] : null;
+   // Funded por estado: Aceleración/Normal → mayor Expectancy; Defensa/Crítica → mayor Win rate con Expectancy > 0. Cambia si mejora ≥ 0,1R/trade.
+   const funded = {};
+@@ -986,5 +1070,21 @@ function reDecidir(modelo, B) {
+   });
+   const rkWin = ranking.filter(elegible)[0] || null;
+-  return { fuente: F0, real, total, ranking, vista, rkWin, rkElig: ranking.filter(elegible), ch, chS, chEnc, chWin, chK, chVig, chDif, funded, com: B.com };
++  return { fuente: F0, real, total, ranking, vista, rkWin, rkElig: ranking.filter(elegible), ch, chS, chEnc, chK, chVig, mcArgs, funded, com: B.com };
++}
++// v40 · RF-48 · decisión de Challenge en segundo plano con la configuración REAL (nunca con la de los selectores). Si cambia, se guarda y se repinta.
++function reMcDecidir(B) {
++  if (!RE_CH_MANDA || !U || !TM || RO()) return;
++  const real = reChReal(); if (!real.N || !real.P.ok) return;
++  RE_MODELOS.forEach(([m]) => {
++    const F0 = reFuente(B, m); if (F0.tipo === 'tm' || F0.scope !== m || !F0.lista.length) return;
++    const vigK = (RE_VIG[m] || {}).challenge || 'g15';
++    reMcPedir(F0.lista, B.com, real.N, real.P, real.R1, vigK).pro.then(async mc => {
++      const k = reMcManda(mc, F0.lista.length).k, cur = (RE_VIG[m] || {}).challenge || 'g15';
++      if (k === cur || cur !== vigK) return;
++      RE_VIG = JSON.parse(JSON.stringify(RE_VIG || {})); RE_VIG[m] = Object.assign({ funded: {} }, RE_VIG[m] || {}, { challenge: k });
++      try { await setDoc(uref('meta', 'riskEngine'), { vig: RE_VIG, actualizado: Date.now() }); } catch (e) {}
++      render(); // desde aquí las parejas se comparan contra la nueva vigente (en la vista y en la próxima carga)
++    });
++  });
+ }
+ // Guarda la gestión vigente (meta/riskEngine, por usuario) cuando una fuente real decide un cambio.
+@@ -995,8 +1095,9 @@ async function reGuardar() {
+   RE_MODELOS.forEach(([m]) => {
+     const d = reDecidir(m, B); if (!d.real || d.fuente.scope !== m) return;
+-    const v = { funded: {} }; if (RE_CH_MANDA && !d.chS.prueba) v.challenge = d.chK; // v38 · RF-73: con riesgo de prueba no se guarda ESTADOS.forEach(e => { if (d.funded[e].k) v.funded[e] = d.funded[e].k; });
++    const v = { funded: {} }; if (RE_CH_MANDA) v.challenge = d.chK; // v40 · RF-48: aquí solo se conserva la vigente; el cambio lo decide reMcDecidir (config. real) // v38 · RF-73: con riesgo de prueba no se guarda ESTADOS.forEach(e => { if (d.funded[e].k) v.funded[e] = d.funded[e].k; });
+     if (JSON.stringify(nuevo[m] || {}) !== JSON.stringify(v)) { nuevo[m] = v; cambio = true; }
+   });
+   if (cambio) { RE_VIG = nuevo; try { await setDoc(uref('meta', 'riskEngine'), { vig: RE_VIG, actualizado: Date.now() }); } catch (e) {} }
++  reMcDecidir(B); // v40 · RF-48: Monte Carlo en segundo plano (no bloquea la carga)
+ }
+ // Texto de fuente (tarjeta y Risk engine)
+@@ -1012,5 +1113,5 @@ function reAplicarTarjeta(e, c, d) {
+   if (!d || !d.real) return;
+   if (c.fase === 'Evaluación') {
+-    if (!RE_CH_MANDA || e.consAlcanzada || !e.objetivo) return; // v33 · RF-50: Challenge informativa → regla v7
++    if (!RE_CH_MANDA || e.consAlcanzada || !e.objetivo) return; // v40 · RF-48: manda la vigente que decide el Monte Carlo (d.chK)
+     const g = gestK(d.chK); if (!g) return;
+     if (g.r == null) { e.target = g.tm; e.tpUsd = null; e.consAjuste = false; return; }
+@@ -1056,5 +1157,5 @@ function renderRisk() {
+   if (!TM) { $('reBox').innerHTML = '<div class="empty">Falta la Tabla maestra.</div>'; return; }
+   const d = reDecidir(RE_MOD), F0 = d.fuente, nom = k => (gestK(k) || {}).n || '—';
+-  const pill = RE_TAB === 'c' && !RE_CH_MANDA ? 'Informativo · manda regla v7' : d.real ? reFuenteTxt(d, RE_MOD).replace('Fuente: ', 'Manda: ') : 'Informativo · real ' + (RE_MOD ? F0.nM : F0.nT) + '/' + RE_MIN + ' · manda Tabla maestra';
++  const pill = RE_TAB === 'c' ? (d.real ? 'Manda: Monte Carlo' : 'Informativo · real ' + (RE_MOD ? F0.nM : F0.nT) + '/' + RE_MIN + ' · manda regla v7') : d.real ? reFuenteTxt(d, RE_MOD).replace('Fuente: ', 'Manda: ') : 'Informativo · real ' + (RE_MOD ? F0.nM : F0.nT) + '/' + RE_MIN + ' · manda Tabla maestra';
+   const nTxt = s => s.n < d.total ? ' <span class="mut">· n ' + s.n + '</span>' : '';
+   let h = '<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px"><div class="row" style="gap:6px">'
+@@ -1064,24 +1165,48 @@ function renderRisk() {
+   if (!d.total) h += '<div class="card"><div class="empty">Sin trades reales con MFE registrado para este modelo.</div></div>';
+   else if (RE_TAB === 'c') {
+-    const par = RE_CHV === 'p', lst = par ? d.ch : d.chEnc;
+-    const est = s => !!(gestK(s.k) || {}).est, filas = lst.filter(s => !est(s)).concat(lst.filter(est));
++    // v40 · RF-48: Monte Carlo (decide; por defecto) · Paralelo y Encadenada solo para comparar
++    const mc = RE_CHV === 'm', par = RE_CHV === 'p', sim = mc || par, lst = par ? d.ch : d.chEnc, S = d.chS;
++    const est = s => !!(gestK(s.k) || {}).est, ordEst = L => L.filter(s => !est(s)).concat(L.filter(est));
++    const am = 'border-color:var(--warn-line);box-shadow:0 0 0 1px var(--warn-line)', rP = S.R1 !== S.def;
++    const nOps = []; for (let v = 1; v <= Math.max(5, S.real.N, S.N); v++) nOps.push(v);
++    const aviso = S.prueba ? '<div class="warn" style="margin:10px 0 0;padding:5px 10px;font-size:12px">Prueba con ' + esc(S.pruebaTxt) + ' · no cambia la vigente (decide la configuración real: ' + esc(S.realTxt) + ')</div>' : '';
+     h += '<div class="card tbl"><div class="row mut" style="font-size:12px;margin-bottom:8px;gap:8px;flex-wrap:wrap"><div class="chips">'
+-      + [['p', 'Paralelo'], ['e', 'Encadenada']].map(([k, l]) => '<button type="button" class="chip' + (RE_CHV === k ? ' on' : '') + '" data-rechv="' + k + '">' + l + '</button>').join('') + '</div>'
+-      + (par ? '<select id="reChN">' + [1, 2, 3, 4, 5].map(v => '<option value="' + v + '"' + (RE_CHN === v ? ' selected' : '') + '>' + v + ' cuenta' + (v === 1 ? '' : 's') + '</option>').join('') + '</select>'
+-          + (() => { const S = d.chS, P = S.P, fs = []; S.L.forEach(o => { if (fs.indexOf(o.firma) < 0) fs.push(o.firma); });
+-            return '<select id="reChF">' + fs.map(f => '<optgroup label="' + esc(f) + '">' + S.L.filter(o => o.firma === f).map(o => '<option value="' + esc(o.key) + '"' + (o === P ? ' selected' : '') + (o.ok ? '' : ' style="color:var(--muted)"') + '>' + esc(o.nom) + (o.ok ? '' : ' · DD no simulado') + '</option>').join('') + '</optgroup>').join('') + '</select>'
+-              + '<span>Riesgo <input id="reChR" type="number" min="1" step="1" value="' + S.R1 + '" style="width:76px' + (S.prueba ? ';border-color:var(--warn-line);box-shadow:0 0 0 1px var(--warn-line)' : '') + '"> $' + (S.prueba ? ' <button type="button" class="hlp" data-rechr="1" title="Volver al 1 % de la cuenta">↺</button>' : '') + '</span>'
+-              + (P.ok ? '<span>· pasa +' + fmtRn(P.objetivo / S.R1) + ' · quema −' + fmtRn(P.dd / S.R1) + '</span>' : '');
++      + [['m', 'Monte Carlo'], ['p', 'Paralelo'], ['e', 'Encadenada']].map(([k, l]) => '<button type="button" class="chip' + (RE_CHV === k ? ' on' : '') + '" data-rechv="' + k + '">' + l + '</button>').join('') + '</div>'
++      + (sim ? '<select id="reChN"' + (S.N !== S.real.N ? ' style="' + am + '"' : '') + '>' + nOps.map(v => '<option value="' + v + '"' + (S.N === v ? ' selected' : '') + '>' + v + ' cuenta' + (v === 1 ? '' : 's') + '</option>').join('') + '</select>'
++          + (() => { const P = S.P, fs = []; S.L.forEach(o => { if (fs.indexOf(o.firma) < 0) fs.push(o.firma); });
++            return '<select id="reChF"' + (P.key !== S.real.P.key ? ' style="' + am + '"' : '') + '>' + fs.map(f => '<optgroup label="' + esc(f) + '">' + S.L.filter(o => o.firma === f).map(o => '<option value="' + esc(o.key) + '"' + (o === P ? ' selected' : '') + (o.ok ? '' : ' style="color:var(--muted)"') + '>' + esc(o.nom) + (o.ok ? '' : ' · DD no simulado') + '</option>').join('') + '</optgroup>').join('') + '</select>'
++              + '<span>Riesgo <input id="reChR" type="number" min="1" step="1" value="' + S.R1 + '" style="width:76px' + (rP ? ';' + am : '') + '"> $' + (rP ? ' <button type="button" class="hlp" data-rechr="1" title="Volver al 1 % de la cuenta">↺</button>' : '') + '</span>'
++              + (!P.ok ? '' : mc ? '<span>· ' + RE_MC_N.toLocaleString('es-ES') + ' secuencias</span>' : '<span>· pasa +' + fmtRn(P.objetivo / S.R1) + ' · quema −' + fmtRn(P.dd / S.R1) + '</span>');
+           })()
+         : '<span>LucidFlex 25K · objetivo +1.250 $ · MLL 1.000 $ · consistencia 50 % · máx. 600 $/día · R estrategia × riesgo regla v7</span>')
+       + '<button type="button" class="hlp" data-hlp="hlpCh">?</button></div>'
+-      + '<div class="mut hlpTx" id="hlpCh" hidden>' + (par ? 'Simula <b>' + RE_CHN + ' challenge' + (RE_CHN === 1 ? '' : 's') + ' a la vez</b> con las normas de la ficha elegida: objetivo, MLL trailing EOD (con su bloqueo) y consistencia. Riesgo fijo por trade; por defecto el 1 % de la cuenta. Rotación: TP o BE se queda, SL pasa el turno. Consistencia: si el margen del día es ≥ 0,4 % de la cuenta se corta ahí; si es menor, esa cuenta no opera hoy. Cambiar el riesgo es solo para probar: la vigente no cambia. «Encadenada» = simulación antigua (Lucid 25K, regla v7), solo para comparar.' + (d.chS.L.some(o => !o.ok) ? ' DD no simulado: el simulador solo modela el MLL trailing EOD; las opciones en gris tienen otro tipo de DD.' : '') : 'Simulación anterior, solo para comparar: una cuenta detrás de otra (pasa o se quema → la siguiente arranca con el trade siguiente), con el riesgo de la regla v7. No decide nada.') + '</div>'
+-      + '<table class="re"><tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>'
+-      + (par && !d.chS.P.ok ? '<tr><td colspan="6" class="mut">DD no simulado: ' + esc(d.chS.P.tipoDD) + '</td></tr>' : '')
+-      + filas.map(s => '<tr' + (par && d.chWin && s.k === d.chWin.k ? ' class="win"' : est(s) ? ' class="est"' : '') + '><td>' + esc(nom(s.k)) + (est(s) ? ' <span class="tag">en estudio</span>' : '') + nTxt(s) + '</td><td>' + s.passed + '</td><td>' + s.burned + '</td><td>' + s.open + '</td><td>' + fmtPc(s.rate) + '</td><td>' + (s.ttp ?? '—') + '</td></tr>').join('') + '</table>'
+-      + (par && d.chS.prueba ? '<div class="warn" style="margin:10px 0 0;padding:5px 10px;font-size:12px">Prueba con ' + money(d.chS.R1) + ' · no cambia la vigente</div>' : '')
+-      + (!par ? '<div class="mut" style="font-size:11px;margin-top:10px">' + pie + '</div></div>' : '<div class="mut" style="font-size:12px;margin-top:10px">Vigente: ' + esc(nom(d.chVig.k))
+-      + (!d.chWin ? '' : d.chWin.k !== d.chVig.k ? ' · la ganadora supera por ' + Math.round(d.chDif) + ' pp' + (d.chDif >= RE_CH_MEJORA ? ' (≥ 5)' + (!RE_CH_MANDA ? ' → no cambia (informativo hasta el Monte Carlo)' : d.real ? ' → cambia' : ' → cambiaría con 50 reales') : ' (< 5) → se mantiene') : ' · es la ganadora')
+-      + '</div><div class="mut" style="font-size:11px;margin-top:4px">' + pie + '</div></div>');
++      + '<div class="mut hlpTx" id="hlpCh" hidden>' + (mc ? 'Baraja los días reales (los trades de cada día van juntos y en su orden) y simula ' + RE_MC_N.toLocaleString('es-ES') + ' secuencias con la rotación real: cada trade va a la cuenta en turno, TP o BE se queda y SL pasa el turno. Usa las normas de las fichas: objetivo, MLL trailing EOD y consistencia. <b>Pass rate</b> es la media de cuentas pasadas sobre cerradas, y <b>P10–P90</b> el rango donde cae en 8 de cada 10 secuencias. <b>Beats vigente</b> es el % de secuencias en que esa gestión pasa más cuentas que la vigente, jugando las mismas secuencias; un empate cuenta como media. Manda si llega al ' + RE_MC_UMBRAL + ' %. Decide siempre con tu configuración real (challenges en rotación y su consistencia); los selectores son solo para probar.'
++        : par ? 'Simula <b>' + S.N + ' challenge' + (S.N === 1 ? '' : 's') + ' a la vez</b> con las normas de la ficha elegida: objetivo, MLL trailing EOD (con su bloqueo) y consistencia. Riesgo fijo por trade; por defecto el 1 % de la cuenta. Rotación: TP o BE se queda, SL pasa el turno. Consistencia: si el margen del día es ≥ 0,4 % de la cuenta se corta ahí; si es menor, esa cuenta no opera hoy. Es la única secuencia real: solo para comparar, decide el Monte Carlo. «Encadenada» = simulación antigua (Lucid 25K, regla v7), solo para comparar.'
++        : 'Simulación anterior, solo para comparar: una cuenta detrás de otra (pasa o se quema → la siguiente arranca con el trade siguiente), con el riesgo de la regla v7. No decide nada.')
++      + (sim && S.L.some(o => !o.ok) ? ' DD no simulado: el simulador solo modela el MLL trailing EOD; las opciones en gris tienen otro tipo de DD.' : '') + '</div>';
++    if (mc) {
++      h += '<table class="re"><tr><th>Management</th><th>Pass rate</th><th>P10–P90</th><th>Beats vigente</th><th>Trades to pass</th></tr>';
++      const E = S.P.ok && d.mcArgs ? reMcPedir.apply(null, d.mcArgs) : null, R = E && E.res;
++      let pieMc = '';
++      if (!S.P.ok) h += '<tr><td colspan="5" class="mut">DD no simulado: ' + esc(S.P.tipoDD) + '</td></tr>';
++      else if (!E) h += '<tr><td colspan="5" class="mut">Sin challenges para simular.</td></tr>';
++      else if (!R) { h += '<tr><td colspan="5" class="mut">Calculando ' + RE_MC_N.toLocaleString('es-ES') + ' secuencias…</td></tr>'; E.pro.then(() => { if (VIEW === 'risk' && RE_TAB === 'c' && RE_CHV === 'm') renderRisk(); }); }
++      else {
++        const man = reMcManda(R, d.total), vk = R.vigK, gana = man.k !== vk ? man.k : null, b = man.mejor;
++        h += ordEst(R.filas.slice().sort((p, q) => (q.rate ?? -1) - (p.rate ?? -1))).map(s => '<tr' + (gana && s.k === gana ? ' class="win"' : est(s) ? ' class="est"' : '') + '><td>' + esc(nom(s.k)) + (s.k === vk ? ' <span class="mut">· vigente</span>' : '') + (est(s) ? ' <span class="tag">en estudio</span>' : '') + nTxt(s)
++          + '</td><td>' + fmtPc(s.rate) + '</td><td><span class="mut">' + (s.p10 == null ? '—' : Math.round(s.p10) + '–' + Math.round(s.p90) + ' %') + '</span></td><td>' + (s.k === vk ? '—' : fmtPc(s.beats)) + '</td><td>' + (s.ttp ?? '—') + '</td></tr>').join('');
++        const txt = 'Vigente: ' + esc(nom(vk)) + (!b ? '' : b.beats >= RE_MC_UMBRAL
++          ? ' · ' + esc(nom(b.k)) + ' gana en el ' + fmtPc(b.beats) + ' (≥ ' + RE_MC_UMBRAL + ' %) → ' + (S.prueba ? 'solo prueba, no cambia' : !d.real ? 'cambiaría con ' + RE_MIN + ' trades reales' : 'cambia. La tarjeta de Hoy pasa a target ' + esc(nom(b.k).replace(' fijo', '')) + ' en las Evaluación.')
++          : ' · ' + esc(nom(b.k)) + ' gana en el ' + fmtPc(b.beats) + ' de las secuencias (&lt; ' + RE_MC_UMBRAL + ' %) → se mantiene');
++        pieMc = '<div class="mut" style="font-size:12px;margin-top:10px">' + txt + '</div><div class="mut" style="font-size:11px;margin-top:4px">' + R.n + ' trades reales · ' + R.dias + ' días barajados · comisión media ' + fmtRs(-d.com) + '/trade descontada</div>';
++      }
++      h += '</table>' + aviso + pieMc + '</div>';
++    } else {
++      h += '<table class="re"><tr><th>Management</th><th>Passed</th><th>Burned</th><th>Open</th><th>Pass rate</th><th>Trades to pass</th></tr>'
++        + (par && !S.P.ok ? '<tr><td colspan="6" class="mut">DD no simulado: ' + esc(S.P.tipoDD) + '</td></tr>' : '')
++        + ordEst(lst).map(s => '<tr' + (est(s) ? ' class="est"' : '') + '><td>' + esc(nom(s.k)) + (est(s) ? ' <span class="tag">en estudio</span>' : '') + nTxt(s) + '</td><td>' + s.passed + '</td><td>' + s.burned + '</td><td>' + s.open + '</td><td>' + fmtPc(s.rate) + '</td><td>' + (s.ttp ?? '—') + '</td></tr>').join('') + '</table>'
++        + (par ? aviso + '<div class="mut" style="font-size:12px;margin-top:10px">Vigente: ' + esc(nom(d.chVig.k)) + ' · solo para comparar (decide el Monte Carlo)</div>' : '')
++        + '<div class="mut" style="font-size:11px;margin-top:' + (par ? 4 : 10) + 'px">' + pie + '</div></div>';
++    }
+   } else {
+     h += '<div class="card tbl"><div class="mut" style="font-size:12px;margin-bottom:8px">R de estrategia normalizado · comisión media descontada · cambia solo si mejora ≥ 0,1R/trade</div>'
+@@ -2767,6 +2892,6 @@ document.addEventListener('change', ev => {
+   if (tg.id === 'reMod') { RE_MOD = tg.value; return renderRisk(); }
+   if (tg.id === 'reEx') { RE_EX = +tg.value || 0; return renderRisk(); }
+-  if (tg.id === 'reChN') { RE_CHN = +tg.value || 3; try { localStorage.setItem('rf-re-chn', String(RE_CHN)); } catch (e) {} return renderRisk(); }
+-  if (tg.id === 'reChF') { RE_CHF = tg.value; RE_CHR = null; try { localStorage.setItem('rf-re-chf', RE_CHF); } catch (e) {} return renderRisk(); }
++  if (tg.id === 'reChN') { RE_CHN = +tg.value || null; return renderRisk(); } // v40 · RF-48: ya no se recuerda (arranca en la configuración real)
++  if (tg.id === 'reChF') { RE_CHF = tg.value; RE_CHR = null; return renderRisk(); }
+   if (tg.id === 'reChR') { const v = Math.round(num(tg.value)); RE_CHR = v > 0 ? v : null; return renderRisk(); }
+   const k = tg.dataset && tg.dataset.chk; if (k == null) return;

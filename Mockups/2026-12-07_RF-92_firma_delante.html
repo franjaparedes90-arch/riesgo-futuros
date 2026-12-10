@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-92 · Firma delante del nombre de cuenta · APROBADO 07/12/2026</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f4f2;color:#222;max-width:760px;margin:24px auto;padding:0 12px}
+.w{background:#e9e8e3;border-radius:12px;padding:14px;margin-bottom:12px}
+.lb{font-size:12px;color:#666;margin:0 0 8px}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.c{background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px 12px}
+.c.t{border:1px solid #378ADD}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.nm{font-weight:600;font-size:15px}.sm{font-size:13px}
+.sub{font-size:12px;color:#666;margin-top:3px}
+.ch{font-size:11px;background:#FAEEDA;color:#854F0B;padding:1px 6px;border-radius:6px;margin-left:6px}
+.tg{font-size:11px;color:#666}
+.pill{font-size:11px;background:#FCEBEB;color:#A32D2D;padding:1px 6px;border-radius:6px}
+.new{background:#E6F1FB;border-radius:3px;padding:0 3px}
+ul{font-size:13px;line-height:1.6}
+</style></head><body>
+<h2>RF-92 · Firma delante del nombre de cuenta</h2>
+<p>Aprobado por Javier el 07/12/2026. En azul, lo que cambia. Los nombres son de ejemplo.</p>
+<div class="w"><p class="lb">Ahora</p><div class="row">
+<div class="c t"><div class="top"><span><span class="nm">Grupo A</span><span class="ch">⚠ Verificá lotes</span></span><span class="tg">En turno</span></div>
+<div class="sub">Cuenta 001 + Cuenta 001 · copia 1:1 · <span class="pill">🔴 Crítica · de Cuenta 001</span></div>
+<div class="sub">Líder: Cuenta 001 · Corta: Cuenta 001 (420 $)</div></div>
+<div class="c"><div class="top"><span class="nm sm">Cuenta 003</span><span class="tg">siguiente</span></div><div class="sub">Challenge</div></div>
+</div></div>
+<div class="w"><p class="lb">Propuesta RF-92</p><div class="row">
+<div class="c t"><div class="top"><span><span class="nm">Grupo A</span><span class="ch">⚠ Verificá lotes</span></span><span class="tg">En turno</span></div>
+<div class="sub"><span class="new"><b>Lucid</b> · Cuenta 001</span> + <span class="new"><b>MFFU</b> · Cuenta 001</span> · copia 1:1 · <span class="pill">🔴 Crítica · de MFFU · Cuenta 001</span></div>
+<div class="sub">Líder: <span class="new">Lucid · Cuenta 001</span> · Corta: <span class="new">MFFU · Cuenta 001</span> (420 $)</div></div>
+<div class="c"><div class="top"><span class="nm sm"><span class="new">MFFU · Cuenta 003</span></span><span class="tg">siguiente</span></div><div class="sub">Challenge</div></div>
+</div>
+<div class="c t" style="margin-top:10px"><div class="top"><span><span class="nm"><span style="color:#666;font-weight:400">MFFU ·</span> Cuenta 002</span><span class="ch">⚠ Verificá lotes</span></span><span class="tg">En turno</span></div><div class="sub">Challenge</div></div>
+</div>
+<h3>Reglas</h3>
+<ul>
+<li>Un solo cambio: la función que acorta el nombre (<code>nomCorto</code>, hoy quita la firma) pasa a devolver <b>Firma · nombre</b>, con la firma sacada del campo <b>Firma</b> de la cuenta (no del nombre escrito). Si el nombre ya empieza por la firma, no se repite. Sin firma → solo el nombre.</li>
+<li>Rige en todos los sitios donde Hoy usa ese nombre: cuenta suelta (en turno y «siguiente»), cuentas del grupo, «de X» del estado (RF-85), Líder / Corta (RF-60).</li>
+<li>El nombre del grupo (Grupo A, editable) no cambia. Sin filas, pantallas ni textos nuevos.</li>
+<li>La firma se ve tal cual está escrita en el campo Firma (p. ej. «Lucid», «MFFU»).</li>
+</ul>
+</body></html>

@@ -13,6 +13,29 @@ Javier 10/12: el campo se guarda solo, no es algo que se elija; el aviso «1 tra
 **Cómo se probó**: JS sin errores de sintaxis (node --check). Se comprueba con el flujo real cuando Pedro abra la app: su #53 pasa a Sí y no sale aviso.
 **Queda:** —
 
+## v49.2 · 09/12/2026 · RF-96 · Franja de inactividad solo al entrar al turno
+- Decidido por Javier el 09/12 (norma minimalista): la franja ámbar ⏳ sale SOLO cuando la cuenta cumple el criterio de v49.1 (entra al turno), con «pasa a ser la próxima…». Fuera de eso no se muestra nada; no se guarda estado.
+- Código: fuera el campo `aviso` de `inactInfo` (el informativo con 75 % / ≤ 5 de sesión); `avisosCuentas` muestra la franja con `r.alerta`. Criterio, rotación y tests de v49.1 sin cambios.
+- Tests (`tests/inactividad.test.mjs`, 10 en total): MFFU con 0, 1 o 2 días de sesión sin operar → sin franja; con 3 sin operar (= 2 restantes, el umbral) → franja; MFFU con 2 restantes → franja + «próxima»; Lucid 30 con 5 restantes → franja, con 10 → nada.
+
+## v49.1 · 09/12/2026 · RF-96 · Arreglo de la alerta de inactividad
+- Fallo visto en uso real el 09/12: «MFFU · Cuenta 001» (7 días naturales) salía «1 días sin operar · quedan 6 de 7 · 4 días de sesión» y aun así «pasa a ser la próxima a operar por inactividad»; tras un SL en la MFFU el turno no pasaba al Grupo B.
+- Causa: `inactInfo` tenía dos disparadores (v34 · RF-29): ≥ 75 % del plazo en días naturales **o** quedan ≤ 5 días de sesión. Con 7 naturales (~5 de sesión) el segundo se cumple siempre.
+- Arreglo (corrige lo acordado el 07/12, aviso hacia el día 5): un solo criterio, `alerta = ses ≤ max(2, ceil(25 % × sesTot))`, donde `sesTot` = días de sesión de la última actividad al límite (sin fines de semana ni festivos de EE. UU.). MFFU 7 → 2; Lucid 30 → ~6.
+- La línea ámbar informativa se ve igual que antes (campo `aviso`, solo visual); la frase «pasa a ser la próxima…» y el cambio de turno solo con `alerta`. Sin cambios visuales.
+- Tests: `tests/inactividad.test.mjs` (`node --test tests/`) carga las funciones reales de index.html: MFFU con SL ayer → turno Grupo B; MFFU con 2 ses. → entra, con 3 → no; Lucid 30 con 10 → no, con 5 → sí; dos en riesgo → la de menos días; trade hoy reinicia.
+
+## v49 · 08/12/2026 · RF-95 · Risk engine › Funded: bloque «Decisión»
+Mockup aprobado: `Mockups/2026-12-08_RF-95_funded-decision.html`. Solo visual: el motor no cambia (RF-52).
+- **Bloque «Decisión»** debajo de la tabla de estados (`table.re.reFu`) y encima de «Ranking completo», con el estilo del de Challenge (v41 · RF-79): «Trades reales n/50 ✓» y una fila por grupo de estados (Acel. · Normal / Defensa · Crítica); si los dos estados del grupo tienen distinta vigente, una fila por estado.
+- **Cada fila**: Vigente (`funded[est].k`) · más cercana (la candidata elegible —positiva sin su 5 % de mejores trades; en Win rate además con Expectancy > 0— con mejor criterio, sin contar la vigente) · ventaja frente a la meta con barra y raya amarilla: Expectancy +X R de +0,10R (`RE_FUND_MEJORA`) / Win rate +X pts de +5 pts (`RE_MEJORA_WR`) → «se mantiene» o «cambia → …» en verde con la barra llena. Sin candidata → «sin candidata válida», sin barra. Ventaja negativa = barra vacía. Con menos de 50 trades reales y ventaja ≥ meta: «cambiaría con 50 trades reales» (manda la Tabla maestra); con sesión LND/Todas: «informativo, manda NY» (igual que Challenge).
+- **Quitado**: la línea «↳ X gana en … pero no cambia» (y su «?») de cada fila de la tabla de estados, sus números atenuados en Expectancy / Win rate, y el umbral del texto de cabecera. La explicación del umbral pasa al «?» del bloque; el «?» de la cabecera queda con el criterio de cada estado.
+- CSS nuevo: `.fuDr` (fila en rejilla, una columna en < 700 px) y `.fuBar`.
+
+**Archivos**: `index.html`.
+**Cómo se probó**: JS del módulo sin errores de sintaxis; el código real del bloque y de la tabla, extraído de index.html, renderizado con el CSS de la app y datos de ejemplo en tres casos (los del mockup: +0,04R y +2 pts → se mantiene; meta alcanzada → «cambia → 2R fijo» en verde y grupo Acel./Normal partido en dos filas; ventaja negativa, < 50 trades y sin candidata válida). Prueba en `Claude outputs/RF-95_capturas/`. Con datos reales necesita sesión de Firebase: comprobar al abrir la app.
+**Queda:** publicar (diff en `Claude outputs/RF-95_v49_diff.txt`, OK de Javier).
+
 ---
 
 ## v48 · 08/12/2026 · RF-40 · Solicitar payout
