@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.3 · 10/12/2026 · RF-87 · «Cuenta para estadística» se corrige sola
+Javier 10/12: el campo se guarda solo, no es algo que se elija; el aviso «1 trade no cuadra…» le salía a Pedro (#53, guardado antes de v42) y no se podía arreglar (Guardar cambios desactivado sin cambios).
+- **csAutoFix** (sustituye a `migrarRF87`, que solo corría para el admin y solo con #52/#54/#55): al cargar, cada usuario (no en vista de solo lectura) recalcula con `csRegla` y guarda `cuentaStats` + `detalle['Cuenta para Estadística']` de sus trades desde W49 que no cuadran; marca `csAutoFix` con la hora.
+- **Fuera el aviso ámbar de Trades** (`trCs` queda vacío): ya no puede quedar un trade descuadrado.
+
+**Archivos**: `index.html`.
+**Cómo se probó**: JS sin errores de sintaxis (node --check). Se comprueba con el flujo real cuando Pedro abra la app: su #53 pasa a Sí y no sale aviso.
+**Queda:** —
+
+---
+
 ## v48 · 08/12/2026 · RF-40 · Solicitar payout
 Mockup aprobado: `Mockups/2026-12-08_RF-40_solicitar-payout.html` (v2). Reutiliza RF-77 (normas de la funded) y el 💵 Retiro de Contabilidad; sin pantallas, filas ni estados de cuenta nuevos.
 - **Aviso en Hoy** (verde, mismo patrón que «🎯 challenge superada»): funded activa con *Retiros hasta real* > 0 y disponible = balance − (mínimo bloqueado o mínimo + margen × DD) ≥ retiro mínimo → «💵 <Grupo · cuenta> · X $ disponibles para retirar… hoy se opera <siguiente>» con botón **💵 Solicitar payout**. En el retiro N−1: «Último retiro → retira el máximo y abandona la cuenta». Paso manual: nada se pausa sin pulsar.
