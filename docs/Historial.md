@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.5 · 10/12/2026 · RF-99 · Risk engine: herencia al ramificar por modelo
+Fallo: cuando un modelo llegaba a 50 trades reales, su vigente arrancaba en 1,5R (Challenge) y en la Tabla maestra (Funded), así que podía saltar hacia atrás respecto de lo general.
+- **reVigDe(scope)** (nueva): un modelo sin vigente propia hereda la de lo general (`RE_VIG['']`: challenge y funded por estado; por estado, la propia del modelo pisa a la general). Sin vigente general, como antes.
+- La usan **reDecidir** (guard) y **reMcDecidir** (vigK/cur): el Monte Carlo del modelo compara contra la heredada; solo cambia con ≥ 80 % Beats vigente. Funded: umbral por criterio sin cambios.
+- **reGuardar**: lo general se procesa primero; si cambió, un modelo que ramifica en la misma carga hereda lo de hoy.
+- Solo lógica; calibración RF-52 intacta. Ningún modelo había llegado a 50 (ORB 22/50): nada que corregir en datos.
+
+**Archivos**: `index.html`, `tests/herencia.test.mjs`. Diff: `Claude outputs/RF-99_v49.5_diff.txt`. Commit f6790b9.
+**Prueba**: `node --test tests/*.test.mjs` → 15/15 (con v49.4 fallan 3 de los 5 de herencia). Caso simulado: general 2R + modelo con 50 trades → arranca en 2R y no vuelve a 1,5R.
+**Queda:** confirmar en la web que la versión en vivo es v49.5.
+
 ## v49.4 · 10/12/2026 · arreglo · estado de la funded sin el daily loss limit
 Javier 10/12: al pasar la MFFU 50K a funded (DD 2.000 $, DLL 1.000 $) la tarjeta salía en Defensa (300 $ · 1R) estando en máximos: `calcEstado` medía el % con `min(margen, quedaDia)`, así que una cuenta con DLL = 50 % del DD nunca podía pasar de Defensa.
 - **calcEstado**: el % del estado = margen ÷ DD (sin el DLL). `efectivo` (con el DLL de hoy) se queda para los SL que aguanta, el riesgo en rojo y el bloqueo del día de v46. Devuelve también `quedaDia`.
