@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.6 · 11/12/2026 · RF-65 · Modo descanso
+Mockup aprobado: `Mockups/2026-12-10_RF-65_modo-descanso.html` (reglas en la nota de RF-65 del Tablero).
+- **festivoEEUU(f)** por regla (sustituye la lista fija `FEST_EEUU`): Año Nuevo, MLK, Presidents, Viernes Santo, Memorial, Juneteenth, 4 de julio, Labor, Thanksgiving, Navidad; observado sáb→vie, dom→lun (Año Nuevo en sábado no se adelanta). `completo` = cierre completo del CME (Año Nuevo, Viernes Santo, Navidad). `esSesion` (inactividad) la usa.
+- **Descanso** (`descansa`, `proxSesion`, `descansoHtml`): fin de semana (las dos sesiones) y festivos (NY siempre; LND solo con cierre completo) → en el hueco de la checklist, «☾ Sábado · descanso — hoy no se opera · Próxima sesión: lun 14/12» o «🏖 Lun 18/01 · festivo EE. UU. (MLK) — …». Tarjeta con etiqueta «Siguiente»; TP/SL/BE igual.
+- **cierreTemprano(f)**: viernes tras Thanksgiving y 24/12 (si es día de sesión) → aviso ámbar «⏱ Sesión corta» encima de la checklist.
+- **ctxTexto**: «Festivo · <nombre del catálogo>» (antes siempre «Festivo EE. UU. · …»). Bank holidays UK: sin código, como noticia de tipo festivo desde la checklist.
+
+**Archivos**: `index.html`, `tests/descanso.test.mjs`. Diff: `Claude outputs/RF-65_v49.6_diff.txt`. Commit 35f722c.
+**Prueba**: `node --test tests/*.test.mjs` → 23/23 (la regla coincide día por día con la lista vieja 2026–2027). No visto en pantalla (login).
+**Queda:** ver la línea de descanso el sábado 12/12. Propuesta sin aplicar: «Festivo EE. UU.» → «Festivo» en el selector de contexto y en el ítem de la checklist.
+
 ## v49.5 · 10/12/2026 · RF-99 · Risk engine: herencia al ramificar por modelo
 Fallo: cuando un modelo llegaba a 50 trades reales, su vigente arrancaba en 1,5R (Challenge) y en la Tabla maestra (Funded), así que podía saltar hacia atrás respecto de lo general.
 - **reVigDe(scope)** (nueva): un modelo sin vigente propia hereda la de lo general (`RE_VIG['']`: challenge y funded por estado; por estado, la propia del modelo pisa a la general). Sin vigente general, como antes.
