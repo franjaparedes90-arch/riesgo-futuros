@@ -4,6 +4,19 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.8 · 14/12/2026 · RF-103 · Target difuminado hasta elegir modelo
+Mockup aprobado: `Mockups/2026-12-14_RF-103_target-difuminado.html` (commit b2c4484).
+- **mdlObligatorio()**: true en cuanto UN modelo tiene ≥ RE_MIN (50) trades reales en reBase() (NY, igual que la decisión). `mdlFalta()` = obligatorio y sin MODELO_SEL.
+- **reChipsHtml**: con un modelo en 50 desaparece «Todos»; sin modelo elegido, línea «Gestión: elegí el modelo ?».
+- **tarjetaTurno**: tile Target con clase `.blr` (blur 8px + «Elegí modelo») mientras falte el modelo; la tarjeta lleva clase `mdl` y en pantalla completa (⛶) se muestran los chips (sin la línea Gestión).
+- **qrHtml / qrGuardar**: Guardar apagado y aviso «Elegí el modelo.» si falta.
+- **qrConfirmar**: el registro rápido guarda `t.modelo = MODELO_SEL` (antes no lo guardaba; se ponía al Completar). Tras guardar, si es obligatorio, MODELO_SEL vuelve a '' (vuelve a difuminado).
+- Regla de métricas (Javier): el trade cuenta siempre, también para el 50 de su modelo; usar otro target es incumplimiento aparte.
+- Hasta el primer 50 (hoy ORB 22/50) todo igual que v49.7.
+Prueba: tests/modelo.test.mjs (3 nuevos; 30/30). En la web (v49.8 en vivo, Claude in Chrome, datos reales): estado real sin cambios («Todos» presente, sin blur); copia de la página en la pestaña con mdlObligatorio forzado a true (sin guardar nada): sin «Todos», Target difuminado, Guardar apagado; al elegir ORB se ve el target y Guardar se activa; en ⛶ salen los 4 chips y se puede cambiar de modelo.
+
+---
+
 ## v49.7 · 14/12/2026 · RF-98 (Jornal) + RF-34 · Hoy más limpio y tarjeta a pantalla completa
 Mockup aprobado: `Mockups/2026-12-14_RF-98_jornal-limpio_RF-34.html` (bajado de Drive, commit ed21f60).
 - **tarjetaTurno**: fuera la línea de cuentas del grupo bajo el nombre («X + Y · copia 1:1»); la línea fina queda con el estado (o la pastilla de la peor, RF-85). Quedan «Líder · Corta» del desplegable (grupoDesplegable).
