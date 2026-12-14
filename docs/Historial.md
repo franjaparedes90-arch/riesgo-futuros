@@ -4,6 +4,19 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v49.7 · 14/12/2026 · RF-98 (Jornal) + RF-34 · Hoy más limpio y tarjeta a pantalla completa
+Mockup aprobado: `Mockups/2026-12-14_RF-98_jornal-limpio_RF-34.html` (bajado de Drive, commit ed21f60).
+- **tarjetaTurno**: fuera la línea de cuentas del grupo bajo el nombre («X + Y · copia 1:1»); la línea fina queda con el estado (o la pastilla de la peor, RF-85). Quedan «Líder · Corta» del desplegable (grupoDesplegable).
+- **nomCorto** (fallo vs RF-92): firma corta = primera palabra de `c.firma`. Si el nombre ya empieza por ella no se antepone («Lucid · Cuenta 003», antes «Lucid Trading · Lucid · Cuenta 003»); si no, «Lucid · LFE025-…». **nomLista**: en la lista de un grupo (tarjeta «siguiente»), la firma solo en la primera de cada firma. nomCorto solo se usa en Hoy y Gestión de copias (Trades, Cuentas y CSV no lo usan).
+- **qrHtml**: el texto «P&L de la líder…; las copias llevan el mismo trade (1:1)» pasa a un «?» junto a Guardar.
+- **RF-34**: botón ⛶ en la esquina de la tarjeta en turno → clase `.fs` (position fixed, z-index 45, por debajo de las ventanas de confirmar) sobre la MISMA tarjeta: se ven riesgo, target, consistency margin, SL de la sesión, avisos, TP/SL/BE y Guardar (mismos ids, mismo guardado); se ocultan línea fina, desplegable del grupo y chips de modelo; arriba «Líder: X · estado». Se cambia la clase en sitio (no se pierde lo escrito) y `HOY_FS` la conserva al repintar. Esc o ✕ para volver.
+
+**Archivos**: `index.html`, `tests/nomcorto.test.mjs`. Diff y capturas: `Claude outputs/RF-98_RF-34_v49.7_diff.txt`, `RF-98_v49.7_hoy.png`, `RF-34_v49.7_pantalla-completa.png`. Commit 239b1c3 (main, blob 5e3a7cd = local).
+**Prueba**: navegador headless con Firebase simulado (Grupo B: Lucid · Cuenta 003 + LFE025-…TEST006; Leader 1 con 3 cuentas; MFFU suelta): textos como el mockup, guardar TP desde pantalla completa (confirmación encima, guardado #1), Esc vuelve; sin errores de consola; `node --test tests/*.test.mjs` 27/27.
+**Queda**: prueba con datos reales en la web (sesión en la nube sin acceso a github.io ni al login de Javier); después, Hecho en el Tablero (RF-34 y nota de RF-98).
+
+---
+
 ## v49.6 · 11/12/2026 · RF-65 · Modo descanso
 Mockup aprobado: `Mockups/2026-12-10_RF-65_modo-descanso.html` (reglas en la nota de RF-65 del Tablero).
 - **festivoEEUU(f)** por regla (sustituye la lista fija `FEST_EEUU`): Año Nuevo, MLK, Presidents, Viernes Santo, Memorial, Juneteenth, 4 de julio, Labor, Thanksgiving, Navidad; observado sáb→vie, dom→lun (Año Nuevo en sábado no se adelanta). `completo` = cierre completo del CME (Año Nuevo, Viernes Santo, Navidad). `esSesion` (inactividad) la usa.
