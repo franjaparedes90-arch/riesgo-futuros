@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-103 · Target difuminado hasta elegir modelo</title>
+<style>
+:root{--bg:#0b1020;--card:#121a2e;--card2:#18213a;--line:#26314f;--tx:#e6ebf5;--mut:#8b97b3;--pri:#3b82f6;--pos:#22c55e;--neg:#ef4444;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,Segoe UI,Arial}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col h3{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.card{background:var(--card);border:1px solid var(--pri);border-radius:12px;padding:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:13px}.hd b{font-size:14px}
+.lotes{background:#3a2a07;color:var(--amb);border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
+.fine{color:var(--mut);font-size:12px;margin:2px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri)}
+.gest{color:var(--mut);font-size:12px;margin:6px 0 8px}.gest a{color:var(--pri)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--card2);border-radius:8px;padding:8px 10px;position:relative}
+.tile small{color:var(--mut);font-size:11px}.tile .v{font-size:24px;font-weight:700}
+.blur .v,.blur .be{filter:blur(7px);user-select:none}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--tx);font-weight:600}
+.cm{color:var(--mut);font-size:12px;margin:8px 0}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.btns span{background:var(--card2);border-radius:6px;text-align:center;padding:6px;font-size:13px}
+.tp{color:var(--pos)}.sl{color:var(--neg)}
+.save{display:flex;gap:6px;margin-top:8px}.save i{flex:1;background:var(--card2);border-radius:6px;padding:6px;color:var(--mut);font-size:12px;font-style:normal}
+.g{background:var(--pri);color:#fff;border-radius:6px;padding:6px 12px;font-size:13px}.g.off{opacity:.4}
+.new{outline:2px dashed var(--amb);outline-offset:3px;border-radius:8px}
+.notes{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px}
+.notes li{margin:3px 0}
+</style></head><body><main>
+<h1>RF-103 · Target difuminado hasta elegir el modelo</h1>
+<p class="sub">Pantalla Hoy › tarjeta en turno. Se reutilizan los chips de modelo y los tiles que ya existen; no se añaden filas. Lo nuevo va con borde punteado amarillo.</p>
+<div class="grid">
+
+<div class="col"><h3>A · Hoy (ningún modelo en 50): sin cambios</h3>
+<div class="card"><div class="hd"><b>Grupo B<span class="lotes">⚠ Verificá lotes</span></b><span>⛶</span></div>
+<div class="fine">Líder: Lucid · Cuenta 003 · Normal</div>
+<div class="chips"><span class="chip on">Todos</span><span class="chip">1 · ORB</span><span class="chip">2 · AMD + IFVG</span><span class="chip">3 · Liquidez ext.</span><span class="chip">4 · Continuación</span></div>
+<div class="gest">Gestión: Tabla maestra · 22/50 reales ? <a>Risk engine →</a></div>
+<div class="tiles"><div class="tile"><small>Riesgo</small><div class="v">200 $</div></div><div class="tile"><small>Target</small><div class="v">2R</div></div></div>
+<div class="cm">Consistency margin 500 $ ?</div>
+<div class="btns"><span class="tp">TP</span><span class="sl">SL</span><span>BE</span></div>
+<div class="save"><i>Monto $</i><i>Nota</i><span class="g">Guardar</span></div></div></div>
+
+<div class="col"><h3>B · Algún modelo llegó a 50 · sin elegir</h3>
+<div class="card"><div class="hd"><b>Grupo B<span class="lotes">⚠ Verificá lotes</span></b><span>⛶</span></div>
+<div class="fine">Líder: Lucid · Cuenta 003 · Normal</div>
+<div class="chips new"><span class="chip">1 · ORB</span><span class="chip">2 · AMD + IFVG</span><span class="chip">3 · Liquidez ext.</span><span class="chip">4 · Continuación</span></div>
+<div class="gest">Gestión: elegí el modelo ? <a>Risk engine →</a></div>
+<div class="tiles"><div class="tile"><small>Riesgo</small><div class="v">200 $</div></div><div class="tile blur new"><small>Target</small><div class="v">2R</div><div class="veil">Elegí modelo</div></div></div>
+<div class="cm">Consistency margin 500 $ ?</div>
+<div class="btns"><span class="tp">TP</span><span class="sl">SL</span><span>BE</span></div>
+<div class="save"><i>Monto $</i><i>Nota</i><span class="g off new" title="Elegí el modelo">Guardar</span></div></div></div>
+
+<div class="col"><h3>C · Elegido «1 · ORB» (ORB 50/50)</h3>
+<div class="card"><div class="hd"><b>Grupo B<span class="lotes">⚠ Verificá lotes</span></b><span>⛶</span></div>
+<div class="fine">Líder: Lucid · Cuenta 003 · Normal</div>
+<div class="chips"><span class="chip on">1 · ORB</span><span class="chip">2 · AMD + IFVG</span><span class="chip">3 · Liquidez ext.</span><span class="chip">4 · Continuación</span></div>
+<div class="gest">Gestión: Real del modelo · 50/50 ? <a>Risk engine →</a></div>
+<div class="tiles"><div class="tile"><small>Riesgo</small><div class="v">200 $</div></div><div class="tile"><small>Target</small><div class="v">1,5R</div></div></div>
+<div class="cm">Consistency margin 500 $ ?</div>
+<div class="btns"><span class="tp">TP</span><span class="sl">SL</span><span>BE</span></div>
+<div class="save"><i>Monto $</i><i>Nota</i><span class="g">Guardar</span></div></div></div>
+</div>
+
+<div class="notes"><b>Cómo funciona</b>
+<ul>
+<li><b>A</b>: mientras ningún modelo tenga 50 trades reales, la tarjeta queda igual que hoy.</li>
+<li><b>B</b>: cuando el primer modelo llega a 50, desaparece el chip «Todos». Al abrir la tarjeta, el target sale difuminado y Guardar queda apagado. El riesgo y el consistency margin se siguen viendo.</li>
+<li><b>C</b>: al tocar un modelo se ve su target. Si los modelos que aún no llegaron a 50 siguen con la gestión general, muestran ese target. Se puede cambiar de chip.</li>
+<li>Al guardar TP, SL o BE, el trade se guarda <b>con el modelo elegido</b>. Hoy el registro rápido no lo guarda. Después la tarjeta vuelve a B.</li>
+<li>Lo mismo en la pantalla completa (⛶), porque usa los mismos campos.</li>
+<li>El trade cuenta siempre para las métricas y para el 50 de su modelo. Si el target que se usó no era el del modelo, se marca como incumplimiento aparte.</li>
+</ul></div>
+</main></body></html>
