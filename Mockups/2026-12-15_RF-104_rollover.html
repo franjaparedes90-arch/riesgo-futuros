@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>RF-104 · Semanas de rollover</title>
+<style>
+:root{--bg:#0b1020;--card:#121a2e;--card2:#18213a;--line:#26314f;--tx:#e6ebf5;--mut:#8b97b3;--pri:#3b82f6;--pos:#22c55e;--neg:#ef4444;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,Segoe UI,Arial}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.col h3{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card.turno{border-color:var(--pri)}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:13px}.hd b{font-size:14px}
+.fine{color:var(--mut);font-size:12px;margin:2px 0 8px}
+.newsl{border-radius:8px;padding:7px 10px;margin:8px 0;font-size:13px;border:1px solid}
+.newsl.alto{background:#3a1212;border-color:#7f1d1d;color:#fca5a5}
+.newsl.medio{background:#3a2a07;border-color:#7c5a10;color:#fcd34d}
+.hlp{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--mut);color:var(--mut);font-size:11px;text-align:center;line-height:14px;margin-left:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--card2);border-radius:8px;padding:8px 10px}
+.tile small{color:var(--mut);font-size:11px}.tile .v{font-size:24px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}
+.imp{border-radius:6px;padding:1px 6px;font-size:11px;white-space:nowrap}
+.imp.alto{background:#3a1212;color:#fca5a5}.imp.roll{background:#1e2a4a;color:#93c5fd}.imp.venc{background:#2a1e4a;color:#c4b5fd}
+.chips{display:flex;gap:6px;margin-bottom:8px}.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 9px;font-size:12px}.chip.on{background:var(--pri);border-color:var(--pri)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr) 1.2fr;gap:4px;font-size:11px}
+.cal div{background:var(--card2);border-radius:6px;padding:4px;min-height:44px;position:relative}
+.cal .h{background:none;min-height:auto;color:var(--mut);text-align:center}
+.cal .ico{position:absolute;top:3px;right:4px}
+.new{outline:2px dashed var(--amb);outline-offset:3px;border-radius:8px}
+.notes{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px}
+.notes li{margin:4px 0}
+</style></head><body><main>
+<h1>RF-104 · Semanas de rollover (NQ / MNQ)</h1>
+<p class="sub">Sin pantallas, filas ni catálogo nuevos: la app calcula las semanas por fecha y reutiliza la línea de noticias, las etiquetas de contexto, la tabla «Por contexto» y el calendario. Lo nuevo va con borde punteado amarillo.</p>
+<div class="grid">
+
+<div class="col"><h3>A · Hoy · tarjeta en turno (esta semana)</h3>
+<div class="card turno"><div class="hd"><b>Grupo B</b><span>⛶</span></div>
+<div class="fine">Líder: Lucid · Cuenta 003 · Normal</div>
+<div class="newsl medio new">⏳ Semana de vencimiento · el contrato vence el vie 18/12<span class="hlp" title="Rollover trimestral de NQ/MNQ (mar · jun · sep · dic). Semana del roll: la del jueves 8 días antes del vencimiento (liquidez pasando al contrato siguiente). Semana de vencimiento: la del 3.er viernes. Solo es un aviso: no bloquea ni cambia el riesgo.">?</span></div>
+<div class="tiles"><div class="tile"><small>Riesgo</small><div class="v">200 $</div></div><div class="tile"><small>Target</small><div class="v">1,5R</div></div></div>
+<p class="fine" style="margin-top:8px">La semana pasada habría dicho: <b>🔄 Semana de rollover · roll el jue 10/12</b>. Si ese día hay noticias, salen las dos líneas (primero la de noticias). Mismo estilo ámbar que una noticia de impacto medio.</p>
+</div></div>
+
+<div class="col"><h3>B · Trades · columna Contexto (y 👁 / CSV)</h3>
+<div class="card"><table>
+<tr><th>#</th><th>Fecha</th><th>Modelo</th><th>R</th><th>Contexto</th></tr>
+<tr><td>71</td><td>15/12</td><td>ORB</td><td class="pos">+1,5R</td><td><span class="new imp venc">⏳ Venc.</span></td></tr>
+<tr><td>70</td><td>11/12</td><td>Continuación</td><td class="neg">−1,0R</td><td><span class="imp alto">🔴 Noticias · PPI 14:30</span> <span class="new imp roll">🔄 Roll</span></td></tr>
+<tr><td>69</td><td>09/12</td><td>ORB</td><td class="pos">+1,5R</td><td><span class="new imp roll">🔄 Roll</span></td></tr>
+<tr><td>68</td><td>03/12</td><td>Liquidez ext.</td><td class="mut">0,0R</td><td class="mut">—</td></tr>
+</table>
+<p class="fine" style="margin-top:8px">Se calcula por fecha: no se guarda nada en el trade, así que sale igual en tu cuenta, en la de José y en la de Pedro, también en los trades ya registrados. El CSV suma una columna «Rollover» (Roll / Venc. / vacío).</p>
+</div></div>
+
+<div class="col"><h3>C · Dashboard · tabla «Por contexto»</h3>
+<div class="card"><div class="chips new"><span class="chip">Noticias</span><span class="chip on">Rollover</span></div>
+<table><tr><th>Contexto</th><th>Trades</th><th>Win rate</th><th>Expectancy</th></tr>
+<tr><td>Normal</td><td>58</td><td>48 %</td><td class="pos">+0,21R</td></tr>
+<tr><td><span class="imp roll">🔄 Semana del roll</span></td><td>7</td><td>43 %</td><td class="pos">+0,07R</td></tr>
+<tr><td><span class="imp venc">⏳ Semana de vencimiento</span></td><td>6</td><td>33 %</td><td class="neg">−0,17R</td></tr>
+</table>
+<p class="fine" style="margin-top:8px">Cifras de ejemplo. Los filtros globales (meses, modelo, sesión…) aplican igual. Es la vista que se usará en la revisión trimestral (RF-105).</p>
+</div></div>
+
+<div class="col"><h3>D · Calendario · celda SEMANA</h3>
+<div class="card"><div class="cal">
+<div class="h">Lun</div><div class="h">Mar</div><div class="h">Mié</div><div class="h">Jue</div><div class="h">Vie</div><div class="h">SEMANA</div>
+<div>7</div><div>8</div><div>9</div><div>10</div><div>11<span class="ico">🔴</span></div><div class="new">+0,5R<span class="ico">🔄</span></div>
+<div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div class="new">+1,5R<span class="ico">⏳</span></div>
+</div>
+<p class="fine" style="margin-top:8px">Solo un icono en la esquina de la celda SEMANA (como los iconos de noticias); el nombre sale al pasar el ratón.</p>
+</div></div>
+
+</div>
+<div class="notes"><b>Notas</b><ul>
+<li>Sin «apartado de eventos» en el catálogo: el rollover sigue un calendario fijo y la app lo calcula sola, así que no hay nada que cargar. Los demás eventos (festivos, noticias) siguen como hasta ahora.</li>
+<li>BT: no se toca el código de la hoja. En la revisión trimestral (RF-105) se cruzan los trades del BT con las mismas semanas por fecha.</li>
+<li>Solo es un aviso: no cambia riesgo, rotación ni Risk engine. La decisión de operar o no va en RF-105, con datos.</li>
+</ul></div>
+</main></body></html>
