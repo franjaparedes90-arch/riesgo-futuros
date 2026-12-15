@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50 · RF-104 · Semanas de rollover NQ/MNQ (15/12/2026)
+- Mockup: Mockups/2026-12-15_RF-104_rollover.html (aprobado 15/12/2026).
+- `rolloverDe(fecha)`: cálculo puro por fecha, sin guardar nada en Firestore. Vencimiento = 3.er viernes de mar/jun/sep/dic; roll = jueves 8 días antes; semana = lun–vie. Vale para todos los usuarios y para los trades ya registrados.
+- Hoy: `rolloverLinea()` debajo de `noticiasLinea()` en la tarjeta en turno (estilo newsl medio, «?» hlpRoll). Solo aviso.
+- Trades: `ctxTagT(t)` añade 🔄 Roll / ⏳ Venc. junto al contexto de noticias; 👁 con fila «Rollover»; CSV con columna «Rollover» (Roll / Venc. / vacío).
+- Dashboard › Por contexto: chips Noticias | Rollover (`DASH_CTX`, `rollKey`, `rollEtiq`).
+- Calendario: icono 🔄/⏳ en la celda SEMANA.
+- Probado: 07–11/12/2026 = roll (10/12), 14–18/12/2026 = venc. (18/12), 08–12/03/2027 roll, 15–19/03/2027 venc.; fines de semana y otras semanas = nada. `node --check` OK.
+
 ## v49.8 · 14/12/2026 · RF-103 · Target difuminado hasta elegir modelo
 Mockup aprobado: `Mockups/2026-12-14_RF-103_target-difuminado.html` (commit b2c4484).
 - **mdlObligatorio()**: true en cuanto UN modelo tiene ≥ RE_MIN (50) trades reales en reBase() (NY, igual que la decisión). `mdlFalta()` = obligatorio y sin MODELO_SEL.
