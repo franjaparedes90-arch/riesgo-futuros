@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.1 · 17/12/2026 · RF-109 · Cambiar la cuenta de un trade copiado
+Fallo (caso real #66, 16/12 09:14 LND, −156 $): al editar un trade y cambiarle la cuenta, las ejecuciones se quedaban en el grupo viejo y «Estado de la cuenta al entrar» tomaba el estado actual. Sin cambio de reglas ni de pantalla.
+- **cambiarCuentaForm()**: rehace las ejecuciones con el grupo de la cuenta nueva (líder + copias 1:1, mismo $) y quita las del viejo; cuenta sin grupo (o una copia suelta) = sin ejecuciones. Al editar no entra una copia que ya estaba pausada por payout en la fecha del trade. Si se vuelve a la cuenta guardada se recupera lo guardado (patas anuladas incluidas), salvo que sus ejecuciones fueran de otro grupo (caso #66): entonces se rehacen.
+- **estadoAlEntrar() / estadoCuentaAl()**: balance sincronizado ± trades según fecha y hora, sin contar el propio trade (si es anterior a la sincronización, su $ ya está en el balance de la firma y se descuenta); umbrales de calcEstado; retiros posteriores ya sincronizados se vuelven a sumar; con 2+ funded en el grupo manda la más deteriorada (RF-85); antes del paso a funded = Challenge. También se usa en «Nuevo trade» al cambiar la cuenta.
+- Límite: para trades anteriores a la última sincronización se usa el mínimo sincronizado (la app no guarda los mínimos anteriores; ver RF-107).
+- No cambia: el turno al editar, y la captura «Plan al abrir» (RF-22: no se recalcula nunca, así que sigue mostrando el plan y el riesgo del grupo original).
+
+**Archivos**: `index.html`, `tests/cambiocuenta.test.mjs` (9 nuevos), `CLAUDE.md`.
+**Cómo se probó**: 39/39 tests; emulador de Firebase (Auth + Firestore, datos de ejemplo) con el formulario real: trade copiado de Leader 1 → Cuenta 003, guardado con ejecuciones 003 + copia, Defensa (24.547 sobre 24.000, con balance actual 25.091), turno sin mover; y el caso «cuenta 003 con patas de Leader 1» reparado cambiando a otra cuenta y volviendo a la 003.
+**Queda:** Javier rehace el #66 en producción: ✎ → elegir otra cuenta → volver a Cuenta 003 → Guardar.
+
 ## v50 · RF-104 · Semanas de rollover NQ/MNQ (15/12/2026)
 - Mockup: Mockups/2026-12-15_RF-104_rollover.html (aprobado 15/12/2026).
 - `rolloverDe(fecha)`: cálculo puro por fecha, sin guardar nada en Firestore. Vencimiento = 3.er viernes de mar/jun/sep/dic; roll = jueves 8 días antes; semana = lun–vie. Vale para todos los usuarios y para los trades ya registrados.
