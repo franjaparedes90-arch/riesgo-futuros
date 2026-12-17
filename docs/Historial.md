@@ -4,6 +4,19 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.2 · 17/12/2026 · RF-107 · Registro de cada sincronización
+Mockup aprobado: `Mockups/2026-12-17_RF-107_registro-sync_RF-108.html` (commit 063d920). Antes la dif. app/firma solo vivía en memoria (SB_DIF) y se perdía al cerrar la ventana.
+- **Colección `users/{uid}/sincronizaciones`** (las reglas de Firestore ya la cubren): una línea por cuenta y por Guardar, que nunca se modifica. Campos: cuenta, at (= syncAt de la cuenta), origen (banner | ventana | edicion), balApp, balFirma, minApp, minFirma, dif, difPct (% del tamaño), tam, **syncAntes** (syncAt anterior) y **ronda** (meta/sync.at al guardar), corrige (id de la línea corregida).
+- **regSync()** la escribe en el mismo batch que la cuenta, en los tres caminos: guardarSyncB, guardarSync y guardarCuenta (✏️, solo si cambia balance o mínimo). Alta, reset y paso a funded no son sincronizaciones: no registran.
+- **baseSync()** · corrección = volver a guardar el mismo día, sin trades ni movimientos de la cuenta registrados después. Se compara con la app de antes de la primera y hereda syncAntes y ronda; la vieja queda señalada por `corrige` (gris con ✎), sin tocarla.
+- Dato no escrito = null («—»), para no registrar una dif. 0 falsa.
+- **abrirRegSync()**: popover con las últimas 10 y ⬇ CSV desde la fecha «Sincronizada» de Cuentas y «Últ. sync» de ⟳. `bajarCsv()` sale de descargarCsv (cola común). «✓ Guardada» lee la dif. del registro.
+- No cambia: umbral 0,2 %, colores ni re-anclaje de curvas.
+
+**Archivos**: `index.html`, `tests/registrosync.test.mjs` (7 nuevos), `CLAUDE.md`.
+**Cómo se probó**: 46/46 tests; emulador de Firebase con los tres caminos reales (banner −155 $ que sigue al reabrir, ⟳ +156 $ que cierra la ronda, ✏️ como corrección), CSV y móvil; en la web, popover abierto sin guardar nada.
+**Queda:** ver la primera sincronización real. RF-108 (cierre Q4) usará syncAntes y ronda. Visto y no tocado: en ✏️, cambiar solo el mínimo con trades desde la última sync devuelve el balance al de esa sync (esos trades dejan de sumar); usar ⟳ para eso.
+
 ## v50.1 · 17/12/2026 · RF-109 · Cambiar la cuenta de un trade copiado
 Fallo (caso real #66, 16/12 09:14 LND, −156 $): al editar un trade y cambiarle la cuenta, las ejecuciones se quedaban en el grupo viejo y «Estado de la cuenta al entrar» tomaba el estado actual. Sin cambio de reglas ni de pantalla.
 - **cambiarCuentaForm()**: rehace las ejecuciones con el grupo de la cuenta nueva (líder + copias 1:1, mismo $) y quita las del viejo; cuenta sin grupo (o una copia suelta) = sin ejecuciones. Al editar no entra una copia que ya estaba pausada por payout en la fecha del trade. Si se vuelve a la cuenta guardada se recupera lo guardado (patas anuladas incluidas), salvo que sus ejecuciones fueran de otro grupo (caso #66): entonces se rehacen.
