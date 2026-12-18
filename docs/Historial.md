@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.4 · 18/12/2026 · RF-111 · Reset del Trader: solo con plan = No y al cierre de día
+Urgente, OK de Javier 18/12 16:24 (sin mockup: el aviso no cambia). Regla vigente desde el 30/11 (ASR W48, RF-67): solo hay reset si en alguno de los 3 días perdedores hubo incumplimiento del plan.
+- **resets()**: solo cuentan días cerrados (`fecha < hoyES()`); hoy nunca entra en la racha. Al llegar a RESET_DIAS sin ningún día con plan = No, la racha se reinicia y no hay reset. Con algún No, igual que antes (2.º reset seguido → 1 semana; RESET_OV respetado).
+- **Registro tarde**: `desde` = máx(disparo + 1, día siguiente al `registrado` más reciente de la racha, hora de Madrid); `vuelta` = desde + duración. Se usa `registrado` y no «mañana» literal para que los resets pasados no se muevan cada día.
+- **Diagnóstico José**: reset por 14/12 (−1), 15/12 (−1) y 17/12 (−0,5: TP +1,5 y dos SL), todos plan = Sí; el último SL del 17 se registró el 17 a las 20:50 → reset 18–20/12. El trade de esta mañana era de HOY (18/12 09:08, SL −1, registrado 09:13, plan = No por «Registrar igual»): el aviso salió porque hoy ya estaba en reset.
+- **Datos reales**: Javier (14, 15, 16/12, plan Sí) y José → sin reset con v50.4; con esos días en plan = No se mantienen (Javier 17–19/12, José 18–20/12). Pedro: sin reset hoy; aparece uno histórico 01–03/12 (25/11 No, 27/11 No, 30/11) que antes tapaba una racha previa sin errores.
+- Pruebas: `tests/reset.test.mjs` (9 casos); 61/61 en verde. Publicada con la web de GitHub (commit 2f8c0f7), Pages muestra v50.4 y en la app de Javier ya no sale «Estamos en reset».
+- Queda: rediseño fino de qué conductas cuentan → RF-67 (cierre de Q4). RF-106 no aparece en código ni docs: no se tocó.
+
 ## v50.3 · 18/12/2026 · RF-57 · Risk engine: gestión «Target liq. sin BE»
 Mockup aprobado: `Mockups/2026-12-18_RF-57_poi-sin-be.html` (commit 62ab8ca).
 - **GESTIONES**: `liqSinBe` («Target liq. sin BE», est: 1) detrás de `liqBe1`.

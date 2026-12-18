@@ -6,7 +6,7 @@ App de Javier Paredes para gestionar el riesgo diario de las cuentas de futuros 
 Un solo archivo: index.html (Firebase: Auth + Firestore, proyecto `riesgo-futuros`), multiusuario
 (Javier admin; Pedro y José, sus hermanos, usuarios). Repo: github.com/franjaparedes90-arch/riesgo-futuros.
 Pantallas: Hoy · Cuentas · Trades · Calendario · Noticias · Risk engine (Challenge / Funded) ·
-Contabilidad · Dashboard · Admin. La versión va en el comentario de cabecera de index.html (vXX.Y); última: v50.3 (18/12/2026).
+Contabilidad · Dashboard · Admin. La versión va en el comentario de cabecera de index.html (vXX.Y); última: v50.4 (18/12/2026).
 
 ## Quién
 El usuario es Javier (no Pedro), aunque la cuenta de Claude sea de Pedro. Español rioplatense.
