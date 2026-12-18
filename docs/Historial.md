@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.3 · 18/12/2026 · RF-57 · Risk engine: gestión «Target liq. sin BE»
+Mockup aprobado: `Mockups/2026-12-18_RF-57_poi-sin-be.html` (commit 62ab8ca).
+- **GESTIONES**: `liqSinBe` («Target liq. sin BE», est: 1) detrás de `liqBe1`.
+- **reTrade()**: `liqSinBe = fijo(objLiq)` (MFE ≥ distancia al POI → +distancia; si no, −1R o el R al cierre si sigue abierto). objLiq ya existía: solo poiV2, «Ninguno» = 2R.
+- Por ser est:1 sale «en estudio · n/50» al final del Ranking y no compite por ★, recomendación, Monte Carlo (reMcManda) ni Funded (elegible). El ⬇ CSV recorre GESTIONES: columna «R · Target liq. sin BE» sola.
+- **reSemilla()**: excluye `liqSinBe`. La semilla mezclaba el R de todas las gestiones; sin esto, el Monte Carlo congelado (RF-52) habría cambiado sus secuencias y resultados solo por añadir la fila.
+- No cambia: motor, cascada, umbrales, tarjeta de Hoy ni validarTrade.
+- Pruebas: `tests/liqsinbe.test.mjs` (fórmula, Ninguno/sin poiV2, en estudio, semilla = v50.2); 52/52 en verde. No probado en la app con sesión (Firebase).
+
 ## v50.2 · 17/12/2026 · RF-107 · Registro de cada sincronización
 Mockup aprobado: `Mockups/2026-12-17_RF-107_registro-sync_RF-108.html` (commit 063d920). Antes la dif. app/firma solo vivía en memoria (SB_DIF) y se perdía al cerrar la ventana.
 - **Colección `users/{uid}/sincronizaciones`** (las reglas de Firestore ya la cubren): una línea por cuenta y por Guardar, que nunca se modifica. Campos: cuenta, at (= syncAt de la cuenta), origen (banner | ventana | edicion), balApp, balFirma, minApp, minFirma, dif, difPct (% del tamaño), tam, **syncAntes** (syncAt anterior) y **ronda** (meta/sync.at al guardar), corrige (id de la línea corregida).
