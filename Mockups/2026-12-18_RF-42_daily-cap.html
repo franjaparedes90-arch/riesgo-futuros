@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>APROBADO 18/12/2026 · RF-42 · Tabla del grupo y tope diario de la firma</title>
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0d1528;--line:#1f2b45;--line2:#2c3d61;--text:#dbe4f3;--muted:#7d8aa5;--sel:#2563eb;--new:#1e3a8a;--warn:#f59e0b;--neg:#f87171}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,'Segoe UI',sans-serif}
+h1{font-size:17px;margin:0 0 4px}.mut{color:var(--muted)}.s{font-size:12px}
+.lbl{font:600 11px ui-monospace,monospace;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+.tag{font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+.y{color:var(--warn)}
+.new{background:var(--new);border-radius:4px;padding:0 4px}
+.del{text-decoration:line-through;color:var(--neg);opacity:.8}
+.fld{font-size:12px;color:var(--muted);margin-top:6px}.fld span{display:inline-block;border:1px solid var(--line2);border-radius:6px;padding:3px 8px;margin-left:6px}
+.blk{border:1px solid #7f1d1d;background:#2a1215;border-radius:10px;padding:8px 10px;font-size:12px}
+ul{font-size:13px;line-height:1.6;padding-left:18px}
+</style></head><body>
+<h1>RF-42 · Tabla del grupo + tope diario de la firma</h1>
+<div class="mut s">Dónde: Hoy → tarjeta en turno → desplegable del grupo (tabla que ya existe) y Cuentas → Gestión de copias. En azul lo nuevo, tachado lo que se va. Sin columnas nuevas.</div>
+
+<div class="lbl">1 · Tabla del grupo (Hoy)</div>
+<div class="card">
+<table>
+<tr><th>Cuenta</th><th>Rol</th><th>Consistency</th><th>Today P&amp;L</th><th><span class="del">Max TP today</span> <span class="new">Consistency margin</span></th><th class="del">Broker</th></tr>
+<tr><td><b>Lucid · Cuenta 003</b> · F</td><td><span class="tag">Líder</span></td><td>40 %</td><td>0 $</td><td>720 $</td><td class="del">Tope diario 600 $</td></tr>
+<tr><td><b>LFE025…TEST006</b> · Ev</td><td><span class="tag">Copia</span></td><td>50 %</td><td>0 $</td><td class="y">500 $ ◂ corta</td><td class="del">Sin tope diario</td></tr>
+</table>
+</div>
+
+<div class="lbl">2 · Gestión de copias (Cuentas)</div>
+<div class="card">
+<b>Grupo B</b> · Líder: Lucid · Cuenta 003 · Copias: TEST006
+<div class="fld del">Tope diario en el broker · líder ($) <span>600</span></div>
+</div>
+
+<div class="lbl">3 · Tope diario de la firma (solo si sus normas lo tienen «con sanción»)</div>
+<div class="blk">⛔ <b>Bloqueada hoy</b> · <span class="new">Tope diario de la firma: quedan 50 $ (&lt; 0,4 %)</span> → opera la siguiente</div>
+
+<ul>
+<li>La columna se llama igual que el tile de la tarjeta en turno, <b>«Consistency margin»</b> (nombre que ya existe desde la v35): lo que queda hoy por consistencia. La que corta sigue marcada con «◂ corta».</li>
+<li>Fuera la columna «Broker» y el campo de nuestro tope en Gestión de copias (era nuestro, no cortaba nada; el valor guardado se ignora).</li>
+<li>Tope diario de la firma: hoy solo bloquea al alcanzarlo. Pasa a bloquear cuando lo que queda baja del 0,4 % de la cuenta, igual que el DLL y la consistencia. Sin sanción, nada cambia.</li>
+<li><b>Mismo nombre en toda la app (Javier):</b> todo texto visible que hable de lo que queda hoy por consistencia se llama «Consistency margin» (tabla del grupo, avisos de bloqueo, mensajes del registro rápido y «Plan al abrir» de los trades: hoy «Max TP today», «TP máx.», «TP máx. hoy»). «Max TP streak» es otra métrica y no cambia.</li>
+</ul>
+</body></html>
