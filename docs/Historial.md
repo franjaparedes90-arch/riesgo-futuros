@@ -4,6 +4,13 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.5 · 18/12/2026 · RF-12 · La frase solo en el reset
+Mockup aprobado: `Mockups/2026-12-18_RF-12_frase-reset.html` (commit 2a8274b). Frase fija para los tres usuarios: «Ni fe ciega ni rendición anticipada. Un día a la vez, una prueba a la vez.» (`FRASE_RESET`).
+- **resetHtml()**: durante la pausa, la frase es la última línea visible del aviso rojo (itálica, gris), debajo de «1 Parar… · 2… · 3…» y antes de «Ver protocolo». Sin botón. El día de vuelta ya no devuelve la franja «🚶 Volviste del reset…».
+- **vueltaReset()** (nueva, llamada desde renderHoy tras los avisos): si hoy es la `vuelta` de algún reset y estás en Hoy, abre la ventana #trOv / .bx con la frase grande en itálica, «Volviste del reset: menos trades, más paciencia, foco en ejecutar.» y «Comenzar a operar» (cierra y pone CHK_OPEN = true → checklist desplegada). Solo una vez al día por usuario: marca `rf-vuelta-reset-<uid>` = fecha en localStorage (try/catch). No sale en solo lectura (admin mirando a otro usuario) ni si ya hay otra ventana abierta.
+- No cambia: resets(), resetEn(), RESET_OV, fechas, avisoReset, RF-111/RF-106.
+- Pruebas: `tests/frasereset.test.mjs` (5 casos: frase en el aviso y su posición, sin ventana durante la pausa, ventana una sola vez y marca, botón abre la checklist, nada fuera del reset / otra pantalla / solo lectura); 66/66 en verde; `node --check` del script OK. Publicada con la web de GitHub (commit d1b1017), blob = local (b05c131) y Pages muestra v50.5. No probado con sesión real en la app (Firebase) ni en un día de vuelta real.
+
 ## v50.4 · 18/12/2026 · RF-111 · Reset del Trader: solo con plan = No y al cierre de día
 Urgente, OK de Javier 18/12 16:24 (sin mockup: el aviso no cambia). Regla vigente desde el 30/11 (ASR W48, RF-67): solo hay reset si en alguno de los 3 días perdedores hubo incumplimiento del plan.
 - **resets()**: solo cuentan días cerrados (`fecha < hoyES()`); hoy nunca entra en la racha. Al llegar a RESET_DIAS sin ningún día con plan = No, la racha se reinicia y no hay reset. Con algún No, igual que antes (2.º reset seguido → 1 semana; RESET_OV respetado).
