@@ -4,6 +4,12 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.6 · RF-113 · arreglo · Próximo POI obligatorio (21/12/2026)
+- Qué: «Próximo POI en la dirección del trade» arrancaba con «Ninguno» (texto del hueco vacío) y se guardaba así sin elegir. Ahora arranca en «Elegí…» y validarTrade no deja guardar sin elegir; «Ninguno» sigue como respuesta.
+- Archivos: index.html (trade nuevo poi: '', completar rápido poiV2 → vacío, sel sin placeholder «Ninguno», validarTrade). Diff: Claude outputs/RF-113_v50.6_diff.txt.
+- Pruebas: node --check del script. Falta: registrar/completar un trade real.
+- Ojo datos: trades poiV2 guardados desde v32 (25/11) con «Ninguno» pueden ser por defecto.
+
 ## v50.5 · 18/12/2026 · RF-12 · La frase solo en el reset
 Mockup aprobado: `Mockups/2026-12-18_RF-12_frase-reset.html` (commit 2a8274b). Frase fija para los tres usuarios: «Ni fe ciega ni rendición anticipada. Un día a la vez, una prueba a la vez.» (`FRASE_RESET`).
 - **resetHtml()**: durante la pausa, la frase es la última línea visible del aviso rojo (itálica, gris), debajo de «1 Parar… · 2… · 3…» y antes de «Ver protocolo». Sin botón. El día de vuelta ya no devuelve la franja «🚶 Volviste del reset…».
