@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v51 · RF-115 · Tarjeta de la semana (22/12/2026)
+Mockup aprobado: `Mockups/2026-12-22_RF-115_tarjeta-semana.html`. Sustituye a RF-112 y al chip «⚠ Verificá lotes» (RF-86, quitado).
+- Qué: cada día de operativa, antes de la checklist, sale la tarjeta que dejó el ASR de la semana pasada y hay que escribirla entera (sin copiar, pegar ni arrastrar; no cuentan mayúsculas, tildes ni puntuación). Línea 📌 toda la semana en la tarjeta en turno, también en pantalla completa; caduca sola al cambiar de semana ISO. No sale en descanso, reset ni Vista administrador; el día de vuelta del reset sale detrás de su ventana.
+- Sin ASR de la semana pasada: aviso «Falta el ASR… Hacelo antes de operar» (no bloquea), desde W52 (`TJ_DESDE`).
+- Ajustes · Admin → «ASR semanal»: una fila por usuario autorizado (modelo de la pestaña Ejecución del artefacto «ASR Semanal»), conclusión al tocar el nombre, tarjeta por persona o «+ Nueva tarjeta…», y ‹ › para semanas anteriores con «Cumplida» (sin fallos de esa P en el ASR siguiente, o `tarjetaCumplida` si el ASR lo dice). Aviso 📌 a Javier en Journal si hay un ASR sin tarjeta.
+- Datos (para las skills del ASR, RF-114): el resultado se guarda en `users/{uid}/asr/{AAAA-Wnn}` = { rango, fecha, ejecucion: { trades, perfectas, con_fallo, sin_apuntar, fallos: { P1..P6 } }, conclusion, tarjetaCumplida? } (mismo id y `ejecucion` que el artefacto). El de José, que lo corre Javier, en `config/tarjetas.asr[AAAA-Wnn][uid]` con la misma forma (merge). `config/tarjetas`: lista (repositorio) y asig[semana][uid]. Escrita del día: `checklists/{fecha}.tarjeta`.
+- Reglas de Firestore leídas en la consola el 22/12: ya lo permiten (config lo leen los autorizados y lo escribe el admin; cada uno escribe lo suyo). No se tocan.
+- Archivos: index.html, tests/tarjetasemana.test.mjs, tests/frasereset.test.mjs. Diff: Claude outputs/RF-115_v51_diff.txt. Pruebas: 91 tests y navegador con Firebase simulado (Javier y Pedro, W52→W53→W01, móvil, sin permiso). Falta: publicar, verlo en vivo y RF-114.
+
 ## v50.9 · RF-117 · Objetivo de cobro y consistency en funded (22/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-117_consistencia-funded.html`.
 - Qué: «Retiro mínimo ($)» → «Objetivo de cobro» (`cobroObj` + `cobroTipo` pct/usd; 3 % de entrada, editable en cada cuenta; no es norma universal). `retiroMin` queda guardado sin usar. Sustituye la norma del 07/12 (retirar el mínimo).

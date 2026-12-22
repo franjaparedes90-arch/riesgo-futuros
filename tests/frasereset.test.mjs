@@ -22,7 +22,7 @@ function app(hoy, store = {}, { view = 'hoy', ro = false } = {}) {
   const els = {}, body = { appendChild: e => { els[e.id] = e; e.remove = () => delete els[e.id]; } };
   const ctx = { hoyES: () => hoy, TRADES: TR, RESET_OV: {}, VIEW: view, U: { uid: 'u1' }, RO: () => ro, CHK_OPEN: false, chk: 0,
     fmtDia: x => x, fmtF: x => x, esc: x => x,
-    renderChk() { ctx.chk++; },
+    renderChk() { ctx.chk++; }, tarjetaDia() {},
     btn: {}, // el botón «Comenzar a operar» (en el navegador lo crea innerHTML)
     $: id => els[id] || (id === 'chkBox' ? { scrollIntoView() {} } : id === 'rsVolver' && els.trOv ? ctx.btn : null),
     document: { createElement: () => ({}), body },
