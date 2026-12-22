@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v53 · RF-108 · P7 «¿Cuenta en turno?» (rama `rf-67-106`, SIN PUBLICAR; va junto a RF-67 + RF-106 el 26/12/2026)
+Mockup aprobado: `Mockups/2026-12-22_RF-108_cuenta-en-turno.html`.
+- Qué: si el trade no va en la cuenta que la app mandaba operar, debajo de «Cuenta» sale «Tocaba X. ¿Por qué operaste otra?»: Despiste / A propósito = plan No con P7; No entraba el SL = plan B, no toca el plan. En la cuenta correcta el formulario no cambia.
+- Cuál tocaba: `captura.cuenta` (registro rápido) o el campo nuevo `turno` { fecha, cuenta, cuentas } del formulario completo, que solo vale si la fecha del trade es la del día en que se abrió. No se usa `cuentaTurno`: un reemplazo por consistencia o un trade por inactividad no es error. Cualquier cuenta del mismo grupo de copia vale. Antes de `P7_DESDE` (2026-12-26) no pregunta solo; P7 se puede marcar a mano y pide el motivo.
+- Límite conocido: registrado en la cuenta correcta y ejecutado en otra solo sale al corregir «Cuenta». La detección al sincronizar (aprobada 17/12) queda para después del 26/12.
+- P7 no entra en `RACHA_P` y, sola, tampoco activa un reset con la regla anterior al 26/12 (si no, marcar el #66 podía crear uno). No saca el trade de la estadística.
+- ASR semanal: columna P7 («–» si ese ASR no la trae) y «6/6» pasa a «Sin fallo». La tarjeta «Verificar la cuenta en turno» queda unida a P7, también la ya guardada en Firestore sin P.
+- **Datos para las skills del ASR:** cada trade lleva `rotacion` = { motivo: 'despiste' | 'proposito' | 'sl', tocaba: id de cuenta o '' }; en el ASR semanal, `ejecucion.fallos.P7` = nº de trades con P7, y `perfectas` = sin ningún fallo P1–P7. El reset por rotación lo decide el ASR (a propósito, dos en los 3 días o P3).
+- Archivos: index.html, tests/cuentaturno.test.mjs (nuevo), tests/racha.test.mjs (+1). Diff: Claude outputs/RF-108_v53_diff.txt (sobre f525a3f). Pruebas: 122/122 y navegador con Firebase simulado (registrar, motivo obligatorio, guardar, editar y volver atrás, #66, ASR semanal).
+- Queda: publicar el 26/12 con OK de Javier; ese día, skills asr-semanal con P7 y `rotacion`, y marcar el #66 con P7.
+
 ## v53 · RF-67 + RF-106 · 3 días perdedores, ASR y reset (rama `rf-67-106`, SIN PUBLICAR; prevista 26/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-67_RF-106_reset.html`.
 - Qué: con el 3.er día perdedor cerrado (desde las 17:30 de Madrid, con los trades del día completos; si falta alguno, al completarlo o al día siguiente) sale siempre el aviso con «Sincronizar ahora» y ASR de esos días. Se va cuando están las dos cosas. Un 4.º día perdedor sin ASR se suma al mismo aviso.

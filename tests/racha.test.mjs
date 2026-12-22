@@ -121,3 +121,9 @@ test('ASR hecho por Javier para otro (config/tarjetas.asr3) y 2.º reset seguido
   const r = app('2027-01-22 09:00', [...L3, T('2027-01-19', -1), T('2027-01-20', -1), T('2027-01-21', -1)], { tj }).resets();
   assert.equal(r.length, 2); assert.equal(r[1].semana, true); assert.equal(r[1].vuelta, '2027-01-29');
 });
+
+test('RF-108: P7 sola en una racha anterior al 26/12 no activa el reset; con P3 sí', () => {
+  const L = P => [T('2026-12-14', -1), T('2026-12-15', -1), T('2026-12-16', -1, P)];
+  assert.equal(app('2026-12-18 10:00', L(['P7'])).resets().length, 0);
+  assert.equal(app('2026-12-18 10:00', L(['P3', 'P7'])).resets().length, 1);
+});
