@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v52 · RF-76 · Vista administrador: corregir trades de otro participante (22/12/2026)
+Mockup aprobado: `Mockups/2026-12-22_RF-76_corregir-trades.html`. Para que Javier corrija los trades de José mientras le haga él el ASR (RF-114); vale para cualquier participante.
+- Qué: en la Vista administrador, el ✎ de siempre (editar o completar) ya guarda. Todo lo demás sigue bloqueado: crear, borrar, cuentas, balances, turno, checklist. Barra: «Viendo los datos de José · solo se corrigen trades»; el formulario dice «de José».
+- Cómo: `roBloq` deja pasar solo `users/{VU}/trades/{RO_TR}`; `RO_TR` se pone en `guardarTrade` justo antes de escribir y se limpia al terminar o fallar.
+- Registro: `trades/{id}.correcciones` = [{ at, por, cambios: [{ campo, antes, despues }] }], una por corrección (`cambiosTrade`; sin las gestiones derivadas). Se ve arriba en 👁 («Corregido», `corrTxt`) y se conserva cuando el dueño edita después. Sin cambios no se guarda.
+- Fallo previo arreglado: con un trade de otro abierto, al volver a la vista propia y guardar se creaba como trade nuevo. `vaAplicar` cierra el formulario y `guardarTrade` corta si el trade editado no está en la vista.
+- **Reglas de Firestore (publicadas 22/12/2026 con OK de Javier)**, bloque nuevo: `match /users/{uid}/trades/{id} { allow update: if admin() && request.resource.data.num == resource.data.num && request.resource.data.correcciones.size() == resource.data.get('correcciones', []).size() + 1; }`. El admin solo modifica trades que existen, sin cambiar el número y agregando siempre una corrección.
+- Archivos: index.html, tests/corregirtrades.test.mjs. Diff: Claude outputs/RF-76_v52_diff.txt. Pruebas: 97/97; navegador con Firebase simulado (corregir, sin cambios, salir con el formulario abierto, borrar bloqueado); zona de pruebas de Firebase: admin permitido, Pedro sobre un trade de José rechazado. Queda: ver la primera corrección real (ASR de José, W52).
+
 ## v51 · RF-115 · Tarjeta de la semana (22/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-115_tarjeta-semana.html`. Sustituye a RF-112 y al chip «⚠ Verificá lotes» (RF-86, quitado).
 - Qué: cada día de operativa, antes de la checklist, sale la tarjeta que dejó el ASR de la semana pasada y hay que escribirla entera (sin copiar, pegar ni arrastrar; no cuentan mayúsculas, tildes ni puntuación). Línea 📌 toda la semana en la tarjeta en turno, también en pantalla completa; caduca sola al cambiar de semana ISO. No sale en descanso, reset ni Vista administrador; el día de vuelta del reset sale detrás de su ventana.
