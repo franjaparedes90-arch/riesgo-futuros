@@ -4,6 +4,16 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v52.1 · RF-120 · Risk engine: «Decisión» por modelo (22/12/2026) · SIN PUBLICAR (rama rf-120)
+Mockup aprobado: `Mockups/2026-12-22_RF-120_decision-por-modelo.html`. Reemplaza la forma del bloque «Decisión» de RF-79 (Challenge) y RF-95 (Funded).
+- Qué: una fila General y una por modelo con trades n/50, Expectancy y Win rate de su gestión vigente, vigente, candidata y cuánto falta. Menos de 50 (o sesión LND / Todas) = en gris e informativo. En Challenge se ve también en Paralelo y Encadenada.
+- Fuera el desplegable «Modelo»: se elige tocando la fila; arriba queda «ORB ✕» para volver. El filtro Sesión sigue.
+- Arreglo: desde que lo general pasó de 50, elegir un modelo con menos de 50 mostraba las tablas con TODOS los trades; ahora usa los suyos.
+- Cómo: `reVer(modelo)` (lo que se mira) llama a `reDecidir` con solo los trades del modelo y la decisión de NY como fija; `reDecTabla` / `reDecHtml` pintan. **El motor no cambia**: reDecidir, reFuente, reGuardar, reMcDecidir y la calibración RF-52, intactos. Los Monte Carlo que faltan se piden de uno en uno (unos 3 s en total) y quedan en caché.
+- Por sesión (NY / LND bajo cada modelo) = RF-94, aparte: cambia quién decide.
+- Archivos: index.html, tests/decision.test.mjs. Diff: Claude outputs/RF-120_v52.1_diff.txt. Pruebas: 103/103; navegador con Firebase simulado (ninguno en 50, ORB en 55, modelo sin trades, LND, oscuro, 390 px); la fila General da lo mismo que la v52. Queda: verlo con datos reales.
+- Ojo al juntar rf-67-106 (v53): las dos ramas tocan la cabecera de versión.
+
 ## v52 · RF-76 · Vista administrador: corregir trades de otro participante (22/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-76_corregir-trades.html`. Para que Javier corrija los trades de José mientras le haga él el ASR (RF-114); vale para cualquier participante.
 - Qué: en la Vista administrador, el ✎ de siempre (editar o completar) ya guarda. Todo lo demás sigue bloqueado: crear, borrar, cuentas, balances, turno, checklist. Barra: «Viendo los datos de José · solo se corrigen trades»; el formulario dice «de José».
