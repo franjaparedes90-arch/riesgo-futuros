@@ -12,13 +12,13 @@ const corta = (desde, hasta) => {
   return src.slice(i, j);
 };
 const codigo = [
-  corta('const num = ', '\n'),
+  corta('const num = ', '\n'), corta('const ddmmF = ', '\n'), corta('const sumaDias = ', '// { nombre, completo }'), corta('const festivoEEUU = ', '\n'), corta('const esSesion = ', '\n'),
   corta('const RESET_DIAS', 'function resetHtml'),
 ].join('\n');
 // ms de una fecha/hora de Madrid (invierno, UTC+1)
 const ms = (f, h = '20:00') => Date.parse(f + 'T' + h + ':00+01:00');
 function app(hoy, trades, ov = {}) {
-  const ctx = { hoyES: () => hoy, TRADES: trades, RESET_OV: ov,
+  const ctx = { hoyES: () => hoy, horaTz: () => '12:00', TJ: {}, vuid: () => 'u1', TRADES: trades, RESET_OV: ov,
     diaTz: (d, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d) };
   vm.createContext(ctx);
   vm.runInContext(codigo + '\n;globalThis.__ = { resets, resetEn };', ctx);

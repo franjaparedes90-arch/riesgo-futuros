@@ -4,6 +4,19 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v53 · RF-67 + RF-106 · 3 días perdedores, ASR y reset (rama `rf-67-106`, SIN PUBLICAR; prevista 26/12/2026)
+Mockup aprobado: `Mockups/2026-12-22_RF-67_RF-106_reset.html`.
+- Qué: con el 3.er día perdedor cerrado (desde las 17:30 de Madrid, con los trades del día completos; si falta alguno, al completarlo o al día siguiente) sale siempre el aviso con «Sincronizar ahora» y ASR de esos días. Se va cuando están las dos cosas. Un 4.º día perdedor sin ASR se suma al mismo aviso.
+- El reset lo activa SOLO el ASR (sustituye a v50.4: plan = No). Empieza el día del ASR si todavía no se operó; si ya se operó, al día siguiente (sustituye a «nunca el mismo día»). Se mantiene el 2.º reset seguido = 1 semana.
+- Un día en positivo gracias a un trade con P1 o P5 cuenta como perdedor: se quitan los ganadores no válidos y, si el día no queda ganador, no corta la racha. Ganador o BE con trades válidos: la corta.
+- RF-106: la pausa se cuenta en días naturales; la vuelta salta fines de semana y festivos de EE. UU. (`vueltaOp`), también al cambiarla a mano.
+- Registrar un trade con el ASR pendiente de un día anterior: ventana «Falta el ASR» → «Registrar igual» lo marca con P5 (sin `enReset`).
+- **Datos para las skills del ASR:** `users/{uid}/meta/asr3` = { '<AAAA-MM-DD del ÚLTIMO día perdedor de la racha>': { at: ms, reset: true|false, motivo: 'P3 el 12/01' } } con merge. El de José, que lo corre Javier: `config/tarjetas.asr3[día][uid]`, con merge. La clave es el último día perdedor, no la fecha en que se hace el ASR. Si el ASR semanal ya incluye la racha, escribe también esta entrada. La rotación (a propósito, dos en los 3 días o P3) la decide el ASR con `reset`.
+- `RACHA_DESDE` = 2026-12-26: las rachas que cierran antes siguen con la regla v50.4, para no mover la historia. Si se publica otro día, ajustarla.
+- Las cuentas de la racha se piden en «Sincronizar balances» aunque no toque por 10 trades ni por vuelta completa.
+- Archivos: index.html, tests/racha.test.mjs (12 casos), tests/reset.test.mjs y tests/frasereset.test.mjs (contexto). Diff: Claude outputs/RF-67_RF-106_v53_diff.txt. Pruebas: 109/109; navegador con Firebase simulado (17:29 → 17:30 sin perder lo escrito, sincronizar, ventana, reset, P1, móvil).
+- Queda: OK de Javier para publicar; al publicar, actualizar las skills asr-semanal (Javier, José y Pedro) para que escriban `asr3`, y el changelog del Trading Plan.
+
 ## v52 · RF-76 · Vista administrador: corregir trades de otro participante (22/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-76_corregir-trades.html`. Para que Javier corrija los trades de José mientras le haga él el ASR (RF-114); vale para cualquier participante.
 - Qué: en la Vista administrador, el ✎ de siempre (editar o completar) ya guarda. Todo lo demás sigue bloqueado: crear, borrar, cuentas, balances, turno, checklist. Barra: «Viendo los datos de José · solo se corrigen trades»; el formulario dice «de José».
