@@ -4,6 +4,14 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.7 · RF-45 · Columnas del «Ranking completo» (22/12/2026)
+Mockup aprobado: `Mockups/2026-12-22_RF-45_columnas-ranking.html`.
+- Qué: Risk engine › Funded. «Ranking completo» entra siempre plegado (Javier: no hace falta tenerlo a la vista); se abre al pulsar el título. Con ⚙ se eligen las columnas (Management fija); se recuerdan por usuario en `meta/prefs.rkCols`. En vista de solo lectura no se guarda.
+- Métricas y mínimo de trades reales: Expectancy 50, Win rate 30, Profit factor 50, Max DD 100 (las 4 de entrada) · Exp. ex-top 5 % 50, BE rate 30 (±0,2R), Max losing streak 100 (un BE corta la racha), Return / DD 100. Con menos, la cabecera sale atenuada (`RE_COLS`, `d.total`).
+- El motor no cambia: `reStats` solo añade s5, be, ls y rd. Las columnas de Monte Carlo quedan para el cierre de Q4 (RF-116; calibración RF-52 congelada).
+- Archivos: index.html, tests/columnas.test.mjs. Diff: Claude outputs/RF-45_v50.7_diff.txt.
+- Pruebas: 72 tests en verde; pantalla probada en navegador con trades inventados (abrir, elegir, guardar, clic fuera, móvil). Falta: verlo con datos reales.
+
 ## v50.6 · RF-113 · arreglo · Próximo POI obligatorio (21/12/2026)
 - Qué: «Próximo POI en la dirección del trade» arrancaba con «Ninguno» (texto del hueco vacío) y se guardaba así sin elegir. Ahora arranca en «Elegí…» y validarTrade no deja guardar sin elegir; «Ninguno» sigue como respuesta.
 - Archivos: index.html (trade nuevo poi: '', completar rápido poiV2 → vacío, sel sin placeholder «Ninguno», validarTrade). Diff: Claude outputs/RF-113_v50.6_diff.txt.
