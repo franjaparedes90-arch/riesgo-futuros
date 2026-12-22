@@ -9,7 +9,8 @@ Mockup aprobado: `Mockups/2026-12-22_RF-117_consistencia-funded.html`.
 - Qué: «Retiro mínimo ($)» → «Objetivo de cobro» (`cobroObj` + `cobroTipo` pct/usd; 3 % de entrada, editable en cada cuenta; no es norma universal). `retiroMin` queda guardado sin usar. Sustituye la norma del 07/12 (retirar el mínimo).
 - Cálculo (`cicloCobro`): se cobra desde mínimo bloqueado + margen × DD (donde se frena el trailing) + objetivo. Beneficio del ciclo = eso − balance de inicio (1.er ciclo: balance de la funded; después: el que queda tras el 💵 Retiro). Con consistency (> 0 y < 100 %): máximo del día = % × beneficio del ciclo; si un día lo pasa, el umbral sube a mejor día ÷ % y no sale «Solicitar payout» hasta cumplir.
 - `capFunded`: corta el target en el Consistency margin; < 0,4 % de la cuenta → bloqueada hoy (igual que challenge). En grupos entra como una cuenta más. Lucid funded (100 %) no corta; la cortan las challenges que la copian.
-- Supuesto a confirmar con MFFU: el beneficio del colchón cuenta en el primer ciclo.
+- Decidido (Javier, 22/12): el beneficio del colchón cuenta en el primer ciclo; no se consulta a MFFU.
+- Publicado 22/12/2026 (commit bb29de0) y comprobado en vivo con datos reales.
 - Archivos: index.html, tests/cobro.test.mjs. Diff: Claude outputs/RF-117_v50.9_diff.txt. Pruebas: 85 tests (con los días reales de la MFFU) y Hoy, Cuentas y ficha vistas en navegador con datos simulados.
 
 ## v50.8 · RF-42 · «Consistency margin» y tope diario de la firma (22/12/2026)
