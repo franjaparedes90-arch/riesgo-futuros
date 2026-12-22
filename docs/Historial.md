@@ -4,6 +4,12 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v50.8 · RF-42 · «Consistency margin» y tope diario de la firma (22/12/2026)
+Mockup aprobado 18/12: `Mockups/2026-12-18_RF-42_daily-cap.html`.
+- Qué: (1) un solo nombre visible, «Consistency margin», en la tabla del grupo, avisos de bloqueo, registro rápido y «Plan al abrir». (2) Fuera la columna «Broker» y el campo «Tope diario en el broker» de Gestión de copias; los grupos nuevos ya no nacen con 600. El `tope` guardado en meta/copias se conserva sin usar. (3) `bloqueoDia`: con «Con sanción», bloquea cuando lo que queda del tope de la firma es < 0,4 % de la cuenta (antes, al alcanzarlo).
+- Comprobado en los datos reales antes de quitarlo: las líderes 002 y 003 tenían 600 $ en el grupo y 0 en sus normas. Esos 600 $ eran nuestros (PDPT de Tradesea, 13/11), no de Lucid; decisión del 18/12: sin topes propios. No se migra nada.
+- Archivos: index.html, tests/topefirma.test.mjs. Diff: Claude outputs/RF-42_v50.8_diff.txt. Pruebas: 78 tests en verde y Gestión de copias vista en navegador con datos inventados.
+
 ## v50.7 · RF-45 · Columnas del «Ranking completo» (22/12/2026)
 Mockup aprobado: `Mockups/2026-12-22_RF-45_columnas-ranking.html`.
 - Qué: Risk engine › Funded. «Ranking completo» entra siempre plegado (Javier: no hace falta tenerlo a la vista); se abre al pulsar el título. Con ⚙ se eligen las columnas (Management fija); se recuerdan por usuario en `meta/prefs.rkCols`. En vista de solo lectura no se guarda. «Excluir top» pasa de la barra de arriba a la línea del Ranking, junto al ⚙ (solo afecta a esa tabla; OK de Javier 22/12).
