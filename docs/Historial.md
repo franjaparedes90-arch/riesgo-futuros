@@ -4,6 +4,11 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v52.2 · RF-121 · El «Ranking completo» recuerda si está abierto (23/12/2026)
+- Qué: Risk engine › Funded. La tabla de las ★ queda como la dejó cada usuario (abierta o plegada), también al recargar. Cambia lo de RF-45 (v50.7: entraba siempre plegada), pedido por Javier el 23/12 porque no encontraba las ★. De entrada sigue plegada.
+- Cómo: `RE_RK` ya no se reinicia al cambiar de pantalla; se guarda en `meta/prefs.rkAb`. En Vista administrador no se guarda. El motor no cambia.
+- Archivos: index.html. Diff: Claude outputs/RF-121_v52.2_diff.txt.
+
 ## v52.1 · RF-120 · Risk engine: «Decisión» por modelo (22/12/2026) · publicado 23/12/2026 con OK de Javier
 Mockup aprobado: `Mockups/2026-12-22_RF-120_decision-por-modelo.html`. Reemplaza la forma del bloque «Decisión» de RF-79 (Challenge) y RF-95 (Funded).
 - Qué: una fila General y una por modelo con trades n/50, Expectancy y Win rate de su gestión vigente, vigente, candidata y cuánto falta. Menos de 50 (o sesión LND / Todas) = en gris e informativo. En Challenge se ve también en Paralelo y Encadenada.
