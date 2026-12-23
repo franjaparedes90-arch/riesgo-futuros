@@ -4,6 +4,12 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v53.1 · RF-123 · El reset no deja cambiar la fecha de vuelta (23/12/2026)
+- Qué: fuera el campo de fecha y «Cambiar fecha de vuelta» del aviso de reset, para todos. Pedido por Javier el 23/12 («es un error»); reemplaza lo que mostraba el mockup de RF-67 + RF-106. La vuelta la calcula solo la app (3 días naturales y siguiente día operativo).
+- Por qué urgente: José lo usó el mismo 23/12 para salir del reset confirmado (vuelta puesta a 23/12). No llegó a operar.
+- `RESET_OV` (`meta/reset`) solo se respeta en resets con último día perdedor anterior a `RACHA_DESDE`: las fechas viejas (Javier, octubre) siguen igual y la que puso José deja de contar.
+- Archivos: index.html, tests/racha.test.mjs. Diff: Claude outputs/RF-123_v53.1_diff.txt.
+
 ## v53 · RF-108 · P7 «¿Cuenta en turno?» (PUBLICADA 23/12/2026, junto a RF-67 + RF-106)
 Mockup aprobado: `Mockups/2026-12-22_RF-108_cuenta-en-turno.html`.
 - Qué: si el trade no va en la cuenta que la app mandaba operar, debajo de «Cuenta» sale «Tocaba X. ¿Por qué operaste otra?»: Despiste / A propósito = plan No con P7; No entraba el SL = plan B, no toca el plan. En la cuenta correcta el formulario no cambia.

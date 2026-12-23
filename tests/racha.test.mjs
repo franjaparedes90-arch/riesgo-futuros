@@ -137,3 +137,16 @@ test('publicación el 23/12/2026: una racha que cierra el 22/12 ya va por la reg
   const R = app('2026-12-24 09:00', t, { tj: { asr3: { '2026-12-22': { u1: { at, reset: true, motivo: 'P5 el 22/12' } } } } }).resets();
   assert.equal(R.length, 1); assert.equal(R[0].desde, '2026-12-23'); assert.equal(R[0].vuelta, '2026-12-28');
 });
+
+test('RF-123: en reset no se puede cambiar la fecha de vuelta', () => {
+  const at = ms('2027-01-14', '09:00'), h = app('2027-01-14 10:00', [T('2027-01-11', -1, ['P3']), L3[1], L3[2]], { asr: { '2027-01-13': { at, reset: true } } }).resetHtml();
+  assert.match(h, /Estamos en reset/); assert.doesNotMatch(h, /<input|<button|Cambiar fecha/);
+  assert.equal((h.match(/<div/g) || []).length, (h.match(/<\/div>/g) || []).length);
+  assert.ok(!src.includes('rsGuardar'));
+});
+
+test('RF-123: una fecha puesta a mano no saca del reset (caso real 23/12/2026)', () => {
+  const t = [T('2026-12-18', -1, ['P3']), T('2026-12-21', -3), T('2026-12-22', -1)], at = ms('2026-12-23', '16:40');
+  const A = app('2026-12-23 16:50', t, { tj: { asr3: { '2026-12-22': { u1: { at, reset: true, motivo: 'P3 el 18/12' } } } }, ov: { '2026-12-22': { vuelta: '2026-12-23' } } });
+  assert.equal(A.resetEn('2026-12-23').vuelta, '2026-12-28'); assert.ok(A.resetEn('2026-12-24'));
+});
