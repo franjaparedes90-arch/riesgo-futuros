@@ -16,7 +16,7 @@ test('bloquea cuando queda menos del 0,4 % (100 $ en 25K), no antes', () => {
 });
 test('un día en pérdidas no agranda ni gasta el tope', () => assert.equal(mot(T, -300), ''));
 test('sin sanción o sin tope, nada cambia', () => { assert.equal(mot({ topeGanancia: 600 }, 900), ''); assert.equal(mot({ topeGanancia: 0, topeSancion: true }, 900), ''); });
-test('el DLL sigue igual y va primero', () => assert.match(mot({ ...T, dll: 600 }, -550), /^Daily loss limit/));
+test('v54 · RF-122: el DLL ya no va por el 0,4 % (limiteDia lo compara con el riesgo)', () => assert.equal(mot({ dll: 600 }, -550), ''));
 test('tabla del grupo: Consistency margin y sin columna Broker (aunque haya un tope guardado)', () => {
   const c = (n, fase) => ({ n, fase, consistencia: 40 }), f = [{ c: c('A', 'Funded'), rol: 'Líder', hoy: 0, tp: null }, { c: c('B', 'Evaluación'), rol: 'Copia', hoy: 0, tp: 500, min: 100 }];
   const h = ctx.G({ grupo: { g: { id: 'g1', nombre: 'Grupo B', tope: 600 }, filas: f, manda: f[1] } });

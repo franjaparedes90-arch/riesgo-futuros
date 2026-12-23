@@ -4,6 +4,17 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v54 · RF-122 · Tiro de gracia, Trailing DD alcanzado y daily loss limit (PREPARADA 23/12/2026, sin publicar)
+Mockup aprobado: `Mockups/2026-12-23_RF-122_tiro-de-gracia.html` (v4; v1 de Muse en torre-ux, pull request nº 2).
+- Tiro de gracia (`aplicarGracia`): balance − mínimo < riesgo vigente (en Eval, < 0,4 %, donde ya salía «Reset recomendado.») → riesgo = todo lo que queda, entre o no el SL. No es P3. Reemplaza el aviso rojo «No se puede arriesgar…». Sustituye «solo si el SL entra con 1 MNQ» (regla v7 y 23/10).
+- Trailing DD alcanzado (queda menos de 1 $): fuera de la rotación (`fuera`), sin riesgo, target ni registro rápido. En su tarjeta, «✗ Quemada» y «Sincronizar» (`abrirSync(id)`). La app no la quema sola.
+- Daily loss limit (`limiteDia`): contra el riesgo vigente. No entra 1R → «Bloqueada hoy»; entra 1R y no 2R → «Último trade de hoy». Sustituye el 0,4 % de RF-93 solo para el DLL. En Eval el DLL ya no baja el riesgo.
+- Grupos: el grupo arriesga lo que le queda a la cuenta en tiro de gracia; con una en Trailing DD alcanzado se salta el grupo entero.
+- **Dato para las skills del ASR:** la captura del trade lleva `gracia: true`.
+- Sin cuenta para operar, las tarjetas ya no caen en la columna ancha.
+- Archivos: index.html, tests/tirodegracia.test.mjs (nuevo), tests/topefirma.test.mjs (el DLL sale de ahí). Diff: Claude outputs/RF-122_v54_diff.txt. Pruebas: 141/141 y 10 casos en navegador con Firebase simulado (registrar, sincronizar y quemar incluidos).
+- Visto y no tocado: a 360 px la tarjeta en turno se sale de ancho; ya pasaba en la v53.1.
+
 ## v53.1 · RF-123 · El reset no deja cambiar la fecha de vuelta (23/12/2026)
 - Qué: fuera el campo de fecha y «Cambiar fecha de vuelta» del aviso de reset, para todos. Pedido por Javier el 23/12 («es un error»); reemplaza lo que mostraba el mockup de RF-67 + RF-106. La vuelta la calcula solo la app (3 días naturales y siguiente día operativo).
 - Por qué urgente: José lo usó el mismo 23/12 para salir del reset confirmado (vuelta puesta a 23/12). No llegó a operar.
