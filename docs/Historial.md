@@ -4,6 +4,30 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v53 · RF-108 · P7 «¿Cuenta en turno?» (PUBLICADA 23/12/2026, junto a RF-67 + RF-106)
+Mockup aprobado: `Mockups/2026-12-22_RF-108_cuenta-en-turno.html`.
+- Qué: si el trade no va en la cuenta que la app mandaba operar, debajo de «Cuenta» sale «Tocaba X. ¿Por qué operaste otra?»: Despiste / A propósito = plan No con P7; No entraba el SL = plan B, no toca el plan. En la cuenta correcta el formulario no cambia.
+- Cuál tocaba: `captura.cuenta` (registro rápido) o el campo nuevo `turno` { fecha, cuenta, cuentas } del formulario completo, que solo vale si la fecha del trade es la del día en que se abrió. No se usa `cuentaTurno`: un reemplazo por consistencia o un trade por inactividad no es error. Cualquier cuenta del mismo grupo de copia vale. Antes de `P7_DESDE` (2026-12-26) no pregunta solo; P7 se puede marcar a mano y pide el motivo.
+- Límite conocido: registrado en la cuenta correcta y ejecutado en otra solo sale al corregir «Cuenta». La detección al sincronizar (aprobada 17/12) queda para después del 26/12.
+- P7 no entra en `RACHA_P` y, sola, tampoco activa un reset con la regla anterior al 26/12 (si no, marcar el #66 podía crear uno). No saca el trade de la estadística.
+- ASR semanal: columna P7 («–» si ese ASR no la trae) y «6/6» pasa a «Sin fallo». La tarjeta «Verificar la cuenta en turno» queda unida a P7, también la ya guardada en Firestore sin P.
+- **Datos para las skills del ASR:** cada trade lleva `rotacion` = { motivo: 'despiste' | 'proposito' | 'sl', tocaba: id de cuenta o '' }; en el ASR semanal, `ejecucion.fallos.P7` = nº de trades con P7, y `perfectas` = sin ningún fallo P1–P7. El reset por rotación lo decide el ASR (a propósito, dos en los 3 días o P3).
+- Archivos: index.html, tests/cuentaturno.test.mjs (nuevo), tests/racha.test.mjs (+1). Diff: Claude outputs/RF-108_v53_diff.txt (sobre f525a3f). Pruebas: 122/122 y navegador con Firebase simulado (registrar, motivo obligatorio, guardar, editar y volver atrás, #66, ASR semanal).
+- Queda: publicar el 26/12 con OK de Javier; ese día, skills asr-semanal con P7 y `rotacion`, y marcar el #66 con P7.
+
+## v53 · RF-67 + RF-106 · 3 días perdedores, ASR y reset (PUBLICADA 23/12/2026; estaba prevista para el 26/12)
+- **Publicación adelantada (23/12, pedida por Javier, urgente):** a José le saltó un reset con la regla v50.4 por 18, 21 y 22/12, sin ASR. El único plan = No venía del trade del 18/12, hecho durante el reset anterior, que ya era erróneo (RF-111). `RACHA_DESDE` pasa de 2026-12-26 a **2026-12-22**, para que esa racha vaya por la regla nueva. Con los datos reales, solo cambia José. `P7_DESDE` sigue en 2026-12-26. Unida con la v52.2 (128 pruebas previas + 1 nueva).
+Mockup aprobado: `Mockups/2026-12-22_RF-67_RF-106_reset.html`.
+- Qué: con el 3.er día perdedor cerrado (desde las 17:30 de Madrid, con los trades del día completos; si falta alguno, al completarlo o al día siguiente) sale siempre el aviso con «Sincronizar ahora» y ASR de esos días. Se va cuando están las dos cosas. Un 4.º día perdedor sin ASR se suma al mismo aviso.
+- El reset lo activa SOLO el ASR (sustituye a v50.4: plan = No). Empieza el día del ASR si todavía no se operó; si ya se operó, al día siguiente (sustituye a «nunca el mismo día»). Se mantiene el 2.º reset seguido = 1 semana.
+- Un día en positivo gracias a un trade con P1 o P5 cuenta como perdedor: se quitan los ganadores no válidos y, si el día no queda ganador, no corta la racha. Ganador o BE con trades válidos: la corta.
+- RF-106: la pausa se cuenta en días naturales; la vuelta salta fines de semana y festivos de EE. UU. (`vueltaOp`), también al cambiarla a mano.
+- Registrar un trade con el ASR pendiente de un día anterior: ventana «Falta el ASR» → «Registrar igual» lo marca con P5 (sin `enReset`).
+- **Datos para las skills del ASR:** `users/{uid}/meta/asr3` = { '<AAAA-MM-DD del ÚLTIMO día perdedor de la racha>': { at: ms, reset: true|false, motivo: 'P3 el 12/01' } } con merge. El de José, que lo corre Javier: `config/tarjetas.asr3[día][uid]`, con merge. La clave es el último día perdedor, no la fecha en que se hace el ASR. Si el ASR semanal ya incluye la racha, escribe también esta entrada. La rotación (a propósito, dos en los 3 días o P3) la decide el ASR con `reset`.
+- `RACHA_DESDE` = 2026-12-22 (antes 2026-12-26): las rachas que cierran antes siguen con la regla v50.4, para no mover la historia. Si se publica otro día, ajustarla.
+- Las cuentas de la racha se piden en «Sincronizar balances» aunque no toque por 10 trades ni por vuelta completa.
+- Archivos: index.html, tests/racha.test.mjs (12 casos), tests/reset.test.mjs y tests/frasereset.test.mjs (contexto). Diff: Claude outputs/RF-67_RF-106_v53_diff.txt. Pruebas: 109/109; navegador con Firebase simulado (17:29 → 17:30 sin perder lo escrito, sincronizar, ventana, reset, P1, móvil).
+- Queda: OK de Javier para publicar; al publicar, actualizar las skills asr-semanal (Javier, José y Pedro) para que escriban `asr3`, y el changelog del Trading Plan.
 ## v52.2 · RF-121 · El «Ranking completo» recuerda si está abierto (23/12/2026)
 - Qué: Risk engine › Funded. La tabla de las ★ queda como la dejó cada usuario (abierta o plegada), también al recargar. Cambia lo de RF-45 (v50.7: entraba siempre plegada), pedido por Javier el 23/12 porque no encontraba las ★. De entrada sigue plegada.
 - Cómo: `RE_RK` ya no se reinicia al cambiar de pantalla; se guarda en `meta/prefs.rkAb`. En Vista administrador no se guarda. El motor no cambia.

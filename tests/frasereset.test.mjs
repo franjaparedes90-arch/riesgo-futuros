@@ -11,7 +11,7 @@ const corta = (desde, hasta) => {
   assert.ok(i >= 0 && j > i, 'no encuentro el bloque «' + desde + '» en index.html');
   return src.slice(i, j);
 };
-const codigo = [corta('const num = ', '\n'), corta('const RESET_DIAS', 'function avisoReset')].join('\n');
+const codigo = [corta('const num = ', '\n'), corta('const ddmmF = ', '\n'), corta('const sumaDias = ', '// { nombre, completo }'), corta('const festivoEEUU = ', '\n'), corta('const esSesion = ', '\n'), corta('const RESET_DIAS', 'function avisoReset')].join('\n');
 const FRASE = 'Ni fe ciega ni rendición anticipada. Un día a la vez, una prueba a la vez.';
 const ms = (f, h = '20:00') => Date.parse(f + 'T' + h + ':00+01:00');
 const T = (fecha, rr, plan = 'Sí') => ({ fecha, rr, plan, registrado: ms(fecha) });
@@ -20,7 +20,7 @@ const TR = [T('2026-12-15', -1), T('2026-12-16', -1, 'No'), T('2026-12-17', -1)]
 
 function app(hoy, store = {}, { view = 'hoy', ro = false } = {}) {
   const els = {}, body = { appendChild: e => { els[e.id] = e; e.remove = () => delete els[e.id]; } };
-  const ctx = { hoyES: () => hoy, TRADES: TR, RESET_OV: {}, VIEW: view, U: { uid: 'u1' }, RO: () => ro, CHK_OPEN: false, chk: 0,
+  const ctx = { hoyES: () => hoy, horaTz: () => '12:00', TJ: {}, vuid: () => 'u1', TRADES: TR, RESET_OV: {}, VIEW: view, U: { uid: 'u1' }, RO: () => ro, CHK_OPEN: false, chk: 0,
     fmtDia: x => x, fmtF: x => x, esc: x => x,
     renderChk() { ctx.chk++; }, tarjetaDia() {},
     btn: {}, // el botón «Comenzar a operar» (en el navegador lo crea innerHTML)
