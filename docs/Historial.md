@@ -4,7 +4,7 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
-## v54 · RF-122 · Tiro de gracia, Trailing DD alcanzado y daily loss limit (PREPARADA 23/12/2026, sin publicar)
+## v54 · RF-122 · Tiro de gracia, Trailing DD alcanzado y daily loss limit (PUBLICADA 23/12/2026)
 Mockup aprobado: `Mockups/2026-12-23_RF-122_tiro-de-gracia.html` (v4; v1 de Muse en torre-ux, pull request nº 2).
 - Tiro de gracia (`aplicarGracia`): balance − mínimo < riesgo vigente (en Eval, < 0,4 %, donde ya salía «Reset recomendado.») → riesgo = todo lo que queda, entre o no el SL. No es P3. Reemplaza el aviso rojo «No se puede arriesgar…». Sustituye «solo si el SL entra con 1 MNQ» (regla v7 y 23/10).
 - Trailing DD alcanzado (queda menos de 1 $): fuera de la rotación (`fuera`), sin riesgo, target ni registro rápido. En su tarjeta, «✗ Quemada» y «Sincronizar» (`abrirSync(id)`). La app no la quema sola.
