@@ -16,7 +16,7 @@ function app(hoy, { tj = true, ro = false, view = 'hoy', descanso = false, reset
     document: { addEventListener() {}, createElement: () => ({}), body: { appendChild(e) { els[e.id] = e; ctx.creadas++; } } } };
   vm.createContext(ctx);
   vm.runInContext(codigo + ';globalThis.T={semISO,lunesDe,asrSem,tjNorm,tjEscrito,tjCumplida,tarjetaDia,tarjetaLinea,avisoAsrHtml};', ctx);
-  vm.runInContext('TJ_OK=true;TJ_SEM=asrSem(hoyES());TJ_HECHO=' + hecho + ';' + (tj ? "TJ.asig[TJ_SEM]={u1:{id:'lotes',texto:'Verificar los lotes antes de entrar',p:'P3'}};" : ''), ctx);
+  vm.runInContext('TJ_OK=true;TJ_SEM=asrSem(hoyES());TJ_FALTAN=' + JSON.stringify(Array.isArray(hecho) ? hecho : hecho ? [] : ['2026-W52']) + ';' + (tj ? "TJ.asig[TJ_SEM]={u1:{id:'lotes',texto:'Verificar los lotes antes de entrar',p:'P3'}};" : ''), ctx);
   return ctx;
 }
 const A = app('2026-12-28').T;
@@ -48,8 +48,9 @@ test('la línea caduca sola al cambiar de semana', () => {
   const c = app('2026-12-31'); assert.match(c.T.tarjetaLinea(), /Verificar los lotes/);
   c.hoyES = () => '2027-01-04'; assert.equal(c.T.tarjetaLinea(), '');
 });
-test('aviso de ASR: solo si falta, en día de operativa y desde W52', () => {
-  assert.match(app('2026-12-28', { hecho: false }).T.avisoAsrHtml(), /Falta el ASR de la semana W52/);
-  assert.equal(app('2026-12-28').T.avisoAsrHtml(), ''); assert.equal(app('2026-12-28', { hecho: false, descanso: true }).T.avisoAsrHtml(), '');
-  assert.equal(app('2026-12-22', { hecho: false }).T.avisoAsrHtml(), '');
+test('aviso de ASR: solo si falta; también en descanso y con varias semanas', () => {
+  assert.match(app('2026-12-28', { hecho: false }).T.avisoAsrHtml(), /Falta el ASR de la semana W52\./);
+  assert.match(app('2026-12-27', { hecho: false, descanso: true }).T.avisoAsrHtml(), /semana W52/);
+  assert.match(app('2027-01-04', { hecho: ['2026-W52', '2026-W53'] }).T.avisoAsrHtml(), /semanas W52 y W53\./);
+  assert.equal(app('2026-12-28').T.avisoAsrHtml(), '');
 });

@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v55 · RF-124 + RF-125 + RF-69 · Avisos: ASR, trades sin registrar y sin completar (PUBLICADA 27/12/2026)
+Mockups aprobados por Javier en el chat el 27/12 (copia: `Mockups/2026-12-27_RF-124_RF-125_avisos.html`).
+- «Falta el ASR»: desde el sábado (semana que termina) y también en descanso y festivos, hasta que se haga; si faltan varias, las nombra (`TJ_FALTAN`). Cuenta desde W52 o el primer trade de cada uno. Avisa, no bloquea.
+- Aviso a Javier de cada ASR de Pedro o José, aunque la tarjeta ya esté elegida; se quita con «Revisar» o al elegir tarjeta (`config/tarjetas.visto[W][uid]`).
+- «Trades sin registrar»: día de sesión sin trades, desde las 17:30 de ese día y desde el 28/12/2026 (`SR_DESDE`). No cuentan fines de semana, festivos, reset ni quien no tiene cuentas activas; un trade de bot no vale. «Registrar» abre el formulario con esa fecha y la hora vacía; «No operé» = `checklists/{fecha}.noOpere`.
+- «Trades sin completar»: registro rápido sin completar, con enlace a cada uno.
+- Sin cambio de reglas de Firestore. Archivos: index.html, tests/registro.test.mjs (nuevo), tests/tarjetasemana.test.mjs. Diff: Claude outputs/RF-124_v55_diff.txt. Navegador con Firebase simulado (Pedro y Javier, escritorio y 390 px).
+- Visto y no tocado: tests/liqsinbe.test.mjs falla en un caso (semilla del Monte Carlo); ya fallaba en la v54.
+
 ## v54 · RF-122 · Tiro de gracia, Trailing DD alcanzado y daily loss limit (PUBLICADA 23/12/2026)
 Mockup aprobado: `Mockups/2026-12-23_RF-122_tiro-de-gracia.html` (v4; v1 de Muse en torre-ux, pull request nº 2).
 - Tiro de gracia (`aplicarGracia`): balance − mínimo < riesgo vigente (en Eval, < 0,4 %, donde ya salía «Reset recomendado.») → riesgo = todo lo que queda, entre o no el SL. No es P3. Reemplaza el aviso rojo «No se puede arriesgar…». Sustituye «solo si el SL entra con 1 MNQ» (regla v7 y 23/10).
