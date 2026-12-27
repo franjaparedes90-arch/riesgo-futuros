@@ -4,6 +4,15 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v56 · RF-128 · «Pegar ASR» y ASR cerrado (PUBLICADA 27/12/2026)
+Mockup aprobado: `Mockups/2026-12-27_RF-128_pegar-asr.html`. Pedro y José igual; lo escribe la IA de cada uno, que lee en su skill el formato y dónde va.
+- Botón «Pegar ASR →» en «Falta el ASR» (`#asrPegar`) → ventana (`#asrTx`, `#asrGo`). FORMATO «RF-ASR v1» en `ASR_CAMPOS` / `asrParse`: si cambia, cambia en las skills.
+- No deja guardar: formato mal (dice qué línea), semana que no toca o trades de esa semana sin completar. Si no cuadra con RF (`asrComparar`: totales y P0–P7), avisa y deja; queda en `difs` y Javier lo ve en su aviso y en Admin.
+- Guarda en `users/{uid}/asr/{W}` con la forma de siempre + `difs`, `origen: 'pegado'`, `at`. «Reabrir» (Admin, fila abierta): `abierto: true`; vuelve a faltar y se puede guardar otra vez.
+- El aviso a Javier mira ahora las últimas 5 semanas, por si se guarda con retraso; en semanas pasadas solo se revisa, no se elige tarjeta.
+- Reglas de Firestore nuevas: `docs/firestore.rules` (el dueño crea su ASR, no lo cambia ni lo borra; el resto igual). Van aparte del código, con OK de Javier.
+- Archivos: index.html, tests/pegarasr.test.mjs (nuevo). Diff: Claude outputs/RF-128_v56_diff.txt. Navegador con Firebase simulado: guardar, sin completar, no cuadra, reabrir, retraso.
+
 ## v55 · RF-124 + RF-125 + RF-69 · Avisos: ASR, trades sin registrar y sin completar (PUBLICADA 27/12/2026)
 Mockups aprobados por Javier en el chat el 27/12 (copia: `Mockups/2026-12-27_RF-124_RF-125_avisos.html`).
 - «Falta el ASR»: desde el sábado (semana que termina) y también en descanso y festivos, hasta que se haga; si faltan varias, las nombra (`TJ_FALTAN`). Cuenta desde W52 o el primer trade de cada uno. Avisa, no bloquea.

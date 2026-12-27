@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.token.email == 'franjaparedes90@gmail.com' && request.auth.token.email_verified;
+    }
+    function ok() {
+      return admin() || (request.auth != null && request.auth.token.email_verified && exists(/databases/$(database)/documents/allow/$(request.auth.token.email)));
+    }
+    match /allow/{email} {
+      allow read: if (request.auth != null && request.auth.token.email == email) || admin();
+      allow write: if admin();
+    }
+    match /config/{doc} {
+      allow read: if ok();
+      allow write: if admin();
+    }
+    match /users/{uid} {
+      allow read: if ok() && request.auth.uid == uid || admin();
+      allow write: if ok() && request.auth.uid == uid;
+    }
+    match /users/{uid}/{col}/{document=**} {
+      allow read: if ok() && request.auth.uid == uid || admin();
+      allow write: if ok() && request.auth.uid == uid && col != 'asr';
+    }
+    // RF-128: el ASR se guarda una vez y queda cerrado; solo el admin lo cambia, lo borra o lo reabre
+    match /users/{uid}/asr/{semana} {
+      allow create: if ok() && request.auth.uid == uid;
+      allow update: if admin() || (ok() && request.auth.uid == uid && resource.data.get('abierto', false) == true && request.resource.data.get('abierto', false) == false);
+      allow delete: if admin();
+    }
+    match /users/{uid}/trades/{id} {
+      allow update: if admin() && request.resource.data.num == resource.data.num && request.resource.data.correcciones.size() == resource.data.get('correcciones', []).size() + 1;
+    }
+  }
+}
