@@ -11,7 +11,7 @@ Mockups aprobados por Javier en el chat el 27/12 (copia: `Mockups/2026-12-27_RF-
 - «Trades sin registrar»: día de sesión sin trades, desde las 17:30 de ese día y desde el 28/12/2026 (`SR_DESDE`). No cuentan fines de semana, festivos, reset ni quien no tiene cuentas activas; un trade de bot no vale. «Registrar» abre el formulario con esa fecha y la hora vacía; «No operé» = `checklists/{fecha}.noOpere`.
 - «Trades sin completar»: registro rápido sin completar, con enlace a cada uno.
 - Sin cambio de reglas de Firestore. Archivos: index.html, tests/registro.test.mjs (nuevo), tests/tarjetasemana.test.mjs. Diff: Claude outputs/RF-124_v55_diff.txt. Navegador con Firebase simulado (Pedro y Javier, escritorio y 390 px).
-- Visto y no tocado: tests/liqsinbe.test.mjs falla en un caso (semilla del Monte Carlo); ya fallaba en la v54.
+- Pruebas: 144/144. La de la semilla del Monte Carlo (tests/liqsinbe.test.mjs) necesita el historial completo de git: en una copia parcial da error sin que haya fallo (`git fetch --unshallow`).
 
 ## v54 · RF-122 · Tiro de gracia, Trailing DD alcanzado y daily loss limit (PUBLICADA 23/12/2026)
 Mockup aprobado: `Mockups/2026-12-23_RF-122_tiro-de-gracia.html` (v4; v1 de Muse en torre-ux, pull request nº 2).
