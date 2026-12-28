@@ -4,6 +4,14 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v57 · RF-108 · Trade operado en otra cuenta, al sincronizar (SIN PUBLICAR · falta el OK de Javier)
+Mockup aprobado: `Mockups/2026-12-17_RF-107_registro-sync_RF-108.html`, bloque gris. Código de Muse (torre-ux, PR 23), revisado y corregido por Claude el 28/12/2026.
+- Al guardar la última cuenta de la ronda, `detectarRotSync` busca dos partes (grupo de copia = una) con dif. de signo contrario y mismo importe (0,05 % del tamaño, la menor). Con un solo trade que cuadre (`usd` ≈ −dif) pregunta; si no, «revisar a mano».
+- «Sí, mover» (`moverRotSync`): cuenta, ejecuciones, estado, P7, `rotacion`, `detalle` y `editado`. No toca captura, num, registrado, usd, rr, turno ni balances. «No»: `meta/rotSync.respondidas`. Sin contestar: `meta/rotSync.pendiente`, vuelve al abrir. Sin reglas de Firestore nuevas.
+- Corregido en la revisión: el trade se busca por cuándo se REGISTRÓ, no por la hora de apertura (uno registrado tarde se escapaba); si la cuenta destino era la que tocaba, no pide motivo ni marca P7; `tocaba` = la que mandaba la app; cuenta guardada dos veces en la ronda: las dif. se suman; antes de mover se vuelve a comprobar.
+- Límite: si en la otra cuenta no hay ningún trade registrado desde la última sincronización, la app no la pide y no puede detectarlo.
+- Archivos: index.html, tests/rotsync.test.mjs (nuevo). Diff: Claude outputs/RF-108_v57_diff.txt. 164 pruebas. Navegador con Firebase simulado: preguntar, reabrir, mover, No, era la que tocaba, dos candidatos, registro rápido, sin diferencias.
+
 ## v56 · RF-128 · «Pegar ASR» y ASR cerrado (PUBLICADA 27/12/2026)
 Mockup aprobado: `Mockups/2026-12-27_RF-128_pegar-asr.html`. Pedro y José igual; lo escribe la IA de cada uno, que lee en su skill el formato y dónde va.
 - Botón «Pegar ASR →» en «Falta el ASR» (`#asrPegar`) → ventana (`#asrTx`, `#asrGo`). FORMATO «RF-ASR v1» en `ASR_CAMPOS` / `asrParse`: si cambia, cambia en las skills.
