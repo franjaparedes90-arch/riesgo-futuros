@@ -4,7 +4,7 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
-## v57 · RF-108 · Trade operado en otra cuenta, al sincronizar (SIN PUBLICAR · falta el OK de Javier)
+## v57 · RF-108 · Trade operado en otra cuenta, al sincronizar (PUBLICADA 28/12/2026)
 Mockup aprobado: `Mockups/2026-12-17_RF-107_registro-sync_RF-108.html`, bloque gris. Código de Muse (torre-ux, PR 23), revisado y corregido por Claude el 28/12/2026.
 - Al guardar la última cuenta de la ronda, `detectarRotSync` busca dos partes (grupo de copia = una) con dif. de signo contrario y mismo importe (0,05 % del tamaño, la menor). Con un solo trade que cuadre (`usd` ≈ −dif) pregunta; si no, «revisar a mano».
 - «Sí, mover» (`moverRotSync`): cuenta, ejecuciones, estado, P7, `rotacion`, `detalle` y `editado`. No toca captura, num, registrado, usd, rr, turno ni balances. «No»: `meta/rotSync.respondidas`. Sin contestar: `meta/rotSync.pendiente`, vuelve al abrir. Sin reglas de Firestore nuevas.
