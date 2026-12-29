@@ -4,6 +4,9 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v59.1 · RF-89 · Decisiones guardadas como lista (29/12/2026)
+Visto en vivo al publicar la v59: los ASR de Javier los escribe su skill con `decisiones` = lista de { decision, desde, motivo, segmento }, y salía «[object Object]». `asrDec()` lee las dos formas. Archivos: index.html, tests/pantallaasr.test.mjs. Diff: Claude outputs/RF-89_v59.1_diff.txt.
+
 ## v59 · RF-89 + RF-125 · Pantalla ASR y fuera «Trades sin registrar» (29/12/2026)
 Mockup aprobado: `Mockups/2026-12-29_RF-89_pantalla-asr.html`. Código de Muse (torre-ux, PR 29), revisado y corregido por Claude.
 - «ASR» en ANÁLISIS, para los tres. La tabla sale de Ajustes · Admin, suma P0 y es el selector de persona; debajo, el historial con marca de reset. Pedro, José y la Vista administrador ven solo una fila y no leen nada de los demás (`asrPersonas`).

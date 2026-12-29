@@ -31,7 +31,7 @@ function app(o = {}) {
     ...o.ctx
   };
   vm.createContext(ctx);
-  vm.runInContext(codigo + ';globalThis.T={tjCalc,tjCumplida,tjPend,asrParse,avisoAsrHtml,asrPersonas,asrTodos,asrDatos,asrPantalla,asrPintar,rachas,asr3De,resetMarca,asrRango,semISO,lunesDe};', ctx);
+  vm.runInContext(codigo + ';globalThis.T={tjCalc,tjCumplida,tjPend,asrParse,avisoAsrHtml,asrPersonas,asrTodos,asrDatos,asrPantalla,asrPintar,rachas,asr3De,resetMarca,asrRango,asrDec,semISO,lunesDe};', ctx);
   ctx.els = els; ctx.handlers = handlers;
   ctx.set = code => vm.runInContext(code, ctx);
   return ctx;
@@ -260,4 +260,10 @@ test('resets: la persona cargada siempre al día; de otra se lee también su met
   assert.equal((await ctx.T.asrDatos('uJ')).trades.length, 1); assert.deepEqual(leidas, []);
   await ctx.T.asrDatos('uP'); assert.deepEqual(leidas.sort(), ['users/uP/meta/asr3', 'users/uP/meta/reset']);
   await ctx.T.asrDatos('uP'); assert.equal(leidas.length, 2); // una vez por visita
+});
+
+test('decisiones: texto, lista de la skill, lista vacía y sin ellas', () => {
+  const { T } = app();
+  assert.equal(T.asrDec('Una'), 'Una'); assert.equal(T.asrDec([{ decision: 'A', motivo: 'x' }, { decision: 'B' }]), 'A · B');
+  assert.equal(T.asrDec([]), ''); assert.equal(T.asrDec(undefined), '');
 });
