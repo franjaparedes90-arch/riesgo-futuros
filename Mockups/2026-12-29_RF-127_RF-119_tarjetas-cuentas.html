@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF-127 + RF-119 · Tarjetas de Cuentas</title>
+<style>
+:root{color-scheme:light;--bg:#d4e5fa;--card:#eaf3ff;--card-2:#fff;--line:#c5d8f1;--line-2:#a8c3e8;--text:#12223b;--text-2:#36506f;--muted:#5a6f90;--pos:#0e8a5c;--neg:#c23b3b;--real:#2f6fd1;--sel:#185FA5;--warn:#7a5200;--warn-bg:#fdf1d6;--warn-line:#e6c272;--mono:ui-monospace,Menlo,Consolas,monospace;--info-bg:#dbe9fc;--info-tx:#185FA5;--info-line:#9cbbe8;--neu-bg:#eef2f7;--bad-line:#eba3a3;--ok-line:#8fd3b6;--amber:#EF9F27}
+html[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--card:#111a2e;--card-2:#0d1528;--line:#1f2b45;--line-2:#2c3d61;--text:#dbe4f3;--text-2:#a9b7cf;--muted:#7d8aa5;--pos:#22c55e;--neg:#f87171;--real:#3b82f6;--sel:#2563eb;--warn:#fcd34d;--warn-bg:#3a2a10;--warn-line:#8a6418;--info-bg:#1e2a4a;--info-tx:#93c5fd;--info-line:#2c4170;--neu-bg:#16213a;--bad-line:#7f1d1d;--ok-line:#1f5a38}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,'Segoe UI',sans-serif}
+main{max-width:1320px;margin:0 auto;padding:18px}
+h1{font-size:20px;margin:0}.sec{display:flex;gap:10px;align-items:baseline;margin:16px 0 8px;flex-wrap:wrap}.sec h2{font-size:16px;margin:0}.hint{color:var(--muted);font-size:12px}
+button{font:inherit;background:var(--card-2);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:5px 10px;cursor:pointer}button.pri{background:var(--sel);border-color:var(--sel);color:#fff}
+button.link{border:0;background:none;color:var(--real);padding:2px 4px}
+select,input{font:inherit;background:var(--card-2);color:var(--text);border:1px solid var(--line-2);border-radius:7px;padding:6px 8px;min-width:0}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.nav button.on{background:var(--sel);color:#fff;border-color:var(--sel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.kpi{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi .l{font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.kpi .v{font-size:21px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}.kpi .d{font:11px var(--mono);color:var(--text-2);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.grp{font:600 11px var(--mono);letter-spacing:.08em;color:var(--text-2);margin:14px 0 6px;text-transform:uppercase}
+.accs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
+.cc{background:var(--card-2);border:1px solid var(--line-2);border-radius:10px;padding:12px;cursor:pointer;min-width:0;display:flex;flex-direction:column}
+.cc.turno{border:2px solid var(--real)}.cc.res{border-style:dashed}.cc.sel{box-shadow:0 0 0 3px rgba(47,111,209,.35)}
+.cc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.cc .nom{font-weight:700}.cc .sub{color:var(--muted);font-size:12px}
+.cc .eq{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--muted)}
+.tag{font:11px var(--mono);padding:1px 7px;border-radius:99px;border:1px solid var(--line-2);background:var(--card-2);color:var(--text-2);white-space:nowrap}
+.tag.f{background:var(--info-bg);color:var(--info-tx);border-color:var(--info-line)}.tag.c{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.tag.ok{color:var(--pos);border-color:var(--ok-line)}.tag.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}.tag.q{color:var(--neg);border-color:var(--bad-line)}.tag.r{background:var(--neu-bg)}
+.barra{margin-top:10px}.barra .cab{display:flex;justify-content:space-between;gap:8px;font-size:12px}.barra .cab b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%}
+.bcol{display:block;position:relative;width:100%;border:0;background:none;padding:8px 0;margin:-4px 0 -8px;border-radius:4px}.bcol .pbar{margin-top:0}.bcol .marca{position:absolute;top:4px;bottom:4px;width:2px;margin-left:-1px;background:var(--text);border-radius:2px}.bcol+.pie{margin-top:7px}
+.pie{font-size:12px;color:var(--text-2);margin-top:3px;font-variant-numeric:tabular-nums}
+.linea{font-size:12px;color:var(--text-2);margin-top:9px}.warnTx{color:var(--warn);font-weight:600}
+.cobra{font-size:13px;margin-top:8px}.cobra b{color:var(--pos)}.cobra .warnTx{font-weight:600}
+.acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.cc .acts{margin-top:auto;padding-top:10px}.acts button{padding:4px 9px;font-size:12px}
+.syi{font-size:15px}
+.gf{display:flex;gap:8px;flex-wrap:wrap}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 12px}
+.form label,.flab{display:flex;flex-direction:column;gap:3px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.nfsep{grid-column:1/-1;font:600 11px var(--mono);letter-spacing:.08em;color:var(--text-2);text-transform:uppercase;margin-top:6px}
+.flab .t{display:flex;gap:6px;align-items:center}.hlp{width:18px;height:18px;padding:0;border-radius:99px;font-size:11px;line-height:1}
+.hlpTx{grid-column:1/-1;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0}
+.okb{background:var(--card-2);border:1px solid var(--ok-line);border-radius:10px;padding:8px 12px;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;z-index:9}
+@media(max-width:480px){main{padding:12px}.accs,.grid2{grid-template-columns:1fr}.cc .eq{font-size:18px}}
+</style></head><body><main>
+<div class="sec" style="margin-top:0"><h1>Cuentas</h1><span class="hint">RF-127 + RF-119 · mockup · datos inventados</span>
+<button type="button" id="tema" style="margin-left:auto">🌙 Oscuro</button></div>
+<nav class="nav" id="nav"></nav>
+<div id="vista"></div>
+<div id="toast" hidden></div>
+</main>
+<script>
+const $=s=>document.querySelector(s), money=n=>Math.round(n).toLocaleString('es-ES')+' $';
+const pct=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0));
+let splitMFFU=80;
+// ini = balance con que empezó el ciclo (tras el último retiro, el colchón) · desde = cicloCobro().desde · el suelo nunca pasa del mínimo bloqueado (25K: 25.100 · 50K: 50.100 · 100K: 100.100)
+const EV=['✏️','★ Pasar a funded','↺ Reset','✗ Quemada'], FU=['✏️','💵 Retiro','↺ Reset','✗ Quemada'];
+const C={
+ e1:{nom:'Lucid 25K #2',sub:'Evaluación · en rotación',bal:25840,base:25000,meta:26250,dd:1000,suelo:24840,extra:'Sin operar 1 día · 18 trades · 50 % WR',acts:EV},
+ e2:{nom:'Lucid 50K #1',sub:'Evaluación · en rotación',bal:48900,base:50000,meta:53000,dd:2000,suelo:48000,extra:'Sin operar 3 días · 22 trades · 41 % WR · 🟡 2 SL',acts:EV},
+ e3:{nom:'MFFU 25K #1',sub:'Evaluación · en rotación',bal:26320,base:25000,meta:26250,dd:1000,suelo:25100,tag:['Objetivo alcanzado','ok'],extra:'Sin operar 0 días · 15 trades · 53 % WR',acts:EV},
+ f1:{nom:'MFFU 50K F1',sub:'Funded · en turno',turno:1,bal:52850,base:50000,ini:52100,meta:53600,colchon:52100,lock:50100,dd:2000,suelo:50100,split:()=>splitMFFU,retiros:[1,4],mejor:[420,750],extra:'Sin operar 1 día · 26 trades · 46 % WR',acts:FU},
+ f2:{nom:'Lucid 25K F1',sub:'Funded · en rotación',bal:27180,base:25000,ini:26100,meta:26850,colchon:26100,lock:25100,dd:1000,suelo:25100,split:90,retiros:[2,4],tag:['Puede cobrar','ok'],extra:'Sin operar 2 días · 31 trades · 48 % WR',acts:FU},
+ f3:{nom:'Lucid 100K F1',sub:'Funded · en rotación',bal:101200,base:100000,ini:100000,meta:106100,colchon:103100,lock:100100,dd:3000,suelo:98600,split:90,retiros:[0,4],extra:'Sin operar 4 días · 12 trades · 42 % WR · 🟡 2 SL',acts:FU},
+ fSin:{nom:'Lucid 50K F2',sub:'Funded · en rotación',bal:51200,base:50000,ini:50000,meta:53600,colchon:52100,lock:50100,dd:2000,suelo:49400,split:null,retiros:[0,4],extra:'Sin operar 1 día · 9 trades · 44 % WR',acts:FU},
+ fHoy:{nom:'MFFU 50K F1',sub:'Funded · en turno',turno:1,bal:54200,base:50000,ini:52100,meta:53600,colchon:52100,lock:50100,dd:2000,suelo:50100,split:()=>splitMFFU,retiros:[1,4],mejor:[700,750],tag:['Puede cobrar','ok'],extra:'Sin operar 0 días · 28 trades · 50 % WR',acts:FU},
+ fCons:{nom:'MFFU 50K F2',sub:'Funded · en rotación',bal:53650,base:50000,ini:52100,meta:53900,colchon:52100,lock:50100,dd:2000,suelo:50100,split:80,retiros:[1,4],mejor:[900,750,1],sinCons:53600,extra:'Sin operar 0 días · 24 trades · 46 % WR',acts:FU},
+ fInac:{nom:'MFFU 50K F3',sub:'Funded · en rotación',bal:52600,base:50000,ini:52100,meta:53600,colchon:52100,lock:50100,dd:2000,suelo:50100,split:80,retiros:[1,4],mejor:[300,750],tag:['Operar hasta el miércoles','warn'],extra:'<span class="warnTx">Sin operar 5 días</span> · 19 trades · 47 % WR',acts:FU},
+ fPayout:{nom:'Lucid 25K F3',sub:'Funded · en pausa',bal:27450,base:25000,ini:26100,meta:26850,colchon:26100,lock:25100,dd:1000,suelo:25100,split:90,retiros:[2,4],tag:['Payout en trámite','warn'],payout:'27/12',extra:'Sin operar 2 días · 33 trades · 48 % WR',acts:FU},
+ fUlt:{nom:'Lucid 50K F1',sub:'Funded · en rotación',bal:54100,base:50000,ini:52100,meta:53600,colchon:52100,lock:50100,dd:2000,suelo:50100,split:90,retiros:[3,4],tag:['Último retiro','warn'],extra:'Sin operar 1 día · 58 trades · 52 % WR',acts:FU},
+ eRoja:{nom:'Lucid 25K #4',sub:'Evaluación · en rotación',bal:24180,base:25000,meta:26250,dd:1000,suelo:24000,extra:'Sin operar 0 días · 20 trades · 35 % WR · 🔴 3 SL',acts:EV},
+ reserva:{nom:'Lucid 25K #5',sub:'Evaluación · reserva',res:1,bal:25000,base:25000,meta:26250,dd:1000,suelo:24000,extra:'Sin operar 6 días · 0 trades',acts:EV},
+ pasada:{nom:'Lucid 25K #0',sub:'Evaluación · pasada',bal:26280,base:25000,extra:'21 trades · 52 % WR',acts:['✏️'],fin:1},
+ quemada:{nom:'MFFU 25K #0',sub:'Evaluación · quemada',bal:23980,base:25000,extra:'17 trades · 29 % WR · 🔴 4 SL',acts:['✏️'],fin:1}
+};
+function barra(titulo,valor,relleno,color,pie,col){ // col = {pos, tx}: marca del colchón; se toca toda la barra
+ if(col)return '<div class="barra"><div class="cab"><span>'+titulo+'</span><b>'+valor+'</b></div><button type="button" class="bcol" data-col aria-expanded="false" aria-label="Ver el colchón" title="'+col.tx+'"><span class="pbar" style="display:block"><i style="width:'+relleno+'%;background:'+color+'"></i></span><span class="marca" style="left:'+col.pos+'%"></span></button><div class="pie">'+pie+'</div><div class="pie" data-coltx hidden>'+col.tx+'</div></div>';
+ return '<div class="barra"><div class="cab"><span>'+titulo+'</span><b>'+valor+'</b></div><div class="pbar"><i style="width:'+relleno+'%;background:'+color+'"></i></div><div class="pie">'+pie+'</div></div>';
+}
+function tarjeta(c){
+ const pc=(c.bal-c.base)/c.base*100, fund=c.colchon!=null;
+ let barras='',cobra='';
+ if(!c.fin){ // Pasada y Quemada: sin barras, como hoy
+   const ini=fund?c.ini:c.base, prog=c.bal>=c.meta?100:Math.min(99,Math.floor(pct(c.bal-ini,c.meta-ini)));
+   const quedan=c.bal-c.suelo, mpct=Math.floor(pct(quedan,c.dd)), mcol=mpct>75?'var(--pos)':mpct>25?'var(--amber)':'var(--neg)';
+   const metaTx=fund?'retiro desde '+money(c.meta):'objetivo '+money(c.meta);
+   // Colchón = cierre que bloquea el suelo (mínimo bloqueado + DD). Solo Funded y mientras no se bloqueó.
+   const bloq=fund&&c.suelo>=c.lock, cierre=fund?c.lock+c.dd:0;
+   const col=fund&&!bloq&&cierre>ini&&cierre<c.meta?{pos:pct(cierre-ini,c.meta-ini),tx:'Colchón: se bloquea al cerrar en '+money(cierre)+(c.bal<cierre?' · faltan '+money(cierre-c.bal):'')}:null;
+   const porCons=c.sinCons!=null&&c.meta>c.sinCons&&c.bal<c.meta&&c.bal>=c.sinCons; // solo la consistency frena
+   barras=barra('Progress',prog+' %',prog,'var(--pos)',(c.bal<c.meta?'faltan '+money(c.meta-c.bal)+(porCons?' <span class="warnTx" style="font-weight:600">por consistency</span>':'')+' · ':'')+metaTx,col)
+     +barra('Margin to Max DD',mpct+' %',mpct,mcol,'quedan '+money(quedan)+(quedan>c.dd?'':' de '+money(c.dd))+(bloq?' · suelo bloqueado en ':' · suelo ')+money(c.suelo));
+ }
+ if(fund){
+   const split=typeof c.split==='function'?c.split():c.split, ret=' · retiros '+c.retiros[0]+'/'+c.retiros[1];
+   const retira=(c.bal>=c.meta?c.bal:c.meta)-c.colchon;
+   cobra=c.retiros[0]>=c.retiros[1]-1
+     ?'<div class="cobra"><span class="warnTx">Retira el máximo y abandona la cuenta</span>'+(split!=null?' · <b>cobra el '+split+' %</b>':'')+ret+'</div>'
+     :'<div class="cobra">Retira '+money(retira)+(split!=null?' · <b>cobra '+money(retira*split/100)+' ('+split+' %)</b>':'')+ret+'</div>';
+ }
+ let lineas=c.extra;
+ if(c.mejor)lineas+='<br><span class="'+(c.mejor[2]?'warnTx':'')+'">Mejor día '+money(c.mejor[0])+' de '+money(c.mejor[1])+'</span>';
+ if(c.payout)lineas+='<br><span class="warnTx">⏸ Payout desde '+c.payout+'</span> · <button type="button" class="link" data-toast="Reanudar: vuelve a la rotación sin registrar el retiro">reanudar</button>';
+ return '<article class="cc'+(c.turno?' turno':'')+(c.res?' res':'')+'" tabindex="0">'
+ +'<div class="top"><span><span class="nom">'+c.nom+'</span><br><span class="sub">'+c.sub+'</span></span>'
+ +'<span style="white-space:nowrap">'+(c.tag?'<span class="tag '+c.tag[1]+'">'+c.tag[0]+'</span>':'')+(c.fin?'':'<button type="button" class="link syi" title="Sincronizar balance" data-toast="⟳ Sincronizar balance de '+c.nom+'">⟳</button>')+'</span></div>'
+ +'<div class="top" style="margin-top:6px;align-items:baseline"><span class="eq">'+money(c.bal)+'</span><span class="'+(pc<0?'neg':pc>0?'pos':'mut')+'">'+(pc>0?'+':'')+pc.toFixed(2).replace('.',',')+' %</span></div>'
+ +barras+cobra+'<div class="linea">'+lineas+'</div>'
+ +'<div class="acts">'+c.acts.map(a=>'<button type="button" data-toast="'+a+' · '+c.nom+'">'+a+'</button>').join('')+'</div></article>';
+}
+const grupo=(t,cs)=>'<div class="grp">'+t+' · '+cs.length+'</div><div class="accs">'+cs.map(tarjeta).join('')+'</div>';
+const ESTADOS=[
+ ['1 · Pantalla',()=>{
+   const k=[['Funded Capital','175.000 $','3 activas'],['Challenge Capital','100.000 $','3 activas'],['Funded Profit',money([C.f1,C.f2,C.f3].reduce((a,c)=>a+c.bal-c.base,0)),'desde el alta o el paso a funded · activas']];
+   return '<div class="kpis">'+k.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div><div class="d">'+x[2]+'</div></div>').join('')+'</div>'
+   +'<div class="sec"><h2>Portfolio equity</h2><span class="hint">sin cambios</span></div><div class="card"><svg viewBox="0 0 600 90" style="width:100%;height:90px" preserveAspectRatio="none"><polyline points="0,70 90,62 180,66 270,48 360,52 450,34 600,26" fill="none" stroke="#2f6fd1" stroke-width="2"/></svg></div>'
+   +'<div class="gf" style="margin-top:14px"><select id="fFase"><option value="">Fase: todas</option><option>Evaluación</option><option>Funded</option></select><select id="fEst"><option>Estado: activas</option><option>Pausadas</option><option>Pasadas</option><option>Quemadas</option></select></div>'
+   +'<div id="grupos">'+grupo('Evaluación',[C.e1,C.e2,C.e3])+grupo('Funded',[C.f1,C.f2,C.f3])+'</div>';
+ }],
+ ['2 · Evaluación',()=>grupo('Evaluación',[C.e1,C.e2,C.e3])],
+ ['3 · Funded a mitad',()=>'<div class="accs">'+tarjeta(C.f1)+tarjeta(C.fSin)+'</div><p class="hint">La segunda no tiene el % puesto: no muestra lo que cobra.</p>'],
+ ['4 · Puede cobrar',()=>'<div class="accs">'+tarjeta(C.fHoy)+tarjeta(C.f2)+'</div>'],
+ ['5 · Consistency',()=>'<div class="accs" style="max-width:440px">'+tarjeta(C.fCons)+'</div>'],
+ ['6 · Payout y último',()=>'<div class="accs">'+tarjeta(C.fPayout)+tarjeta(C.fUlt)+'</div>'],
+ ['7 · Límite e inactividad',()=>'<div class="accs">'+tarjeta(C.eRoja)+tarjeta(C.fInac)+'</div>'],
+ ['8 · Reserva, pasada, quemada',()=>grupo('Evaluación',[C.reserva,C.pasada,C.quemada])],
+ ['9 · Ficha y retiro',()=>
+   '<div class="grid2"><section class="card"><div class="sec" style="margin-top:0"><h2>Editar / sincronizar · MFFU 50K F1</h2><span class="hint">final del ✏️; lo de arriba no cambia</span></div>'
+   +'<div class="form"><div class="nfsep">Retiros</div>'
+   +'<div class="flab"><span class="t">Objetivo de cobro <button type="button" class="hlp" data-hlp="hObj">?</button></span><span style="display:flex;gap:6px"><input value="3" style="flex:1"><select style="width:auto" aria-label="Unidad"><option>%</option><option>$</option></select></span></div>'
+   +'<div class="flab"><span class="t">Split trader (%) <button type="button" class="hlp" data-hlp="hSplit">?</button></span><input id="splitIn" type="number" min="0" max="100" value="'+splitMFFU+'"></div>'
+   +'<div class="mut hlpTx" id="hObj" hidden>Beneficio que querés cobrar en cada retiro, por encima del colchón: % del tamaño de la cuenta o importe fijo.</div>'
+   +'<div class="mut hlpTx" id="hSplit" hidden>Lo que te queda de cada retiro. El resto se lo queda la firma.</div>'
+   +'<div class="flab"><span class="t">Margen tras retiro (DD) <button type="button" class="hlp" data-hlp="hMar">?</button></span><input type="number" step="0.1" value="1"></div>'
+   +'<div class="flab"><span class="t">Retiros hasta real (nº) <button type="button" class="hlp" data-hlp="hNR">?</button></span><input type="number" value="4"></div>'
+   +'<div class="mut hlpTx" id="hMar" hidden>Margen sobre el mínimo bloqueado que tiene que quedar después de retirar.</div>'
+   +'<div class="mut hlpTx" id="hNR" hidden>Con el último retiro permitido se retira el máximo y la cuenta se abandona.</div>'
+   +'<div class="okb" style="grid-column:1/-1" id="fichaTx">'+fichaTx()+'</div>'
+   +'</div></section>'
+   +'<section class="card"><div class="sec" style="margin-top:0"><h2>Contabilidad · Retiros</h2></div>'
+   +'<div class="form"><label>Tipo<select><option>Retiro</option></select></label>'
+   +'<label>Cuenta<select id="retCta"><option value="f1">MFFU 50K F1</option><option value="f2">Lucid 25K F1</option></select></label>'
+   +'<label>Fecha<input type="date" value="2026-12-29"></label>'
+   +'<label>Importe ($) · en retiro, bruto<input id="retImp" type="number" value="1500"></label>'
+   +'<label>Split trader (%) · solo retiro<input id="retSplit" type="number" value="'+splitMFFU+'"></label>'
+   +'<label>Nota<input placeholder="cupón, pedido…"></label>'
+   +'</div><div class="acts"><button type="button" class="pri" data-toast="Agregar retiro (mockup)">Agregar</button></div></section></div>'
+   +'<div class="accs" style="margin-top:12px;max-width:440px">'+tarjeta(C.f1)+'</div>'
+ ]
+];
+const splitDe=c=>typeof c.split==='function'?c.split():c.split;
+const fichaTx=()=>'Retiro desde <b>53.600 $</b> (50.100 $ + '+money(2000)+' + '+money(1500)+')'+(splitMFFU==null?'':' · cobra <b>'+money(1500*splitMFFU/100)+'</b>');
+let estado=0;
+function pintar(){
+ $('#nav').innerHTML=ESTADOS.map((e,i)=>'<button type="button" data-est="'+i+'" class="'+(i===estado?'on':'')+'">'+e[0]+'</button>').join('');
+ $('#vista').innerHTML=ESTADOS[estado][1]();
+ const ff=$('#fFase');
+ if(ff)ff.onchange=()=>{const v=ff.value;$('#grupos').innerHTML=(!v||v==='Evaluación'?grupo('Evaluación',[C.e1,C.e2,C.e3]):'')+(!v||v==='Funded'?grupo('Funded',[C.f1,C.f2,C.f3]):'');enlazar();};
+ const si=$('#splitIn');
+ const ponSplit=()=>{const x=splitDe(C[$('#retCta').value]);$('#retSplit').value=x==null?90:x;}; // sin % en la ficha: 90, como hoy
+ if(si){
+   si.oninput=()=>{splitMFFU=si.value===''?null:Math.max(0,Math.min(100,+si.value||0));ponSplit();$('#fichaTx').innerHTML=fichaTx();$('.accs').innerHTML=tarjeta(C.f1);enlazar();};
+   $('#retCta').onchange=ponSplit;
+ }
+ enlazar();
+}
+function enlazar(){
+ document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=$('#toast');t.textContent=b.dataset.toast;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600);});
+ document.querySelectorAll('[data-col]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.parentNode.querySelector('[data-coltx]');t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden));});
+ document.querySelectorAll('[data-hlp]').forEach(b=>b.onclick=()=>{const x=document.getElementById(b.dataset.hlp);if(x)x.hidden=!x.hidden;});
+ document.querySelectorAll('.cc').forEach(c=>c.onclick=()=>{document.querySelectorAll('.cc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');});
+}
+$('#nav').onclick=e=>{const b=e.target.closest('[data-est]');if(b){estado=+b.dataset.est;pintar();}};
+$('#tema').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark';$('#tema').textContent=d.dataset.theme==='dark'?'☀️ Claro':'🌙 Oscuro';};
+const q=new URLSearchParams(location.search);
+if(q.get('tema')==='oscuro')$('#tema').click();
+estado=Math.max(0,Math.min(8,(+q.get('estado')||1)-1));
+pintar();
+if(q.get('test')){
+ const out=[];
+ estado=0;pintar();$('#fFase').value='Funded';$('#fFase').onchange();
+ out.push('filtro Funded: '+document.querySelectorAll('#grupos .cc').length+' tarjetas');
+ document.querySelector('[data-toast^="💵"]').click();out.push('toast: '+$('#toast').textContent);
+ estado=8;pintar();$('#splitIn').value=85;$('#splitIn').oninput();
+ out.push('split 85 → retiro '+$('#retSplit').value+', ficha: '+$('#fichaTx').textContent.trim());
+ out.push('tarjeta: '+document.querySelector('.cobra').textContent.trim());
+ document.querySelector('[data-hlp=hSplit]').click();out.push('? split visible: '+!$('#hSplit').hidden);
+ out.push('scroll lateral: '+(document.documentElement.scrollWidth>innerWidth));
+ document.title='TEST '+out.join(' | ');const p=document.createElement('pre');p.id='testOut';p.textContent=out.join('\n');document.body.appendChild(p);
+}
+</script></body></html>

@@ -4,6 +4,18 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v58 · RF-127 + RF-119 · Tarjetas de Cuentas y lo que se cobra en un retiro (29/12/2026)
+Mockup aprobado: `Mockups/2026-12-29_RF-127_RF-119_tarjetas-cuentas.html`. Código de Muse (torre-ux, PR 27), revisado y corregido por Claude.
+- Tarjeta (`tarjeta`): fase · situación, Progress, Margin to Max DD y una sola etiqueta (inactividad › payout › último retiro › puede cobrar › objetivo alcanzado). Pasada y Quemada, sin barras.
+- Progress en Funded: desde el inicio del ciclo hasta `desde`. `cicloCobro` devuelve además `base` y `sinCons` (umbral sin consistency); con eso sale «por consistency» solo si es lo único que frena.
+- Línea del colchón (idea de Javier): `lockMin + dd` sobre Progress, solo Funded y mientras el suelo no se bloqueó. En Margin no entra: ese punto queda siempre fuera de la barra.
+- Inactividad: usa `inactInfo().alerta` y la última SESIÓN hasta `fin`, nunca festivo ni fin de semana.
+- FALLO arreglado: con la líder de un grupo en pausa por payout, su tarjeta mostraba el balance de la copia que opera (`e.actua`). Ahora `estadoPropio()`, que también usa `estadoCuentas()`.
+- RF-119: `splitTrader` en la cuenta y en `normasFunded` (> 0 y hasta 100, o null; no obligatorio; se copia de la última funded de la misma firma y tamaño). El formulario de Retiro arranca con ese %; sin %, 90. Sin % no se muestra lo que se cobra. En el último retiro, sin importe.
+- Corregido en la revisión: % de ganancia sobre `baseCta` y no sobre el tamaño; Progress y botones de las fases que no son Evaluación ni Funded, como antes; tras guardar un retiro el % vuelve al de la cuenta; letra de la situación.
+- Archivos: index.html, tests/tarjetacuentas.test.mjs (nuevo), tests/tirodegracia.test.mjs (extrae `estadoPropio`). Diff: Claude outputs/RF-127_v58_diff.txt. 173 pruebas. Navegador con Firebase simulado y las cuentas reales: balance, margen y umbral de retiro iguales que en la v57.
+- Visto y no tocado: a 360 px la pantalla Cuentas se sale 15 px por la curva; ya pasaba en la v57.
+
 ## v57 · RF-108 · Trade operado en otra cuenta, al sincronizar (PUBLICADA 28/12/2026)
 Mockup aprobado: `Mockups/2026-12-17_RF-107_registro-sync_RF-108.html`, bloque gris. Código de Muse (torre-ux, PR 23), revisado y corregido por Claude el 28/12/2026.
 - Al guardar la última cuenta de la ronda, `detectarRotSync` busca dos partes (grupo de copia = una) con dif. de signo contrario y mismo importe (0,05 % del tamaño, la menor). Con un solo trade que cuadre (`usd` ≈ −dif) pregunta; si no, «revisar a mano».
