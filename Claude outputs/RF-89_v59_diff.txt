@@ -1,0 +1,819 @@
+diff --git a/index.html b/index.html
+index ccf201b..4b44d09 100644
+--- a/index.html
++++ b/index.html
+@@ -1,7 +1,7 @@
+ <!DOCTYPE html>
+ <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Riesgo Futuros</title>
+-<!-- Riesgo Futuros · app multiusuario (Firebase) · v58 (29/12/2026) · v58: RF-127 · tarjetas de Cuentas como las de la Torre (Progress, Margin to Max DD, línea del colchón, inactividad) con los números de la propia cuenta; RF-119 · Split trader (%) en la ficha de la funded y lo que se cobra en cada retiro · v57 (28/12/2026) · v57: RF-108 · al sincronizar balances, detecta un trade abierto en otra cuenta y lo mueve con su motivo · v56 (27/12/2026) · v56: RF-128 · «Pegar ASR»: cada uno guarda su ASR en la app (formato RF-ASR v1), se compara con sus trades y queda cerrado; solo el admin lo reabre · v55 (27/12/2026) · v55: RF-124 · «Falta el ASR» sale desde el sábado y hasta que se haga, y Javier recibe aviso de cada ASR hecho aunque la tarjeta ya esté elegida; RF-125 · «Trades sin registrar» desde las 17:30 si el día no tiene trades («Registrar» o «No operé»); RF-69 · «Trades sin completar» · v54 (23/12/2026) · v54: RF-122 · «Tiro de gracia» (queda menos de 1R hasta el Trailing DD: se arriesga lo que queda), cuenta con el Trailing DD alcanzado fuera de la rotación hasta confirmarla en la firma, y daily loss limit comparado con el riesgo vigente · v53.1 (23/12/2026) · v53.1: RF-123 · el reset ya no deja cambiar la fecha de vuelta a mano (y no hace caso a las puestas desde el 22/12/2026) · v53 (23/12/2026) · v53: RF-67 + RF-106 · 3 días perdedores seguidos: aviso desde las 17:30 con sincronizar y ASR de esos días; el reset lo activa el ASR; un día salvado por un trade con P1 o P5 cuenta como perdedor; la vuelta cae siempre en día operativo; RF-108 · P7 «¿Cuenta en turno?»: si el trade no va en la cuenta que tocaba se pregunta por qué; despiste o a propósito = plan No (P7), fuera del reset; columna P7 en el ASR semanal · v52.2 (23/12/2026) · v52.2: RF-121 · Risk engine › Funded: el «Ranking completo» (el de las ★) recuerda si lo dejaste abierto o plegado · v52.1 (22/12/2026) · v52.1: RF-120 · Risk engine: «Decisión» con una fila por modelo (Challenge y Funded), informativa hasta 50; se elige el modelo tocando la fila (fuera el desplegable «Modelo») y las tablas usan solo sus trades; el motor no cambia · v52 (22/12/2026) · v52: RF-76 · Vista administrador: Javier puede corregir los trades de otro participante con el ✎ de siempre (nada más: ni crear, ni borrar, ni cuentas); cada corrección queda en el trade (correcciones) y se ve en 👁 · v51 (22/12/2026) · v51: RF-115 · tarjeta de la semana: sale del ASR y hay que escribirla cada día de operativa antes de la checklist (sin copiar ni pegar); línea 📌 en la tarjeta en turno (se va el chip «Verificá lotes»); aviso si falta el ASR; tabla «ASR semanal» y repositorio de tarjetas en Ajustes · Admin · v50.9 (22/12/2026) · v50.9: RF-117 · consistencia en funded: «Retiro mínimo» pasa a «Objetivo de cobro» (% de la cuenta o $; 3 % de entrada, editable en cada cuenta); se cobra desde donde se frena el trailing + objetivo; si la funded tiene consistency, el día se corta en ese % del beneficio del ciclo, como en challenge, y no se recomienda el payout mientras el mejor día lo supere · v50.8 (22/12/2026) · v50.8: RF-42 · «Consistency margin» en toda la app (antes también «Max TP today», «TP máx.» y «TP máx. hoy»); fuera la columna «Broker» y nuestro tope diario en Gestión de copias (no cortaba nada; el valor guardado no se borra); el tope diario de ganancia de la firma, con sanción, bloquea el día cuando queda menos del 0,4 % de la cuenta (antes, solo al alcanzarlo) · v50.7 (22/12/2026) · v50.7: RF-45 · Risk engine › Funded: «Ranking completo» entra plegado (se abre al pulsar el título) y con ⚙ se eligen sus columnas (se recuerdan por usuario); «Excluir top» pasa a su línea (solo cambia esa tabla); cada métrica tiene su mínimo de trades y, si no se llega, su cabecera sale atenuada. Nuevas: Exp. ex-top 5 %, BE rate, Max losing streak y Return / DD. El motor no cambia · v50.6 (21/12/2026) · v50.6: RF-113 · arreglo · «Próximo POI en la dirección del trade» ya no sale con «Ninguno» por defecto: arranca en «Elegí…» y es obligatorio (no deja guardar sin elegir; «Ninguno» sigue disponible como respuesta) · v50.5 (18/12/2026) · v50.5: RF-12 · la frase «Ni fe ciega ni rendición anticipada. Un día a la vez, una prueba a la vez.» solo en el reset: última línea del aviso rojo durante la pausa y, el día de vuelta, ventana flotante (una vez al día por usuario) con «Comenzar a operar», que abre la checklist; fuera la franja «🚶 Volviste del reset». · v50.4: RF-111 · arreglo · Reset del Trader según la regla del ASR W48: solo hay reset si en alguno de los 3 días perdedores hubo plan = No (si no, la racha se reinicia); solo cuentan días cerrados (nunca hoy) y, si el trade que completa la racha se registró tarde, el reset empieza al día siguiente del registro (nunca antes de mañana); 2.º reset seguido → 1 semana y fecha de vuelta manual, igual que antes · v50.3: RF-57 · Risk engine: gestión nueva «Target liq. sin BE» (mockup 2026-12-18_RF-57_poi-sin-be, aprobado 18/12/2026): target = próximo POI (sin POI = 2R) sin mover a BE, con la fórmula de los targets fijos; solo trades con poiV2; en estudio (no compite por ★, recomendación, Monte Carlo ni Funded; fuera de la semilla del Monte Carlo); columna propia en el ⬇ CSV. · v50.2: RF-107 · registro de cada sincronización (mockup 2026-12-17_RF-107_registro-sync_RF-108, aprobado 17/12/2026): cada Guardar del banner, de la ventana ⟳ y del ✏️ de Cuentas deja una línea fija por cuenta en users/{uid}/sincronizaciones (balance y mínimo de la app y de la firma, dif. $ y %, sync anterior, ronda y origen); una corrección añade otra línea y la vieja sale en gris con ✎; la fecha «Sincronizada» de Cuentas y «Últ. sync» de la ventana ⟳ abren las últimas 10 con ⬇ CSV; la dif. de «✓ Guardada» se lee del registro · v50.1: RF-109 · arreglo · al cambiar la cuenta de un trade, sus ejecuciones se rehacen con el grupo de copia de la cuenta nueva (líder + copias 1:1; fuera las del grupo viejo) y «Estado de la cuenta al entrar» se calcula con el balance que tenía la cuenta en la fecha y hora del trade (antes, el estado actual); el turno no cambia · v50 (15/12/2026) · v50: RF-104 · semanas de rollover NQ/MNQ (mockup 2026-12-15_RF-104_rollover, aprobado 15/12/2026): rolloverDe(fecha) calcula por fecha, sin guardar nada (vencimiento = 3.er viernes de mar/jun/sep/dic; roll = jueves 8 días antes; semana = lun–vie), así vale para todos los usuarios y para los trades ya registrados; Hoy: línea ámbar en la tarjeta en turno («🔄 Semana de rollover · roll el jue dd/mm» / «⏳ Semana de vencimiento · vence el vie dd/mm», con «?»; solo aviso, debajo de la de noticias); Trades y 👁: etiqueta 🔄 Roll / ⏳ Venc. junto al contexto de noticias; CSV con columna «Rollover»; Dashboard › Por contexto: chips Noticias | Rollover; Calendario: icono 🔄/⏳ en la celda SEMANA · v49.8 (14/12/2026) · v49.8: RF-103 · target difuminado hasta elegir modelo (mockup 2026-12-14_RF-103_target-difuminado, aprobado 14/12/2026): en cuanto un modelo llega a 50 trades reales (NY, como la decisión) desaparece el chip «Todos», el tile Target sale difuminado con «Elegí modelo» y Guardar queda apagado hasta elegir; al elegir se ve el target del modelo (se puede cambiar); el registro rápido guarda el modelo elegido en el trade (antes no lo guardaba; se ponía al completar) y tras cada registro vuelve a pedirlo; en pantalla completa (⛶) se muestran los chips; riesgo y consistency margin sin cambios; hasta el primer 50 todo igual · v49.7 (14/12/2026) · v49.7: RF-98 + RF-34 · Hoy más limpio (mockup 2026-12-14_RF-98_jornal-limpio_RF-34, aprobado 14/12/2026): fuera la línea de cuentas del grupo bajo el nombre (quedan «Líder · Corta» del desplegable; el estado o la pastilla de la peor sigue en la línea fina); nomCorto con firma corta (primera palabra de la firma): no se antepone si el nombre ya empieza por ella y, si no, «Lucid · nombre»; en la lista de cuentas de un grupo («siguiente»), la firma solo en la primera de cada firma; el texto «P&amp;L de la líder…» pasa a un «?» junto a Guardar · RF-34: botón ⛶ en la tarjeta en turno → pantalla completa con riesgo, target, consistency margin, SL de la sesión, TP/SL/BE y Guardar (mismos campos y mismo guardado); Esc o ✕ para volver · v49.6 (10/12/2026) · v49.6: RF-65 · modo descanso: fin de semana y festivos de EE. UU. (por regla; LND solo en cierres completos) → línea de descanso con «Próxima sesión» en el hueco de la checklist y tarjeta «Siguiente»; aviso «Sesión corta» (viernes tras Thanksgiving, 24/12); contexto del trade con el nombre del festivo · v49.5: RF-99 · Risk engine: al ramificar por modelo (≥ 50 trades) la vigente arranca en la que manda en lo general (Challenge y Funded por estado) y solo cambia si la supera con las reglas actuales · v49.4: arreglo · el estado de la funded (Aceleración/Normal/Defensa/Crítica) se mide solo con margen ÷ DD; el daily loss limit ya no lo recorta (con MFFU 50K, DLL 1.000 $ de DD 2.000 $, la cuenta quedaba siempre en Defensa); el DLL sigue limitando hoy: SL que aguanta, riesgo en rojo y aviso «⚠ No se puede arriesgar X: la pérdida diaria que queda hoy es Y» cuando el riesgo de la tarjeta supera lo que queda, y el bloqueo del día de v46 · v49.3 (10/12/2026) · v49.3: RF-87 · «Cuenta para estadística» se corrige sola: al cargar, cada usuario recalcula y guarda sus trades desde W49 que no cuadran (solo P1 = No); fuera la migración única de v42 y el aviso ámbar de Trades · v49.2 (09/12/2026) · v49.2: RF-95 · la franja ámbar de inactividad solo sale cuando la cuenta entra al turno (fuera el aviso informativo) · v49.1 (09/12/2026) · v49.1: RF-95 · arreglo · alerta de inactividad con un solo criterio en días de sesión: entra al turno cuando quedan ≤ max(2, ceil(25 % de los días de sesión del plazo)); fuera el 75 % en días naturales y el «≤ 5 días de sesión» (con MFFU 7 días saltaba siempre y pisaba la rotación); la línea ámbar informativa sigue igual · v49 (08/12/2026) · v49: RF-95 · Risk engine › Funded: bloque «Decisión» (mockup 2026-12-08_RF-95_funded-decision, aprobado 08/12/2026) debajo de la tabla de estados, mismo estilo que el de Challenge (v41 · RF-79): «Trades reales n/50 ✓» y una fila por grupo de estados (Acel. · Normal / Defensa · Crítica; una por estado si el grupo tiene distinta vigente) con Vigente (funded[est].k) · más cercana (candidata elegible con mejor criterio, sin la vigente) · ventaja con barra y raya amarilla en la meta (Expectancy +0,10R RE_FUND_MEJORA / Win rate +5 pts RE_MEJORA_WR) → «se mantiene» o «cambia → …» en verde (barra llena); sin candidata elegible → «sin candidata válida»; ventaja negativa = barra vacía; fuera la línea «↳ X gana en … pero no cambia» (y su «?») de la tabla de estados y el umbral del texto de cabecera (pasa al «?» del bloque); solo visual, el motor no cambia (RF-52) · v48.1 (08/12/2026) · v48.1: arreglo · Fecha y Hora apertura del formulario de trade se pueden escribir a mano (el repintado por el change del selector nativo pasa al salir del campo) · v48 (08/12/2026) · v48: RF-40 · Solicitar payout (mockup 2026-12-08_RF-40_solicitar-payout, aprobado 08/12/2026): funded activa con retiros hasta real y disponible = balance − (mínimo bloqueado o mínimo + margen × DD) ≥ retiro mínimo → aviso verde en Hoy «💵 … X $ disponibles para retirar» con «Último retiro → retira el máximo y abandona la cuenta» en el retiro N−1 y botón «💵 Solicitar payout» (paso manual); al pulsar, marca pausaPayout = fecha en la cuenta (estado sigue Activa · Funded): se pausa SOLO esa cuenta, su grupo de copia (o ella suelta) pasa al final de la cola y el turno a la siguiente; el grupo sigue operando sin ella (si es la líder, actúa la primera copia); suelta se salta mientras esté pausada (también en el paso de turno por SL); tarjetas de Hoy con «⏸ <cuenta> pausada por payout (dd/mm)» y etiqueta «al final»; aviso ámbar si al grupo le vuelve a tocar con la pausa; guardar un 💵 Retiro de la cuenta quita la pausa; Cuentas › tarjeta «⏸ Payout en trámite desde dd/mm · reanudar» (con confirmación); el ✏️ de una funded con normas muestra y edita Retiro mínimo, Margen tras retiro y Retiros hasta real (mismos campos de «Pasar a Funded», con la línea «Primer retiro desde…»; también en normasFunded) · arreglo: «Pasar a Funded» vuelve a precargar esos tres campos (desde v46 estaban dentro de un comentario) · v47 (08/12/2026) · v47: IN-1 · nombres de métricas siempre en inglés (Win rate, Profit factor, Max TP streak, Cumulative avg / net, Net withdrawn, Invested, Gross / Net, Cost, Funded, Net profit, Today P&amp;L, Max TP today, Beats current, Failed, Start balance (calc.), Trades (day / week / month), Duration, Heatmap WR · day × slot); WR y PF se quedan como abreviatura en tablas · v46: RF-93 · sesión de Londres (LND) (mockup aprobado por Javier 07/12/2026): campo Sesión LND / NY en el trade (auto por la hora de apertura Madrid, < 13:00 = LND; editable; viejos = NY; aviso «Fuera de horario (P5)» fuera de 09:00–11:00 y 15:30–17:00; ventana NY de Nasdaq solo en NY); Zona en chips, una o dos (zonas: [...]; en LND 'NEW YORK' en lugar de 'LONDON'; filtro y «Por zona» por cualquiera de ellas; tabla con « + »; POI 'Nueva York'); checklist por día + sesión (LND 08:45 / 08:55, se rearma a las 13:00; noticias compartidas; P0 de su sesión); 3 SL por sesión (línea «SL LND n/3», aviso rojo con 3, P5 = No al registrar otro); margen diario = día entero: DLL por debajo del 0,4 % o tope diario de ganancia «Con sanción (bloquea)» → «Bloqueada hoy» y opera la siguiente (también en grupos); filtro global Sesión; Risk engine con selector Sesión (la decisión solo con trades NY; LND / Todas informativo); heatmap con franjas LND; hora «LND 09:42» / «NY 15:47» en Trades y 👁; columna Sesión en el CSV · v45 (07/12/2026) · v45: RF-92 · firma delante del nombre de cuenta en Hoy (mockup 2026-12-07_RF-92_firma_delante, aprobado): nomCorto recibe la cuenta y devuelve «Firma · nombre» con la firma de c.firma (si el nombre ya empieza por la firma no se repite; sin firma, solo el nombre) en tarjetaTurno (cuenta suelta, nombres del grupo, pill «de X» de RF-85), tarjetaApagada («siguiente») y resumen del grupo Líder / Corta (RF-60), columna Cuenta de su tabla y línea «P&L de la líder (…)» del registro rápido; el nombre del grupo no cambia; Gestión de copias sigue igual · v44 (07/12/2026) · v44: RF-91 · importes pegados de la firma en formato americano: único parser parseImporte/importe para todos los campos de dinero (Sincronizar balances y sincronizar una cuenta, Pasar a funded, Agregar/editar cuenta, Retiro/Compra/Reset, registro rápido y formulario de trades, tope del grupo de copias); reglas: sin espacios ni «$», con «,» y «.» el último es el decimal, con un solo tipo seguido de 3 cifras (o grupos de 3) = miles y de 1–2 cifras = decimal; esos campos pasan a texto con teclado decimal (el type=number del navegador convertía «25,035» en 25,035), sin cambios visuales · v43 (07/12/2026) · v43: RF-77 · «★ Pasar a funded» arreglado y ampliado (mockup 2026-12-07_RF-77_pasar-a-funded, aprobado 07/12): el panel lateral en modo Funded solo enseña Cuenta + Arranque + Normas de la funded, copiadas de la última funded de la misma firma y el mismo tamaño (primera = vacías; lo guardado es la base de la siguiente; cuentas/{id}.normasFunded); ID nuevo de la firma (idFunded, se conserva el ID interno y el historial), nombre propuesto «<firma> <tamaño> F<n>» editable; campos nuevos Retiro mínimo, Margen tras retiro (DD, «?») y Retiros hasta real (nº, «?»); checkbox «He comprobado las normas de la funded» · funded anteriores a v43: el mismo «★ Pasar a funded» sale en su tarjeta hasta guardar sus normas, con «Fecha funded» (si ya operó como funded, balance y mínimo no se tocan y se sincronizan con la firma) · al guardar balance y mínimo = los de arranque, DD = balance − mínimo, syncAt = fundedAt = ahora (sale de «Sincronizar balances»), fechaFunded = hoy, ficha de la challenge guardada en cuentas/{id}.challenge (simulador y normas de compra la siguen usando) · tarjeta de Funded: %, trades/WR, racha SL y curva desde el paso (sin salto; los trades de la challenge siguen en su historial) + línea «Retiro desde X $ · retiros n/N» (X = mínimo bloqueado + margen × DD + retiro mínimo; n = 💵 registrados) y en el último retiro permitido «Último retiro → retira el máximo y abandona la cuenta» en ámbar · «Se bloquea con un cierre de» deja de ser campo (también en el alta): mínimo bloqueado + DD · v42 (05/12/2026) · v42: RF-87 · «Cuenta para estadística» = No SOLO con P1 (setup no válido); P0, P2–P5 y Reset con setup válido → Sí (plan = No no cambia); línea de lectura con «?» bajo las preguntas del formulario; aviso en Trades con lista («Ver») si un trade desde W49 no cuadra; migración única de #52, #54 y #55 (Javier) a Sí, marcada en meta/migraciones.rf87 · RF-86 · chip ámbar fijo «⚠ Verificá lotes» al lado del nombre de la cuenta (o grupo) en turno en Hoy, con tooltip; no sale en las «siguiente» · v41 (05/12/2026) · v41: RF-80 · Risk engine › Funded sin contradicción: la columna Management muestra la que MANDA (funded[est].k, la de la tarjeta de Hoy) con su Expectancy y Win rate; si la ganadora por criterio es otra, debajo atenuada con sus números y «?» con el motivo; fuera la línea «Vigente: …»; Ranking con etiqueta «vigente · estados» en vez de la fila verde · RF-83 + RF-79 · Risk engine › Challenge: Monte Carlo con columna «Avg P / B / O» (medias por secuencia) y «?» con todas las columnas; bloque «Decisión» (trades reales n/50, vigente vs mejor candidata, barra de Beats vigente con raya en el 80 %, «?» con la regla) en lugar de la línea «Vigente: … → se mantiene»; Paralelo con columna «Total» = Passed + Burned + Open y «?»; motor sin cambios · RF-85 · Gestión de copias: grupo solo de challenges → una challenge puede ser líder; con alguna funded la líder tiene que ser funded (aviso y no guarda); con 2+ funded manda el estado más deteriorado (Crítica > Defensa > Normal > Aceleración): su riesgo, target y reglas, visible en el grupo y en Hoy («Crítica · de <cuenta>»); nombre del grupo editable con ✎ (sin vacíos ni repetidos); «funded líder» → «líder» · v40.2 (02/12/2026) · v40.2: RF-81 · Risk engine › Funded: el umbral de cambio se mide en el criterio de cada estado (Aceleración/Normal: Expectancy ≥ 0,1R/trade; Defensa/Crítica: Win rate ≥ 5 puntos, RE_MEJORA_WR, con la candidata elegible); texto con el umbral por criterio y detalle en el «?» · v40.1 (02/12/2026) · v40.1: arreglo · la vigente de Funded vuelve a guardarse en meta/riskEngine (desde v38 la línea había quedado dentro de un comentario en reGuardar) · v40 (02/12/2026) · v40: RF-48 + RF-52 · Risk engine › Challenge con Monte Carlo (chip «Monte Carlo» por defecto delante de Paralelo / Encadenada): 10.000 secuencias remuestreando días enteros con reposición sobre reSimParalelo; todas las gestiones juegan las mismas secuencias; columnas Pass rate (media) · P10–P90 · Beats vigente (empate = 0,5) · Trades to pass; manda la que gana a la vigente en ≥ 80 % (fila verde); decide la configuración real de Cuentas (challenges en rotación, consistencia más restrictiva, riesgo 1 %); selectores solo para probar (aviso ámbar, no guarda); semilla fija derivada de los trades; cálculo por trozos al abrir la pestaña y en segundo plano al cargar; RE_CH_MANDA = true: la decisión se guarda en meta/riskEngine y la tarjeta de Hoy la usa en las Evaluación desde 50 trades reales (sustituye la puerta de RF-50/RF-51); Funded sin cambios; RF-52: calibración congelada hasta la revisión trimestral · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
++<!-- Riesgo Futuros · app multiusuario (Firebase) · v59 (29/12/2026) · v59: RF-89 · pantalla ASR propia para los tres, con historial; la tarjeta de la semana sale sola de los fallos (desde W53) y «Decisiones:» opcional en Pegar ASR; RF-125 · fuera el aviso «Trades sin registrar» · v58 (29/12/2026) · v58: RF-127 · tarjetas de Cuentas como las de la Torre (Progress, Margin to Max DD, línea del colchón, inactividad) con los números de la propia cuenta; RF-119 · Split trader (%) en la ficha de la funded y lo que se cobra en cada retiro · v57 (28/12/2026) · v57: RF-108 · al sincronizar balances, detecta un trade abierto en otra cuenta y lo mueve con su motivo · v56 (27/12/2026) · v56: RF-128 · «Pegar ASR»: cada uno guarda su ASR en la app (formato RF-ASR v1), se compara con sus trades y queda cerrado; solo el admin lo reabre · v55 (27/12/2026) · v55: RF-124 · «Falta el ASR» sale desde el sábado y hasta que se haga, y Javier recibe aviso de cada ASR hecho aunque la tarjeta ya esté elegida; RF-125 · «Trades sin registrar» desde las 17:30 si el día no tiene trades («Registrar» o «No operé»); RF-69 · «Trades sin completar» · v54 (23/12/2026) · v54: RF-122 · «Tiro de gracia» (queda menos de 1R hasta el Trailing DD: se arriesga lo que queda), cuenta con el Trailing DD alcanzado fuera de la rotación hasta confirmarla en la firma, y daily loss limit comparado con el riesgo vigente · v53.1 (23/12/2026) · v53.1: RF-123 · el reset ya no deja cambiar la fecha de vuelta a mano (y no hace caso a las puestas desde el 22/12/2026) · v53 (23/12/2026) · v53: RF-67 + RF-106 · 3 días perdedores seguidos: aviso desde las 17:30 con sincronizar y ASR de esos días; el reset lo activa el ASR; un día salvado por un trade con P1 o P5 cuenta como perdedor; la vuelta cae siempre en día operativo; RF-108 · P7 «¿Cuenta en turno?»: si el trade no va en la cuenta que tocaba se pregunta por qué; despiste o a propósito = plan No (P7), fuera del reset; columna P7 en el ASR semanal · v52.2 (23/12/2026) · v52.2: RF-121 · Risk engine › Funded: el «Ranking completo» (el de las ★) recuerda si lo dejaste abierto o plegado · v52.1 (22/12/2026) · v52.1: RF-120 · Risk engine: «Decisión» con una fila por modelo (Challenge y Funded), informativa hasta 50; se elige el modelo tocando la fila (fuera el desplegable «Modelo») y las tablas usan solo sus trades; el motor no cambia · v52 (22/12/2026) · v52: RF-76 · Vista administrador: Javier puede corregir los trades de otro participante con el ✎ de siempre (nada más: ni crear, ni borrar, ni cuentas); cada corrección queda en el trade (correcciones) y se ve en 👁 · v51 (22/12/2026) · v51: RF-115 · tarjeta de la semana: sale del ASR y hay que escribirla cada día de operativa antes de la checklist (sin copiar ni pegar); línea 📌 en la tarjeta en turno (se va el chip «Verificá lotes»); aviso si falta el ASR; tabla «ASR semanal» y repositorio de tarjetas en Ajustes · Admin · v50.9 (22/12/2026) · v50.9: RF-117 · consistencia en funded: «Retiro mínimo» pasa a «Objetivo de cobro» (% de la cuenta o $; 3 % de entrada, editable en cada cuenta); se cobra desde donde se frena el trailing + objetivo; si la funded tiene consistency, el día se corta en ese % del beneficio del ciclo, como en challenge, y no se recomienda el payout mientras el mejor día lo supere · v50.8 (22/12/2026) · v50.8: RF-42 · «Consistency margin» en toda la app (antes también «Max TP today», «TP máx.» y «TP máx. hoy»); fuera la columna «Broker» y nuestro tope diario en Gestión de copias (no cortaba nada; el valor guardado no se borra); el tope diario de ganancia de la firma, con sanción, bloquea el día cuando queda menos del 0,4 % de la cuenta (antes, solo al alcanzarlo) · v50.7 (22/12/2026) · v50.7: RF-45 · Risk engine › Funded: «Ranking completo» entra plegado (se abre al pulsar el título) y con ⚙ se eligen sus columnas (se recuerdan por usuario); «Excluir top» pasa a su línea (solo cambia esa tabla); cada métrica tiene su mínimo de trades y, si no se llega, su cabecera sale atenuada. Nuevas: Exp. ex-top 5 %, BE rate, Max losing streak y Return / DD. El motor no cambia · v50.6 (21/12/2026) · v50.6: RF-113 · arreglo · «Próximo POI en la dirección del trade» ya no sale con «Ninguno» por defecto: arranca en «Elegí…» y es obligatorio (no deja guardar sin elegir; «Ninguno» sigue disponible como respuesta) · v50.5 (18/12/2026) · v50.5: RF-12 · la frase «Ni fe ciega ni rendición anticipada. Un día a la vez, una prueba a la vez.» solo en el reset: última línea del aviso rojo durante la pausa y, el día de vuelta, ventana flotante (una vez al día por usuario) con «Comenzar a operar», que abre la checklist; fuera la franja «🚶 Volviste del reset». · v50.4: RF-111 · arreglo · Reset del Trader según la regla del ASR W48: solo hay reset si en alguno de los 3 días perdedores hubo plan = No (si no, la racha se reinicia); solo cuentan días cerrados (nunca hoy) y, si el trade que completa la racha se registró tarde, el reset empieza al día siguiente del registro (nunca antes de mañana); 2.º reset seguido → 1 semana y fecha de vuelta manual, igual que antes · v50.3: RF-57 · Risk engine: gestión nueva «Target liq. sin BE» (mockup 2026-12-18_RF-57_poi-sin-be, aprobado 18/12/2026): target = próximo POI (sin POI = 2R) sin mover a BE, con la fórmula de los targets fijos; solo trades con poiV2; en estudio (no compite por ★, recomendación, Monte Carlo ni Funded; fuera de la semilla del Monte Carlo); columna propia en el ⬇ CSV. · v50.2: RF-107 · registro de cada sincronización (mockup 2026-12-17_RF-107_registro-sync_RF-108, aprobado 17/12/2026): cada Guardar del banner, de la ventana ⟳ y del ✏️ de Cuentas deja una línea fija por cuenta en users/{uid}/sincronizaciones (balance y mínimo de la app y de la firma, dif. $ y %, sync anterior, ronda y origen); una corrección añade otra línea y la vieja sale en gris con ✎; la fecha «Sincronizada» de Cuentas y «Últ. sync» de la ventana ⟳ abren las últimas 10 con ⬇ CSV; la dif. de «✓ Guardada» se lee del registro · v50.1: RF-109 · arreglo · al cambiar la cuenta de un trade, sus ejecuciones se rehacen con el grupo de copia de la cuenta nueva (líder + copias 1:1; fuera las del grupo viejo) y «Estado de la cuenta al entrar» se calcula con el balance que tenía la cuenta en la fecha y hora del trade (antes, el estado actual); el turno no cambia · v50 (15/12/2026) · v50: RF-104 · semanas de rollover NQ/MNQ (mockup 2026-12-15_RF-104_rollover, aprobado 15/12/2026): rolloverDe(fecha) calcula por fecha, sin guardar nada (vencimiento = 3.er viernes de mar/jun/sep/dic; roll = jueves 8 días antes; semana = lun–vie), así vale para todos los usuarios y para los trades ya registrados; Hoy: línea ámbar en la tarjeta en turno («🔄 Semana de rollover · roll el jue dd/mm» / «⏳ Semana de vencimiento · vence el vie dd/mm», con «?»; solo aviso, debajo de la de noticias); Trades y 👁: etiqueta 🔄 Roll / ⏳ Venc. junto al contexto de noticias; CSV con columna «Rollover»; Dashboard › Por contexto: chips Noticias | Rollover; Calendario: icono 🔄/⏳ en la celda SEMANA · v49.8 (14/12/2026) · v49.8: RF-103 · target difuminado hasta elegir modelo (mockup 2026-12-14_RF-103_target-difuminado, aprobado 14/12/2026): en cuanto un modelo llega a 50 trades reales (NY, como la decisión) desaparece el chip «Todos», el tile Target sale difuminado con «Elegí modelo» y Guardar queda apagado hasta elegir; al elegir se ve el target del modelo (se puede cambiar); el registro rápido guarda el modelo elegido en el trade (antes no lo guardaba; se ponía al completar) y tras cada registro vuelve a pedirlo; en pantalla completa (⛶) se muestran los chips; riesgo y consistency margin sin cambios; hasta el primer 50 todo igual · v49.7 (14/12/2026) · v49.7: RF-98 + RF-34 · Hoy más limpio (mockup 2026-12-14_RF-98_jornal-limpio_RF-34, aprobado 14/12/2026): fuera la línea de cuentas del grupo bajo el nombre (quedan «Líder · Corta» del desplegable; el estado o la pastilla de la peor sigue en la línea fina); nomCorto con firma corta (primera palabra de la firma): no se antepone si el nombre ya empieza por ella y, si no, «Lucid · nombre»; en la lista de cuentas de un grupo («siguiente»), la firma solo en la primera de cada firma; el texto «P&amp;L de la líder…» pasa a un «?» junto a Guardar · RF-34: botón ⛶ en la tarjeta en turno → pantalla completa con riesgo, target, consistency margin, SL de la sesión, TP/SL/BE y Guardar (mismos campos y mismo guardado); Esc o ✕ para volver · v49.6 (10/12/2026) · v49.6: RF-65 · modo descanso: fin de semana y festivos de EE. UU. (por regla; LND solo en cierres completos) → línea de descanso con «Próxima sesión» en el hueco de la checklist y tarjeta «Siguiente»; aviso «Sesión corta» (viernes tras Thanksgiving, 24/12); contexto del trade con el nombre del festivo · v49.5: RF-99 · Risk engine: al ramificar por modelo (≥ 50 trades) la vigente arranca en la que manda en lo general (Challenge y Funded por estado) y solo cambia si la supera con las reglas actuales · v49.4: arreglo · el estado de la funded (Aceleración/Normal/Defensa/Crítica) se mide solo con margen ÷ DD; el daily loss limit ya no lo recorta (con MFFU 50K, DLL 1.000 $ de DD 2.000 $, la cuenta quedaba siempre en Defensa); el DLL sigue limitando hoy: SL que aguanta, riesgo en rojo y aviso «⚠ No se puede arriesgar X: la pérdida diaria que queda hoy es Y» cuando el riesgo de la tarjeta supera lo que queda, y el bloqueo del día de v46 · v49.3 (10/12/2026) · v49.3: RF-87 · «Cuenta para estadística» se corrige sola: al cargar, cada usuario recalcula y guarda sus trades desde W49 que no cuadran (solo P1 = No); fuera la migración única de v42 y el aviso ámbar de Trades · v49.2 (09/12/2026) · v49.2: RF-95 · la franja ámbar de inactividad solo sale cuando la cuenta entra al turno (fuera el aviso informativo) · v49.1 (09/12/2026) · v49.1: RF-95 · arreglo · alerta de inactividad con un solo criterio en días de sesión: entra al turno cuando quedan ≤ max(2, ceil(25 % de los días de sesión del plazo)); fuera el 75 % en días naturales y el «≤ 5 días de sesión» (con MFFU 7 días saltaba siempre y pisaba la rotación); la línea ámbar informativa sigue igual · v49 (08/12/2026) · v49: RF-95 · Risk engine › Funded: bloque «Decisión» (mockup 2026-12-08_RF-95_funded-decision, aprobado 08/12/2026) debajo de la tabla de estados, mismo estilo que el de Challenge (v41 · RF-79): «Trades reales n/50 ✓» y una fila por grupo de estados (Acel. · Normal / Defensa · Crítica; una por estado si el grupo tiene distinta vigente) con Vigente (funded[est].k) · más cercana (candidata elegible con mejor criterio, sin la vigente) · ventaja con barra y raya amarilla en la meta (Expectancy +0,10R RE_FUND_MEJORA / Win rate +5 pts RE_MEJORA_WR) → «se mantiene» o «cambia → …» en verde (barra llena); sin candidata elegible → «sin candidata válida»; ventaja negativa = barra vacía; fuera la línea «↳ X gana en … pero no cambia» (y su «?») de la tabla de estados y el umbral del texto de cabecera (pasa al «?» del bloque); solo visual, el motor no cambia (RF-52) · v48.1 (08/12/2026) · v48.1: arreglo · Fecha y Hora apertura del formulario de trade se pueden escribir a mano (el repintado por el change del selector nativo pasa al salir del campo) · v48 (08/12/2026) · v48: RF-40 · Solicitar payout (mockup 2026-12-08_RF-40_solicitar-payout, aprobado 08/12/2026): funded activa con retiros hasta real y disponible = balance − (mínimo bloqueado o mínimo + margen × DD) ≥ retiro mínimo → aviso verde en Hoy «💵 … X $ disponibles para retirar» con «Último retiro → retira el máximo y abandona la cuenta» en el retiro N−1 y botón «💵 Solicitar payout» (paso manual); al pulsar, marca pausaPayout = fecha en la cuenta (estado sigue Activa · Funded): se pausa SOLO esa cuenta, su grupo de copia (o ella suelta) pasa al final de la cola y el turno a la siguiente; el grupo sigue operando sin ella (si es la líder, actúa la primera copia); suelta se salta mientras esté pausada (también en el paso de turno por SL); tarjetas de Hoy con «⏸ <cuenta> pausada por payout (dd/mm)» y etiqueta «al final»; aviso ámbar si al grupo le vuelve a tocar con la pausa; guardar un 💵 Retiro de la cuenta quita la pausa; Cuentas › tarjeta «⏸ Payout en trámite desde dd/mm · reanudar» (con confirmación); el ✏️ de una funded con normas muestra y edita Retiro mínimo, Margen tras retiro y Retiros hasta real (mismos campos de «Pasar a Funded», con la línea «Primer retiro desde…»; también en normasFunded) · arreglo: «Pasar a Funded» vuelve a precargar esos tres campos (desde v46 estaban dentro de un comentario) · v47 (08/12/2026) · v47: IN-1 · nombres de métricas siempre en inglés (Win rate, Profit factor, Max TP streak, Cumulative avg / net, Net withdrawn, Invested, Gross / Net, Cost, Funded, Net profit, Today P&amp;L, Max TP today, Beats current, Failed, Start balance (calc.), Trades (day / week / month), Duration, Heatmap WR · day × slot); WR y PF se quedan como abreviatura en tablas · v46: RF-93 · sesión de Londres (LND) (mockup aprobado por Javier 07/12/2026): campo Sesión LND / NY en el trade (auto por la hora de apertura Madrid, < 13:00 = LND; editable; viejos = NY; aviso «Fuera de horario (P5)» fuera de 09:00–11:00 y 15:30–17:00; ventana NY de Nasdaq solo en NY); Zona en chips, una o dos (zonas: [...]; en LND 'NEW YORK' en lugar de 'LONDON'; filtro y «Por zona» por cualquiera de ellas; tabla con « + »; POI 'Nueva York'); checklist por día + sesión (LND 08:45 / 08:55, se rearma a las 13:00; noticias compartidas; P0 de su sesión); 3 SL por sesión (línea «SL LND n/3», aviso rojo con 3, P5 = No al registrar otro); margen diario = día entero: DLL por debajo del 0,4 % o tope diario de ganancia «Con sanción (bloquea)» → «Bloqueada hoy» y opera la siguiente (también en grupos); filtro global Sesión; Risk engine con selector Sesión (la decisión solo con trades NY; LND / Todas informativo); heatmap con franjas LND; hora «LND 09:42» / «NY 15:47» en Trades y 👁; columna Sesión en el CSV · v45 (07/12/2026) · v45: RF-92 · firma delante del nombre de cuenta en Hoy (mockup 2026-12-07_RF-92_firma_delante, aprobado): nomCorto recibe la cuenta y devuelve «Firma · nombre» con la firma de c.firma (si el nombre ya empieza por la firma no se repite; sin firma, solo el nombre) en tarjetaTurno (cuenta suelta, nombres del grupo, pill «de X» de RF-85), tarjetaApagada («siguiente») y resumen del grupo Líder / Corta (RF-60), columna Cuenta de su tabla y línea «P&L de la líder (…)» del registro rápido; el nombre del grupo no cambia; Gestión de copias sigue igual · v44 (07/12/2026) · v44: RF-91 · importes pegados de la firma en formato americano: único parser parseImporte/importe para todos los campos de dinero (Sincronizar balances y sincronizar una cuenta, Pasar a funded, Agregar/editar cuenta, Retiro/Compra/Reset, registro rápido y formulario de trades, tope del grupo de copias); reglas: sin espacios ni «$», con «,» y «.» el último es el decimal, con un solo tipo seguido de 3 cifras (o grupos de 3) = miles y de 1–2 cifras = decimal; esos campos pasan a texto con teclado decimal (el type=number del navegador convertía «25,035» en 25,035), sin cambios visuales · v43 (07/12/2026) · v43: RF-77 · «★ Pasar a funded» arreglado y ampliado (mockup 2026-12-07_RF-77_pasar-a-funded, aprobado 07/12): el panel lateral en modo Funded solo enseña Cuenta + Arranque + Normas de la funded, copiadas de la última funded de la misma firma y el mismo tamaño (primera = vacías; lo guardado es la base de la siguiente; cuentas/{id}.normasFunded); ID nuevo de la firma (idFunded, se conserva el ID interno y el historial), nombre propuesto «<firma> <tamaño> F<n>» editable; campos nuevos Retiro mínimo, Margen tras retiro (DD, «?») y Retiros hasta real (nº, «?»); checkbox «He comprobado las normas de la funded» · funded anteriores a v43: el mismo «★ Pasar a funded» sale en su tarjeta hasta guardar sus normas, con «Fecha funded» (si ya operó como funded, balance y mínimo no se tocan y se sincronizan con la firma) · al guardar balance y mínimo = los de arranque, DD = balance − mínimo, syncAt = fundedAt = ahora (sale de «Sincronizar balances»), fechaFunded = hoy, ficha de la challenge guardada en cuentas/{id}.challenge (simulador y normas de compra la siguen usando) · tarjeta de Funded: %, trades/WR, racha SL y curva desde el paso (sin salto; los trades de la challenge siguen en su historial) + línea «Retiro desde X $ · retiros n/N» (X = mínimo bloqueado + margen × DD + retiro mínimo; n = 💵 registrados) y en el último retiro permitido «Último retiro → retira el máximo y abandona la cuenta» en ámbar · «Se bloquea con un cierre de» deja de ser campo (también en el alta): mínimo bloqueado + DD · v42 (05/12/2026) · v42: RF-87 · «Cuenta para estadística» = No SOLO con P1 (setup no válido); P0, P2–P5 y Reset con setup válido → Sí (plan = No no cambia); línea de lectura con «?» bajo las preguntas del formulario; aviso en Trades con lista («Ver») si un trade desde W49 no cuadra; migración única de #52, #54 y #55 (Javier) a Sí, marcada en meta/migraciones.rf87 · RF-86 · chip ámbar fijo «⚠ Verificá lotes» al lado del nombre de la cuenta (o grupo) en turno en Hoy, con tooltip; no sale en las «siguiente» · v41 (05/12/2026) · v41: RF-80 · Risk engine › Funded sin contradicción: la columna Management muestra la que MANDA (funded[est].k, la de la tarjeta de Hoy) con su Expectancy y Win rate; si la ganadora por criterio es otra, debajo atenuada con sus números y «?» con el motivo; fuera la línea «Vigente: …»; Ranking con etiqueta «vigente · estados» en vez de la fila verde · RF-83 + RF-79 · Risk engine › Challenge: Monte Carlo con columna «Avg P / B / O» (medias por secuencia) y «?» con todas las columnas; bloque «Decisión» (trades reales n/50, vigente vs mejor candidata, barra de Beats vigente con raya en el 80 %, «?» con la regla) en lugar de la línea «Vigente: … → se mantiene»; Paralelo con columna «Total» = Passed + Burned + Open y «?»; motor sin cambios · RF-85 · Gestión de copias: grupo solo de challenges → una challenge puede ser líder; con alguna funded la líder tiene que ser funded (aviso y no guarda); con 2+ funded manda el estado más deteriorado (Crítica > Defensa > Normal > Aceleración): su riesgo, target y reglas, visible en el grupo y en Hoy («Crítica · de <cuenta>»); nombre del grupo editable con ✎ (sin vacíos ni repetidos); «funded líder» → «líder» · v40.2 (02/12/2026) · v40.2: RF-81 · Risk engine › Funded: el umbral de cambio se mide en el criterio de cada estado (Aceleración/Normal: Expectancy ≥ 0,1R/trade; Defensa/Crítica: Win rate ≥ 5 puntos, RE_MEJORA_WR, con la candidata elegible); texto con el umbral por criterio y detalle en el «?» · v40.1 (02/12/2026) · v40.1: arreglo · la vigente de Funded vuelve a guardarse en meta/riskEngine (desde v38 la línea había quedado dentro de un comentario en reGuardar) · v40 (02/12/2026) · v40: RF-48 + RF-52 · Risk engine › Challenge con Monte Carlo (chip «Monte Carlo» por defecto delante de Paralelo / Encadenada): 10.000 secuencias remuestreando días enteros con reposición sobre reSimParalelo; todas las gestiones juegan las mismas secuencias; columnas Pass rate (media) · P10–P90 · Beats vigente (empate = 0,5) · Trades to pass; manda la que gana a la vigente en ≥ 80 % (fila verde); decide la configuración real de Cuentas (challenges en rotación, consistencia más restrictiva, riesgo 1 %); selectores solo para probar (aviso ámbar, no guarda); semilla fija derivada de los trades; cálculo por trozos al abrir la pestaña y en segundo plano al cargar; RE_CH_MANDA = true: la decisión se guarda en meta/riskEngine y la tarjeta de Hoy la usa en las Evaluación desde 50 trades reales (sustituye la puerta de RF-50/RF-51); Funded sin cambios; RF-52: calibración congelada hasta la revisión trimestral · v39 (01/12/2026) · v39: RF-32 (+ RF-70) · Calendario con lista de trades: debajo del calendario la tabla de Trades de siempre (misma función `tablaTrades`, 👁 y ✎), por defecto el mes visible; tocar un día o la celda SEMANA filtra a ese día/semana (contorno var(--sel)), el título del mes, la ✕ del chip o tocar otra vez vuelven al mes (‹ › también); chip junto a «Trades»; los KPIs siguen la selección; celdas de alto fijo con las noticias como icono en la esquina (nombre y hora en title); el texto del pie pasa al «?» · v38 (29/11/2026) · v38: RF-73 · Risk engine › Challenge (Paralelo): selector Firma / producto desde las normas de las fichas (una opción por firma + tamaño + versión de normas, la compra más reciente primero; se recuerda) y campo Riesgo (por defecto 1 % del tamaño; no se recuerda; si cambia, ámbar con ↺ y «Prueba con X $ · no cambia la vigente»); pasa/quema en R calculados; el simulador en paralelo usa objetivo, DD, mínimo, bloqueo y consistencia de la opción (sin consistency = sin tope); otro DD que no sea trailing EOD sale en gris y no simula; «Encadenada» sin cambios · v37 (29/11/2026) · v37: RF-47 · Motor de Challenge: simulador v2 en paralelo (riesgo plano 1 %, N challenges a la vez con la rotación real, pasa +5R, quema −4R trailing EOD, consistencia como corte ≥ 0,4 % o bloqueo del día < 0,4 %; la que pasa o se quema la sustituye una nueva al final de la cola); vista «Paralelo / Encadenada» y selector de 1 a 5 cuentas (por defecto 3); desempate por % del objetivo en las abiertas; sigue informativa hasta el Monte Carlo (RF-48) · v36 (28/11/2026) · v36: RF-36 · % P&L sistema = R de salida por precio: en TP se escribe (registro rápido solo con corte; si no, provisional y se confirma al completar); si difiere del recomendado pide motivo (lotaje · precio corrió · busqué más → P2 · cerré antes → P4) · v35.2 (28/11/2026) · v35.2: RF-60 · el aviso «Guardado #…» del registro rápido se borra solo a los 6 s · v35.1 (28/11/2026) · v35.1: RF-60 · grupo en turno: «Líder: X · Corta: Y ($)» con «?» (regla de consistency de la cuenta que corta, mínimo 0,4 %, enlace a Gestión de copias); «◂ manda» → «◂ corta»; fuera el pie de texto · v35 (26/11/2026) · v35: RF-54 · pantalla Hoy más limpia (solo presentación): checklist abierta hasta completarla y plegada sola; fuera el panel Risk (línea «Gestión» bajo los chips de modelo); Riesgo y Target grandes; «TP máx.» → «Consistency margin»; fuera «Falta X $ para pasar»; cuentas no en turno sin opacidad y con «siguiente»; nombres cortos · v34 (26/11/2026) · v34: RF-29 · inactividad: aviso al 75 % del límite o con ≤ 5 días de sesión (sin fines de semana ni festivos de EE. UU.); límite obligatorio en el alta (días naturales); «Pasar a Funded» obliga a confirmarlo, precargado de la última funded de la firma · v33.1 (26/11/2026) · v33.1: RF-02 · checklist preoperativa, ítem 3: «Tradesea» → «broker» (solo texto) · v33 (26/11/2026) · v33: Risk engine · RF-46: la regla del 5 % sin los mejores trades sale del filtro de Challenge (queda solo en Funded); RF-50: Challenge ya no manda con 50 trades reales, queda informativa (manda la regla v7) hasta el Monte Carlo (RF-48) con intervalos de confianza sin solaparse; Funded igual · v32 (25/11/2026) · v32: «Próximo POI» (mockup 2026-11-25_proximo-poi_robustez): la sección 4 pregunta solo el próximo POI en la dirección del trade y su distancia (sin tope de 2R; «Ninguno» disponible); fuera «Punto de liquidez» y su distancia; «Qué pasó en el POI» (No llegó / Lo frenó hasta POI + 0,2R / Lo atravesó) y «BE en el POI» se deducen del MFE; POI a menos de 1R avisa y marca P1 (no bloquea); «Target liq. + BE 1R» se calcula con el próximo POI y solo con trades nuevos (poiV2), contador desde 0/50; los trades viejos quedan como histórico · v31 (25/11/2026) · v31: corrige el Max DD del selector «Excluir top»: los trades excluidos se quitan sin alterar el orden cronológico del resto (antes la serie quedaba ordenada por R y el DD salía disparado) · v30 (25/11/2026) · v30: Risk engine · fuera la columna Top trade % (en target fijo era el inverso del win rate); la regla pasa a «la gestión recomendada debe seguir en positivo sin su 5 % de mejores trades» y se añade el selector «Excluir top» (no / 5 / 10 / 20 %), que recalcula la tabla sin cambiar lo que decide el motor · v29 (25/11/2026) · v29: Risk engine · columna Top trade % (peso del mejor trade sobre el beneficio bruto de cada gestión) y condición: por encima del 50 % la gestión no puede ser la recomendada, aunque gane en Expectancy · v28 (25/11/2026) · v28: Risk engine · ★ en el mejor valor de cada columna del ranking (Expectancy, Win rate, Profit factor, Max DD; solo entre gestiones elegibles; fila en verde = la que elige el motor); solo visual, el motor no cambia (mockup 2026-11-25_estrella-por-columna, aprobado 25/11/2026) · v27 (25/11/2026) · v27: RF-41 · Risk engine sin sesgo de selección en las gestiones de liquidez · v26 (24/11/2026) · v26: botón «⬇ CSV» en Risk engine (trades del motor, filtro por modelo) y en Trades (trades filtrados): una fila por trade con todo el registro + R de cada gestión · v25 (18/11/2026) · v25: Edición avanzada en Editar trade: anular pata de una copia («No ejecutada», con motivo, quién y cuándo) y Restaurar; la pata anulada no suma en equity, contabilidad ni P&L de su cuenta · v24 (17/11/2026) · v24: Vista administrador (solo lectura): en Ajustes · Admin, el admin ve las pantallas de otro participante. · v23: el tile Target muestra siempre el target del plan (sin «Cortar en» en su lugar ni target tachado); el corte (menor de TP máx. ÷ riesgo y lo que falta para pasar ÷ riesgo) va en la etiqueta ámbar «Cortar en XR» del tile TP máx. · v22.1 (16/11/2026) · v22.1: fuera el aviso «Hace … días que no sincronizás con la firma» (basta el banner de sincronizar: 10 trades o una rotación completa) · v22: aviso de sincronizar solo si operó en 7 días y lleva ≥ 7 días sin sincronizar (el alta cuenta como sync); etiqueta «Cortar en XR» en el tile TP máx. si TP máx. ÷ riesgo < target; inactividad ≥ 75 % del plazo → su grupo (o la cuenta) pasa a ser el próximo a operar por encima de la rotación · v21 (14/11/2026) · v21: RF-39 rotación desde la tabla de Cuentas: doble clic en Rotación alterna reserva ↔ rotación (al salir de reserva entra al final de la cola; si estaba en turno, el turno pasa a la siguiente), sin el botón «Activar en rotación / A reserva» de la tarjeta; vincular a un grupo de copia pasa la cuenta a rotación (Pasada/Quemada no se vinculan) · v20 (13/11/2026) · v20: equity con System y Real independientes (dos ejes) y sombreado del drawdown; Monthly P&L con valor por barra y media acumulada suavizada · v19 (13/11/2026) · v19: Cuentas más limpia: Gestión de copias en desplegable cerrado con resumen de grupos; Agregar / Editar / sincronizar cuenta en panel lateral (✏️ o «＋ Agregar cuenta») · v18 (13/11/2026) · v18: cortar al pasar la challenge (target = menor de 1,5R, TP máx. y lo que falta + comisiones), objetivo alcanzado → no operar, fuera de la rotación y botón Pasar a Funded · v17 (13/11/2026) · v17: gestión de copias con arrastrar y soltar, pantalla Hoy minimalista con «Operaste con · hoy», aviso de sincronizar balances, normas de la firma al comprar · v16: copia de cuentas · v15: bloqueo al guardar trade, motor de gestión con trades reales, pantalla Risk engine, tarjeta con selector de modelo y panel Risk · v14: pantallas estilo Tradinverso (barra lateral plegable, filtros globales, Trades, Dashboard, Calendario, Cuentas, Contabilidad con pestañas), noticias (catálogo por usuario, cascada en la checklist, línea y color en la tarjeta, contexto «Operado en noticias» al guardar) y tema claro/oscuro · v13 (13/11/2026) ·v13 · RF-27: curvas de equity (cartera y cuenta) ancladas al balance real de la última sincronización + ventana «Sincronizar cuentas» (balance y min balance por cuenta, Dif. con umbral 0,2 %) · v12 (08/11/2026) ·v12: editar un trade conserva cargadoTradinverso y cargadoEl (antes se borraban y el cierre de día lo volvía a dar como pendiente) · v11 (28/10/2026) · v11: FVG HTF como el POI: en el camino (entrada → 2R), distancia entre 0 y 2R · v10 (28/10/2026) · v10: bloqueo por consistencia si el TP máx. de hoy < 0,4 % de la cuenta (mínimo de riesgo): la cuenta se bloquea hoy, se opera la siguiente de la cola y mañana vuelve; con ≥ 0,4 % sigue igual (cortar en el TP máx.) · v9 (26/10/2026) · v9: consistencia: target recortado a lo que queda del TP máx. (cortar en +$, ≈R), tarjeta amarilla, consistencia alcanzada → hoy se opera la siguiente y mañana vuelve la misma (SL del reemplazo → final de la cola), target con importe en $, fuera "No estoy en reset" de la checklist · v8 (24/10/2026) · v8: alerta de reset del trader (3 días perdedores seguidos → pausa 3 días naturales; 2.º seguido con errores → 1 semana), aviso al registrar en reset (P5), ítem de checklist "No estoy en reset" · v7 (24/10/2026) · v7: P0 "¿Sesión preparada?" automática desde la checklist del día (vigente desde 26/10/2026), checklist guardada por fecha, KPI Sesión preparada · v6 (24/10/2026) · v6: formulario completo de trade (Nasdaq) igual al de la app vieja, editar/completar trades y journal en Trades (sin R plan) · v5 (24/10/2026) · v5: tabla de cuentas: quemadas/pasadas/reserva sin "Poner en turno" · v4 (24/10/2026) · v4: riesgo en rojo si supera el margen; checklist con bots VPS solo para el admin · v3 (23/10/2026) · v3: Cuentas y contabilidad (equity, retiros, compras, resets, reserva, inactividad, caducidad) · v2: consistencia por cuenta
+      Misma lógica que la app de Apps Script (Real_Codigo.gs): Tabla maestra para Funded, regla v7 para challenges,
+      rotación (SL → siguiente cuenta), plan B y registro rápido. Cada usuario ve solo sus cuentas y trades.
+      La Tabla maestra es compartida (config/tablaMaestra) y solo la edita el admin. -->
+@@ -226,7 +226,15 @@ button.link.rs{font-size:inherit;padding:0;text-decoration:underline dotted}
+ .acc .objs{font-size:13px;color:var(--text-2);margin:0 0 8px;overflow-wrap:anywhere}.acc.turno.fs .objs{font-size:16px;margin-top:8px}
+ .tjs{background:var(--card);border-radius:8px;padding:14px;margin:12px 0;font-size:18px;font-weight:600;line-height:1.4;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}.tjs i{font-style:normal;color:var(--pos)}
+ #tjTx{width:100%;font:16px Inter,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;resize:none;display:block}
+-#asrTb td,#asrTb th{padding:8px 6px}#asrTb .c{text-align:center}#asrTb select{width:235px;font-size:13px;padding:5px 6px}#asrTb .f{color:var(--warn);font-weight:700}#asrTb .r{color:var(--neg);font-weight:700}#asrTb tr.d td{white-space:normal;font-size:13px;color:var(--text-2);background:var(--card-2)}
++#asrTb td,#asrTb th{padding:8px 6px}#asrTb .c{text-align:center}#asrTb .f{color:var(--warn);font-weight:700}#asrTb .r{color:var(--neg);font-weight:700}#asrTb tr.d td{white-space:normal;font-size:13px;color:var(--text-2);background:var(--card-2)}
++/* RF-89 · pantalla ASR: la tabla es el selector de persona; en el celular se desplaza con el nombre fijo */
++#asrTb tr.per{cursor:pointer}#asrTb tr.per:hover td{background:var(--card-2)}#asrTb tr.sel td{background:var(--info-bg)}#asrTb tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--real)}
++#asrTb td:first-child,#asrTb th:first-child{position:sticky;left:0;background:var(--card);z-index:1;width:84px;min-width:84px;max-width:84px}
++#asrTb th:nth-child(2){text-align:left;padding-left:24px}#asrTb tr.sel td:first-child{background:var(--info-bg)}#asrTb tr.per:hover td:first-child{background:var(--card-2)}
++#asrTb .mot,#histTb .mot{display:block;font-size:11px;color:var(--muted);font-weight:400}#asrTb .tj,#histTb .tj{white-space:normal;min-width:190px}
++#asrTb .det{position:sticky;left:0;max-width:min(680px,calc(100vw - 120px))}
++#asrTb{min-width:760px}#histTb{min-width:640px}
++#histTb tr{cursor:pointer}#histTb tr:hover td{background:var(--card-2)}#histTb tr.act td{background:var(--info-bg)}
+ #rfToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:var(--card-2);border:1px solid var(--ok-line);color:var(--text);padding:8px 14px;border-radius:8px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+ </style></head><body>
+ <div class="wrap" id="loginWrap">
+@@ -246,6 +254,7 @@ button.link.rs{font-size:inherit;padding:0;text-decoration:underline dotted}
+     <a data-nav="cal" title="Calendario"><i>📅</i><span class="lab">Calendario</span></a>
+     <div class="sbg lab">ANÁLISIS</div>
+     <a data-nav="dash" title="Dashboard"><i>📊</i><span class="lab">Dashboard</span></a>
++    <a data-nav="asr" title="ASR"><i>📝</i><span class="lab">ASR</span></a>
+     <a data-nav="news" title="Noticias"><i>📰</i><span class="lab">Noticias</span></a>
+     <div class="sbg lab">GESTIÓN</div>
+     <a data-nav="cuentas" title="Cuentas"><i>🏦</i><span class="lab">Cuentas</span></a>
+@@ -409,10 +418,13 @@ button.link.rs{font-size:inherit;padding:0;text-decoration:underline dotted}
+       </div>
+     </section>
+     <section id="v-nuevo" hidden><div id="frmBox"></div></section>
++    <section id="v-asr" hidden>
++      <div class="sec"><h2>ASR</h2><span class="row" style="gap:4px"><button type="button" class="link" data-asrs="-7" title="Semana anterior">‹</button><b id="asrWk"></b> <span class="mut" id="asrRango"></span><button type="button" class="link" data-asrs="7" title="Semana siguiente">›</button></span><button type="button" class="hlp" data-hlp="hlpAsr">?</button></div>
++      <div class="mut hlpTx" id="hlpAsr" hidden>La tarjeta sale sola de los fallos de la semana: la P que más se repitió; en empate, la que también falló la semana anterior, y si ninguna, la de número más bajo. Sin fallos, sigue la misma. Se usa la semana siguiente. Tocá un nombre para ver su detalle y su historial.</div>
++      <div class="card tbl" style="padding:4px 16px"><table id="asrTb"></table><div class="msg" id="asrMsg"></div></div>
++      <div id="asrHist"></div>
++    </section>
+     <section id="v-admin" hidden>
+-      <div class="sec"><h2>ASR semanal</h2><span class="row" style="gap:4px"><button type="button" class="link" data-asrs="-7" title="Semana anterior">‹</button><b id="asrWk"></b><button type="button" class="link" data-asrs="7" title="Semana siguiente">›</button></span><button type="button" class="hlp" data-hlp="hlpAsr">?</button></div>
+-      <div class="mut hlpTx" id="hlpAsr" hidden>Cada ASR entra solo al cerrarlo. Elegí una tarjeta por persona: le sale toda la semana siguiente. Si no existe, creala en la lista y queda guardada para todos. Con ‹ › ves las semanas anteriores y si se cumplió. P7 cuenta los errores de rotación (despiste o a propósito); «No entraba el SL» no suma.</div>
+-      <div class="card tbl"><table id="asrTb"></table><div id="asrNv"></div><div class="msg" id="asrMsg"></div></div>
+       <div class="sec"><h2>Vista administrador</h2><span class="hint">Mira los datos de otro participante como si fueran tuyos. Solo lectura: no se puede editar nada.</span></div>
+       <div class="card">
+         <label class="row"><input type="checkbox" id="vaOn"> <span>Activar vista administrador</span></label>
+@@ -1683,14 +1695,14 @@ function render() {
+   if (VIEW === 'cuentas') renderCtaPage(); if (VIEW === 'conta') renderConta(); if (VIEW === 'risk') renderRisk(); if (VIEW === 'admin' && IS_ADMIN) renderAdmin();
+ }
+ // navegación (barra lateral)
+-const VISTAS = ['hoy', 'trades', 'cal', 'dash', 'news', 'cuentas', 'conta', 'risk', 'nuevo', 'admin'];
++const VISTAS = ['hoy', 'trades', 'cal', 'dash', 'asr', 'news', 'cuentas', 'conta', 'risk', 'nuevo', 'admin'];
+ function ir(v) {
+   VIEW = v; RE_RKC = false; // v52.2 · RF-121: el Ranking completo queda como se dejó (meta/prefs.rkAb)
+   document.querySelectorAll('#sb a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (v === 'nuevo' ? 'trades' : v)));
+   VISTAS.forEach(x => { if ($('v-' + x)) $('v-' + x).hidden = x !== v; });
+   $('gfBox').hidden = !['trades', 'dash', 'cal'].includes(v);
+   if ($('sb').classList.contains('open')) $('sb').classList.remove('open');
+-  render(); if (v === 'nuevo') renderForm();
++  render(); if (v === 'nuevo') renderForm(); if (v === 'asr') asrPantalla(); // RF-89
+   window.scrollTo(0, 0);
+ }
+ // tema claro / oscuro (recordado por usuario: meta/prefs + copia local para pintar antes de entrar)
+@@ -1707,27 +1719,13 @@ function plegarMenu(min) {
+ }
+ // v53 · RF-67: sincronizar + racha + reset van en su propio bloque; a las 17:30 se refresca solo ese, sin tocar lo que se esté escribiendo en la tarjeta.
+ let AV_RACHA = '';
+-// v55 · RF-125 + RF-69 (mockup 2026-12-27_RF-124_RF-125_avisos, aprobado 27/12/2026): días de sesión sin ningún trade y trades del registro rápido sin completar.
+-// El día de hoy cuenta desde las 17:30. «No operé» = checklists/{fecha}.noOpere. Salen hasta que se resuelven.
+-const SR_DESDE = '2026-12-28', SR_MAX = 3; // sin mirar atrás; los días más viejos primero
++// v55 · RF-69 (mockup 2026-12-27_RF-124_RF-125_avisos): trades del registro rápido sin completar. El día de hoy cuenta desde las 17:30.
++// v59 · RF-125: fuera «Trades sin registrar» (Javier, 29/12/2026): un día sin registro rápido es un día no operado.
+ const diaCerrado = f => f < hoyES() || (f === hoyES() && horaTz(new Date(), 'Europe/Madrid') >= RACHA_HORA);
+-function sinRegistrar() {
+-  const o = []; if (!CUENTAS.some(c => c.estado === 'Activa')) return o;
+-  const con = new Set(TRADES.filter(t => t.fuente !== 'Bot').map(t => t.fecha));
+-  for (let f = SR_DESDE; diaCerrado(f); f = sumDias(f, 1)) if (esSesion(f) && !con.has(f) && !(CHKS[f] || {}).noOpere && !resetEn(f)) o.push(f);
+-  return o;
+-}
+ const sinCompletar = () => TRADES.filter(t => t.rapido && !t.completo && t.fuente !== 'Bot' && diaCerrado(t.fecha)).sort((a, b) => num(a.num) - num(b.num));
+ function registroHtml() {
+-  const D = sinRegistrar(), C = sinCompletar(), mas = (L, n) => L.length > n ? ' <span class="mut">+' + (L.length - n) + ' más</span>' : '';
+-  return (D.length ? '<div class="warn">⚠ <b>Trades sin registrar:</b>' + D.slice(0, SR_MAX).map(f => '<div class="row" style="justify-content:space-between;margin-top:4px"><span>' + diaCorto(f) + '</span>' + (RO() ? '' : '<span class="row" style="gap:14px"><button type="button" class="link" data-srreg="' + f + '">Registrar →</button><button type="button" class="link" data-srno="' + f + '">No operé</button></span>') + '</div>').join('') + mas(D, SR_MAX) + '</div>' : '')
+-    + (C.length ? '<div class="warn">⚠ <b>Trades sin completar:</b> ' + C.slice(0, 8).map(t => '<button type="button" class="link" data-editr="' + esc(t._id) + '">#' + esc(t.num) + '</button>').join(' · ') + mas(C, 8) + '</div>' : '');
+-}
+-async function noOpere(f) {
+-  if (RO()) return;
+-  if (!confirm('¿Confirmás que el ' + diaCorto(f) + ' no operaste?')) return;
+-  const x = { noOpere: true, noOpereAt: Date.now() };
+-  try { await setDoc(uref('checklists', f), x, { merge: true }); CHKS[f] = Object.assign({}, CHKS[f], x); renderHoy(); } catch (e) { alert('No se guardó: ' + e.message); }
++  const C = sinCompletar();
++  return C.length ? '<div class="warn">⚠ <b>Trades sin completar:</b> ' + C.slice(0, 8).map(t => '<button type="button" class="link" data-editr="' + esc(t._id) + '">#' + esc(t.num) + '</button>').join(' · ') + (C.length > 8 ? ' <span class="mut">+' + (C.length - 8) + ' más</span>' : '') + '</div>' : '';
+ }
+ const avRacha = () => registroHtml() + avisoSyncHtml() + rachaHtml() + resetHtml();
+ setInterval(() => { if (!U || VIEW !== 'hoy' || !$('avRacha')) return; const h = avRacha(); if (h !== AV_RACHA) { AV_RACHA = h; $('avRacha').innerHTML = h; } }, 20000);
+@@ -2256,17 +2254,18 @@ let ASR3 = {};
+ const planNo = t => (t.plan || (t.detalle || {})['¿Siguió el Plan?']) === 'No';
+ const pregDe = t => Array.isArray(t.preguntas) ? t.preguntas : String((t.detalle || {})['Preguntas Fallidas'] || '').split(/[^P0-9]+/).filter(Boolean);
+ const noValido = t => { const P = pregDe(t); return P.includes('P1') || P.includes('P5'); }; // setup no válido o filtro de no operar: ese trade no debió existir
+-const asr3De = () => { const o = Object.assign({}, ASR3); Object.entries(TJ.asr3 || {}).forEach(([f, x]) => { if (x && x[vuid()]) o[f] = x[vuid()]; }); return o; };
++const asr3De = (uid, propio) => { const o = Object.assign({}, propio === undefined ? ASR3 : propio), k = uid || vuid(); Object.entries(TJ.asr3 || {}).forEach(([f, x]) => { if (x && x[k]) o[f] = x[k]; }); return o; }; // RF-89: con los datos de otra persona, sin pisar ASR3 ni VU
+ // Perdedor: en rojo (< −0,2R) o en positivo solo gracias a un trade no válido (sin él, el día no es ganador).
+ const diaPerdedor = d => d.r < RESET_PERD || d.sin < RESET_PERD || (d.r > -RESET_PERD && d.sin <= -RESET_PERD);
+ const vueltaOp = f => { while (!esSesion(f)) f = sumDias(f, 1); return f; }; // RF-106: salta fines de semana y festivos de EE. UU.
+-function motivoRacha(L) {
+-  const o = []; L.forEach(f => { const P = new Set(); TRADES.forEach(t => { if (t.fecha === f && t.fuente !== 'Bot') pregDe(t).forEach(p => { if (RACHA_P.includes(p)) P.add(p); }); }); if (P.size) o.push([...P].sort().join(', ') + ' el ' + ddmmF(f)); });
++function motivoRacha(L, trades) {
++  const o = []; L.forEach(f => { const P = new Set(); (trades || TRADES).forEach(t => { if (t.fecha === f && t.fuente !== 'Bot') pregDe(t).forEach(p => { if (RACHA_P.includes(p)) P.add(p); }); }); if (P.size) o.push([...P].sort().join(', ') + ' el ' + ddmmF(f)); });
+   return o.join(' · ');
+ }
+ // { resets, pend: días de la racha con el ASR sin hacer (o null), ult: última racha con el ASR hecho }
+-function rachas() {
+-  const dias = {}, hoy = hoyES(), man = TRADES.filter(t => t.fecha && t.fuente !== 'Bot' && t.fecha <= hoy), A = asr3De();
++function rachas(dat) { // RF-89: dat = { trades, asr3, uid, ov } de otra persona; sin dat, la cargada, como siempre
++  dat = dat || {};
++  const dias = {}, hoy = hoyES(), man = (dat.trades || TRADES).filter(t => t.fecha && t.fuente !== 'Bot' && t.fecha <= hoy), A = asr3De(dat.uid, dat.asr3), OV = dat.ov === undefined ? RESET_OV : dat.ov;
+   // r = resultado del día; sin = sin los ganadores no válidos; val = trades válidos; inc = falta completar alguno
+   man.forEach(t => {
+     const d = dias[t.fecha] = dias[t.fecha] || { r: 0, sin: 0, val: 0, err: false, reg: 0, inc: false }, x = rTrade(t), nv = noValido(t);
+@@ -2275,7 +2274,7 @@ function rachas() {
+   });
+   const F = Object.keys(dias).sort(), out = []; let racha = [], hasta = '', ult = null;
+   const pon = (f, L, d1, motivo) => {
+-    const prev = out[out.length - 1], dur = prev && f <= sumDias(prev.vuelta, 14) ? RESET_SEMANA : RESET_DIAS, ov = (f < RACHA_DESDE && RESET_OV[f]) || {}, desde = ov.desde || d1; // v53.1 · RF-123: las fechas a mano solo valen en los resets anteriores
++    const prev = out[out.length - 1], dur = prev && f <= sumDias(prev.vuelta, 14) ? RESET_SEMANA : RESET_DIAS, ov = (f < RACHA_DESDE && OV[f]) || {}, desde = ov.desde || d1; // v53.1 · RF-123: las fechas a mano solo valen en los resets anteriores
+     const vuelta = vueltaOp(ov.vuelta || sumDias(d1, dur));
+     out.push({ disparo: f, dias: L, semana: dur === RESET_SEMANA, desde, fin: ov.vuelta ? sumDias(vuelta, -1) : sumDias(d1, dur - 1), vuelta, motivo }); hasta = vuelta;
+   };
+@@ -2290,7 +2289,7 @@ function rachas() {
+     if (!nuevo) { // v50.4 · RF-111
+       racha = []; if (!L.some(x => dias[x].err)) return;
+       const reg = Math.max(...L.map(x => dias[x].reg)), dReg = reg ? sumDias(diaTz(new Date(reg), 'Europe/Madrid'), 1) : '', d1 = sumDias(f, 1);
+-      return pon(f, L, dReg > d1 ? dReg : d1, motivoRacha(L));
++      return pon(f, L, dReg > d1 ? dReg : d1, motivoRacha(L, dat.trades));
+     }
+     const sig = F[i + 1] || '9999', k = Object.keys(A).filter(x => x >= f && x < sig).sort().pop();
+     if (!k) return; // ASR pendiente: la racha sigue abierta (un 4.º día perdedor se suma)
+@@ -2298,7 +2297,7 @@ function rachas() {
+     if (a.reset !== true) return; // varianza
+     // empieza el día del ASR si todavía no se operó; si ya se operó, al día siguiente
+     const at = num(a.at) || Date.now(), fa = diaTz(new Date(at), 'Europe/Madrid'), op = man.some(t => t.fecha === fa && num(t.registrado) <= at), ini = op ? sumDias(fa, 1) : fa, d1 = sumDias(f, 1);
+-    pon(f, L, ini > d1 ? ini : d1, a.motivo || motivoRacha(L));
++    pon(f, L, ini > d1 ? ini : d1, a.motivo || motivoRacha(L, dat.trades));
+   });
+   return { resets: out, pend: racha.length >= RESET_DIAS ? racha : null, ult };
+ }
+@@ -2944,13 +2943,12 @@ async function vaAplicar(uid) {
+   GF = {}; SEL_CTA = null; EDIT_ID = null;
+   F_EDIT = null; F_ADV = null; F_PREG = false; F = null; if (VIEW === 'nuevo') ir('trades'); // v52 · RF-76: el formulario abierto es del participante anterior
+   vaPintar();
+-  try { await cargar(); } catch (e) { $('cards').innerHTML = '<div class="empty">Error al leer datos: ' + esc(e.message) + '</div>'; }
++  try { await cargar(); if (VIEW === 'asr') asrPantalla(); } catch (e) { $('cards').innerHTML = '<div class="empty">Error al leer datos: ' + esc(e.message) + '</div>'; }
+ }
+ async function renderAdmin() {
+   try { await vaUsuarios(); vaPintar(); $('vaMsg').textContent = ''; } catch (e) { $('vaMsg').className = 'msg err'; $('vaMsg').textContent = 'No se pudo leer la lista de participantes: ' + e.message; }
+   const al = await getDocs(collection(db, 'allow'));
+   $('allowList').innerHTML = al.docs.map(d => '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span><b>' + esc(d.data().nombre || '') + '</b> · ' + esc(d.id) + '</span>' + (d.id === ADMIN ? '<span class="mut">admin</span>' : '<button class="link" type="button" data-unallow="' + esc(d.id) + '">Quitar</button>') + '</div>').join('') || '<div class="mut">Nadie autorizado.</div>';
+-  await asrAdm(); // v51 · RF-115
+   const tm = await getDoc(doc(db, 'config', 'tablaMaestra')), d = tm.exists() ? tm.data() : SEED_TM;
+   $('tmFuente').textContent = (d.fuente || '') + (d.actualizado ? ' · guardada ' + new Date(d.actualizado).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short', timeStyle: 'short' }) : '');
+   $('tmEdit').innerHTML = '<table><thead><tr><th>Estado</th><th>Margen efectivo (regla)</th><th>Riesgo (% de la cuenta)</th><th>Target</th></tr></thead><tbody>'
+@@ -2958,14 +2956,16 @@ async function renderAdmin() {
+     + '</tbody></table><div class="row" style="margin-top:10px"><input id="tmFuenteIn" placeholder="Fuente (ej. BT 30/10/2026 · 120 trades)" style="min-width:280px"><button class="pri" type="button" id="btnTm">Guardar tabla</button></div><div class="msg" id="tmMsg"></div>';
+ }
+ 
+-// ---------- v51 · RF-115 · tarjeta de la semana (mockup 2026-12-22_RF-115_tarjeta-semana, aprobado 22/12/2026) ----------
+-// El ASR de la semana W deja su resultado en users/{uid}/asr/{AAAA-Wnn} (mismo modelo que el artefacto «ASR Semanal»: ejecucion{trades, perfectas,
+-// con_fallo, sin_apuntar, fallos{P1..P7}} + conclusion) o, si lo corre Javier por otro, en config/tarjetas.asr[W][uid].
+-// config/tarjetas (solo escribe el admin): lista = repositorio común; asig[W][uid] = tarjeta que sale toda la semana SIGUIENTE a W.
+-const TJ_DESDE = '2026-W52', TJ_MAX = 60; // primera semana con ASR en la app; antes no se avisa
++// ---------- v51 · RF-115 · tarjeta de la semana · RF-89 · pantalla ASR (mockup aprobado por Javier 29/12/2026) ----------
++// El ASR de la semana W deja su resultado en users/{uid}/asr/{AAAA-Wnn} (ejecucion{trades, perfectas, con_fallo, sin_apuntar,
++// fallos{P0..P7}} + conclusion + decisiones) o, si lo corre Javier por otro, en config/tarjetas.asr[W][uid].
++// RF-89: la tarjeta de W sale sola de sus fallos (tjCalc) y se usa la semana siguiente; no se guarda. config/tarjetas (solo escribe
++// el admin) guarda asr, asr3 y visto; asig solo manda en 2026-W52, la tarjeta que ya están usando esa semana.
++const TJ_DESDE = '2026-W52'; // primera semana con ASR en la app; antes no se avisa
+ const TJ_SEED = [['preparada', 'Llegar con la sesión preparada', 'P0'], ['setup', 'Entrar solo con setup válido', 'P1'], ['entrada-sl-tp', 'Entrada, SL y TP según la estrategia', 'P2'], ['lotes', 'Verificar los lotes antes de entrar', 'P3'],
+-  ['no-tocar', 'No tocar la operación', 'P4'], ['filtros', 'Respetar los filtros de no operar', 'P5'], ['turno', 'Verificar la cuenta en turno', 'P7']].map(([id, texto, p]) => ({ id, texto, p }));
+-let TJ = { lista: TJ_SEED, asig: {}, asr: {}, asr3: {}, visto: {} }, TJ_OK = false, TJ_SEM = '', TJ_FALTAN = [], TJ_TOCA = '', TJ_PEND = [], ALLOW = {}, ASR_SEM = '', ASR_AB = '', ASR_NUEVO = '', ASR_D = {}, ASR_N = {};
++  ['no-tocar', 'No tocar la operación', 'P4'], ['filtros', 'Respetar los filtros de no operar', 'P5'], ['registrar', 'Registrar con capturas y comentario', 'P6'], ['turno', 'Verificar la cuenta en turno', 'P7']].map(([id, texto, p]) => ({ id, texto, p }));
++let TJ = { asig: {}, asr: {}, asr3: {}, visto: {} }, TJ_OK = false, TJ_SEM = '', TJ_FALTAN = [], TJ_TOCA = '', TJ_PEND = [], TJ_MIOS = {}, ALLOW = {};
++let ASR_SEM = '', ASR_SEL = '', ASR_GENTE = [], ASR_TODOS = {}, ASR_DATOS = {}, ASR_SEQ = 0;
+ function semISO(f) {
+   const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+   const y = d.getUTCFullYear(); return y + '-W' + String(Math.floor((d - Date.UTC(y, 0, 1)) / 864e5 / 7) + 1).padStart(2, '0');
+@@ -2979,16 +2979,46 @@ function tjEscrito(texto, v) { // cuántas letras del texto lleva bien escritas
+   return 0;
+ }
+ const asrHay = (w, uid) => (TJ.asr[w] || {})[uid] || null, tjDe = (w, uid) => (TJ.asig[w] || {})[uid] || null;
+-const tjSem = () => TJ_OK && !descansoHoy() && TJ_SEM === asrSem(hoyES()) ? tjDe(TJ_SEM, vuid()) : null;
+-const asrGente = () => [{ uid: U.uid, nombre: U.displayName, email: ADMIN }].concat(VA_USERS).filter(u => String(u.email).toLowerCase() in ALLOW || u.uid === U.uid).map(u => ({ uid: u.uid, nom: String(ALLOW[String(u.email).toLowerCase()] || u.nombre || u.email).trim().split(/[\s@]+/)[0] })); // los de «Usuarios autorizados», con ese nombre
+-async function asrLeer(w) { // solo admin: { uid: resultado } de la semana
+-  const L = await Promise.all(asrGente().map(async g => { const d = await getDoc(doc(db, 'users', g.uid, 'asr', w)); return [g.uid, d.exists() && !d.data().abierto ? Object.assign({ _suyo: true }, d.data()) : asrHay(w, g.uid)]; }));
+-  return Object.fromEntries(L.filter(x => x[1]));
+-}
+-// v55 · RF-124: a Javier le queda pendiente un ASR si le falta la tarjeta o, si es de otro, hasta que toca «Revisar» (config/tarjetas.visto[W][uid])
+-// Semanas ya pasadas (ASR guardado con retraso): solo se revisa, su tarjeta ya no se elige.
++const ASR_P = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'];
++// RF-89 B: la tarjeta sale sola. Pura: asrs = { semana: ASR guardado } de una persona (el reabierto también, con lo guardado),
++// w = semana del ASR, asig52 = asig['2026-W52'][uid] si existe. Devuelve { id, texto, p, motivo } o null.
++function tjCalc(asrs, w, asig52) {
++  if (w === '2026-W52' && asig52 && asig52.texto) return { id: asig52.id || '', texto: asig52.texto, p: asig52.p || (asig52.id === 'turno' ? 'P7' : ''), motivo: '' }; // W52 no cambia
++  const a = (asrs || {})[w]; if (!a) return null;
++  const f = (a.ejecucion || {}).fallos || {}, top = ASR_P.map(p => [p, num(f[p])]).filter(x => x[1] > 0);
++  if (!top.length) { // sin fallos: sigue la de la última semana anterior con ASR
++    const prev = Object.keys(asrs).filter(x => x < w).sort().pop(), t = prev ? tjCalc(asrs, prev, asig52) : null;
++    return t ? { id: t.id, texto: t.texto, p: t.p, motivo: 'sin fallos, sigue' } : null;
++  }
++  const max = Math.max(...top.map(x => x[1])), cand = top.filter(x => x[1] === max).map(x => x[0]);
++  let p = cand[0];
++  if (cand.length > 1) { // empate: la que también falló la semana inmediatamente anterior; si ninguna (o no hay ASR), la más baja
++    const pf = (((asrs[semISO(sumDias(lunesDe(w), -7))] || {}).ejecucion || {}).fallos || {});
++    p = cand.find(x => num(pf[x]) > 0) || cand[0];
++  }
++  const seed = TJ_SEED.find(x => x.p === p); // el texto sale de TJ_SEED, no de la lista guardada (puede no tener P6)
++  return { id: seed.id, texto: seed.texto, p, motivo: p + ' ×' + max + (cand.length > 1 ? ' · empate' : '') };
++}
++const tjSem = () => TJ_OK && !descansoHoy() && TJ_SEM === asrSem(hoyES()) ? tjCalc(TJ_MIOS, TJ_SEM, tjDe('2026-W52', vuid())) : null;
++const asrGente = () => [{ uid: U.uid, nombre: U.displayName, email: ADMIN }].concat(VA_USERS).filter(u => String(u.email).toLowerCase() in ALLOW || u.uid === U.uid).map(u => ({ uid: u.uid, email: String(u.email).toLowerCase(), nom: String(ALLOW[String(u.email).toLowerCase()] || u.nombre || u.email).trim().split(/[\s@]+/)[0] })).sort((a, b) => (['Javier', 'Pedro', 'José'].indexOf(a.nom) + 99) % 99 - (['Javier', 'Pedro', 'José'].indexOf(b.nom) + 99) % 99 || a.nom.localeCompare(b.nom)); // solo admin: Javier, Pedro, José
++// RF-89 A: Javier en su vista ve una fila por persona; Pedro, José y la Vista administrador, solo la de vuid().
++// Pedro y José no pasan por asrGente() ni vaUsuarios(): leen datos que solo puede leer el admin.
++function asrPersonas() {
++  if (IS_ADMIN && !RO()) return asrGente();
++  const nom = RO() ? roNom() : (SEED_ALLOW[String(U.email || '').toLowerCase()] || String(U.displayName || '').trim().split(/[\s@]+/)[0] || 'Yo');
++  return [{ uid: vuid(), nom }];
++}
++// Todos los ASR de una persona, una sola lectura: calc = para tjCalc (el reabierto sigue con lo guardado), pres = cerrados (o de config).
++async function asrTodos(uid) {
++  const calc = {}, pres = {};
++  Object.entries(TJ.asr || {}).forEach(([w, m]) => { if (m && m[uid]) { calc[w] = m[uid]; pres[w] = m[uid]; } });
++  const s = await getDocs(collection(db, 'users', uid, 'asr'));
++  s.docs.forEach(d => { const x = Object.assign({ _suyo: true }, d.data()); calc[d.id] = x; if (!x.abierto) pres[d.id] = x; });
++  return { calc, pres };
++}
++// v55 · RF-124 + RF-89 C: a Javier le queda pendiente solo el ASR de otra persona que no revisó (config/tarjetas.visto[W][uid]).
+ const asrVieja = w => w < asrSem(hoyES());
+-const tjPend = (w, uid) => (!asrVieja(w) && !tjDe(w, uid)) || (uid !== U.uid && !(TJ.visto[w] || {})[uid]);
++const tjPend = (w, uid) => uid !== U.uid && !(TJ.visto[w] || {})[uid];
+ async function tjVisto(w, uid) {
+   if (uid === U.uid || (TJ.visto[w] || {})[uid]) return;
+   const v = { [w]: { [uid]: Date.now() } };
+@@ -2998,15 +3028,20 @@ async function cargarTarjeta() {
+   const w = asrSem(hoyES()); TJ_OK = false; TJ_PEND = [];
+   try {
+     const c = await getDoc(doc(db, 'config', 'tarjetas')), d = c.exists() ? c.data() : {};
+-    TJ = { lista: Array.isArray(d.lista) && d.lista.length ? d.lista.map(x => x.id === 'turno' && !x.p ? Object.assign({}, x, { p: 'P7' }) : x) : TJ_SEED, asig: d.asig || {}, asr: d.asr || {}, asr3: d.asr3 || {}, visto: d.visto || {} };
++    TJ = { asig: d.asig || {}, asr: d.asr || {}, asr3: d.asr3 || {}, visto: d.visto || {} };
+     // v55 · RF-124: todas las semanas sin ASR, desde W52 (o su primer trade) hasta la última que toca (desde el sábado, la que termina)
+-    const mios = new Set((await getDocs(ucol('asr'))).docs.filter(x => !x.data().abierto).map(x => x.id)), prim = TRADES.reduce((m, t) => t.fecha && t.fecha < m ? t.fecha : m, hoyES());
++    // RF-89: TJ_MIOS guarda los ASR de la persona cargada (el reabierto también) para calcular su tarjeta sin leer de nuevo.
++    TJ_MIOS = {}; Object.entries(TJ.asr).forEach(([x, m]) => { if (m && m[vuid()]) TJ_MIOS[x] = m[vuid()]; });
++    const mios = new Set(); (await getDocs(ucol('asr'))).docs.forEach(x => { TJ_MIOS[x.id] = x.data(); if (!x.data().abierto) mios.add(x.id); });
++    const prim = TRADES.reduce((m, t) => t.fecha && t.fecha < m ? t.fecha : m, hoyES());
+     TJ_TOCA = asrToca(hoyES()); TJ_FALTAN = [];
+     for (let x = [TJ_DESDE, semISO(prim)].sort()[1]; x <= TJ_TOCA; x = semISO(sumDias(lunesDe(x), 7))) if (!mios.has(x) && !asrHay(x, vuid())) TJ_FALTAN.push(x);
+     TJ_SEM = w; TJ_OK = true;
+     if (IS_ADMIN && !RO()) {
+       if (!VA_USERS.length) await vaUsuarios();
+-      for (const x of [28, 21, 14, 7, 0].map(d => semISO(sumDias(hoyES(), -d)))) if (x >= TJ_DESDE) { const R = await asrLeer(x); asrGente().forEach(g => { if (R[g.uid] && tjPend(x, g.uid)) TJ_PEND.push({ w: x, uid: g.uid, nom: g.nom, difs: R[g.uid].difs }); }); }
++      const gente = asrGente();
++      await Promise.all(gente.map(async g => { ASR_TODOS[g.uid] = await asrTodos(g.uid); }));
++      for (const x of [28, 21, 14, 7, 0].map(dd => semISO(sumDias(hoyES(), -dd)))) if (x >= TJ_DESDE) gente.forEach(g => { const a = ASR_TODOS[g.uid].pres[x]; if (a && tjPend(x, g.uid)) TJ_PEND.push({ w: x, uid: g.uid, nom: g.nom, difs: a.difs, tj: tjCalc(ASR_TODOS[g.uid].calc, x, tjDe('2026-W52', g.uid)) }); });
+     }
+   } catch (e) { TJ_SEM = w; console.warn('RF-115:', e.message); } // si no se puede leer, ni aviso ni ventana
+ }
+@@ -3015,13 +3050,12 @@ function avisoAsrHtml() {
+   if (!TJ_OK) return '';
+   const n = TJ_FALTAN.length, L = TJ_FALTAN.map(semCorta);
+   return (n ? '<div class="warn">⚠ <b>Falta el ASR de la' + (n > 1 ? 's semanas ' + L.slice(0, -1).join(', ') + ' y ' : ' semana ') + L[n - 1] + '.</b> Hacelo antes de operar.' + (RO() ? '' : ' <button type="button" class="link" id="asrPegar">Pegar ASR →</button>') + '</div>' : '')
+-    + (RO() ? '' : TJ_PEND.map(x => { const t = tjDe(x.w, x.uid); return '<div class="warn">📌 <b>ASR ' + semCorta(x.w) + ' de ' + esc(x.nom) + ' listo.</b> ' + (x.difs && x.difs.length ? 'No cuadra: ' + esc(x.difs.join(', ')) + '. ' : '') + (t ? 'Tarjeta: «' + esc(t.texto) + '»' : asrVieja(x.w) ? '' : 'Falta elegir su tarjeta.') + ' <button type="button" class="link" data-asrir="' + x.w + '" data-asruid="' + esc(x.uid) + '">' + (t || asrVieja(x.w) ? 'Revisar' : 'Elegir') + ' →</button></div>'; }).join(''));
++    + (RO() ? '' : TJ_PEND.map(x => { const t = x.tj; return '<div class="warn">📌 <b>ASR ' + semCorta(x.w) + ' de ' + esc(x.nom) + ' listo.</b> ' + (x.difs && x.difs.length ? 'No cuadra: ' + esc(x.difs.join(', ')) + '. ' : '') + (t ? 'Tarjeta: «' + esc(t.texto) + '»' + (t.motivo ? ' · ' + esc(t.motivo) : '') : '') + ' <button type="button" class="link" data-asrir="' + x.w + '" data-asruid="' + esc(x.uid) + '">Revisar →</button></div>'; }).join(''));
+ }
+ // ---------- v56 · RF-128 · pegar el ASR (mockup 2026-12-27_RF-128_pegar-asr, aprobado 27/12/2026) ----------
+ // Lo escribe la IA de cada uno en esta ventana. FORMATO RF-ASR v1: si cambia aquí, cambia en las skills del ASR. Una línea por dato, de «RF-ASR v1» a «FIN».
+ // Se crea una vez en users/{uid}/asr/{W} y queda cerrado (reglas de Firestore); el admin lo reabre con { abierto: true }.
+-const ASR_CAMPOS = [['semana', 'Semana'], ['trades', 'Trades'], ['perfectas', 'Perfectas'], ['con fallo', 'Con fallo'], ['sin apuntar', 'Sin apuntar'], ['fallos', 'Fallos'], ['tarjeta cumplida', 'Tarjeta cumplida'], ['conclusion', 'Conclusión']];
+-const ASR_P = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'];
++const ASR_CAMPOS = [['semana', 'Semana'], ['trades', 'Trades'], ['perfectas', 'Perfectas'], ['con fallo', 'Con fallo'], ['sin apuntar', 'Sin apuntar'], ['fallos', 'Fallos'], ['tarjeta cumplida', 'Tarjeta cumplida'], ['decisiones', 'Decisiones'], ['conclusion', 'Conclusión']]; // RF-89: Decisiones opcional, puede ocupar varias líneas
+ function asrParse(txt) { // { d, err: [] }
+   const L = String(txt || '').replace(/\u00a0/g, ' ').split(/\r?\n/).map(x => x.trim()), i = L.findIndex(x => /^[`*\s]*RF-ASR v1[`*\s]*$/i.test(x)), err = [], v = {};
+   if (i < 0) return { err: ['Falta la primera línea: RF-ASR v1'] };
+@@ -3031,9 +3065,9 @@ function asrParse(txt) { // { d, err: [] }
+     if (!x) return;
+     const m = x.match(/^([^:]{3,20}):\s*(.*)$/), k = m && ASR_CAMPOS.find(c => c[0] === tjNorm(m[1]));
+     if (k) { if (v[k[0]] != null) err.push('Línea repetida: ' + k[1]); v[k[0]] = m[2].trim(); ult = k[0]; }
+-    else if (ult === 'conclusion') v.conclusion += ' ' + x; else err.push('Línea que no va: ' + x.slice(0, 40));
++    else if (ult === 'conclusion' || ult === 'decisiones') v[ult] += ' ' + x; else err.push('Línea que no va: ' + x.slice(0, 40));
+   });
+-  ASR_CAMPOS.forEach(c => { if (!v[c[0]]) err.push('Falta: ' + c[1]); });
++  ASR_CAMPOS.forEach(c => { if (c[0] !== 'decisiones' && !v[c[0]]) err.push('Falta: ' + c[1]); });
+   if (v.semana && !/^\d{4}-W\d{2}$/.test(v.semana)) err.push('Semana: va como 2026-W52');
+   const N = {}; ['trades', 'perfectas', 'con fallo', 'sin apuntar'].forEach(k => { if (v[k] && !/^\d+$/.test(v[k])) err.push(ASR_CAMPOS.find(c => c[0] === k)[1] + ': solo un número'); N[k] = +v[k]; });
+   const f = Object.fromEntries(ASR_P.map(p => [p, 0]));
+@@ -3043,7 +3077,8 @@ function asrParse(txt) { // { d, err: [] }
+   });
+   const t = tjNorm(v['tarjeta cumplida']); if (t && !['si', 'no', 'no aplica'].includes(t)) err.push('Tarjeta cumplida: Sí, No o No aplica');
+   if (!err.length && N.trades !== N.perfectas + N['con fallo'] + N['sin apuntar']) err.push('Trades tiene que ser Perfectas + Con fallo + Sin apuntar');
+-  return { err: [...new Set(err)], d: { semana: v.semana, ejecucion: { trades: N.trades, perfectas: N.perfectas, con_fallo: N['con fallo'], sin_apuntar: N['sin apuntar'], fallos: f }, tarjeta: t, conclusion: String(v.conclusion || '').slice(0, 600) } };
++  const dec = /^ninguna\.?$/i.test(String(v.decisiones || '').trim()) ? '' : String(v.decisiones || '').trim().slice(0, 600); // vacía o «ninguna» = sin decisiones
++  return { err: [...new Set(err)], d: { semana: v.semana, ejecucion: { trades: N.trades, perfectas: N.perfectas, con_fallo: N['con fallo'], sin_apuntar: N['sin apuntar'], fallos: f }, tarjeta: t, decisiones: dec, conclusion: String(v.conclusion || '').slice(0, 600) } };
+ }
+ const asrTrades = w => { const a = lunesDe(w), b = sumDias(a, 6); return TRADES.filter(t => t.fecha >= a && t.fecha <= b && t.fuente !== 'Bot'); };
+ function asrComparar(d) { // lo que dice el ASR y lo que hay en RF → { mal: ['P6 (ASR 1 · RF 2)'], faltan: [trades sin completar] }
+@@ -3061,7 +3096,7 @@ function asrRevisar(txt) { // todo lo que decide si se puede guardar
+ function asrVentana() {
+   if (RO() || $('trOv')) return;
+   const o = document.createElement('div'); o.id = 'trOv'; document.body.appendChild(o);
+-  o.innerHTML = '<div class="bx" style="max-width:520px;padding:18px 20px"><b style="font-size:17px">Pegar ASR</b> <button type="button" class="hlp" data-hlp="hlpPeg">?</button><div class="mut hlpTx" id="hlpPeg" hidden>Lo escribe tu IA con el formato de su skill. La app lo compara con tus trades de esa semana. Al guardar queda cerrado: si hay que cambiarlo, lo reabre Javier.</div>'
++  o.innerHTML = '<div class="bx" style="max-width:520px;padding:18px 20px"><b style="font-size:17px">Pegar ASR</b> <button type="button" class="hlp" data-hlp="hlpPeg">?</button><div class="mut hlpTx" id="hlpPeg" hidden>Lo escribe tu IA con el formato de su skill. La línea «Decisiones:» es opcional. La app lo compara con tus trades de esa semana. Al guardar queda cerrado: si hay que cambiarlo, lo reabre Javier.</div>'
+     + '<textarea id="asrTx" rows="11" aria-label="ASR de la semana" placeholder="RF-ASR v1&#10;Semana: ' + TJ_FALTAN[0] + '&#10;…&#10;FIN" spellcheck="false" style="width:100%;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:13px"></textarea><div id="asrRes" aria-live="polite" style="font-size:13px;margin-top:8px"></div>'
+     + '<div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" id="trOvC">Cancelar</button><button type="button" class="pri" id="asrGo" disabled>Guardar y cerrar</button></div></div>';
+   $('asrTx').addEventListener('input', asrVer); $('asrGo').onclick = asrGuardar; $('asrTx').focus();
+@@ -3079,12 +3114,13 @@ async function asrGuardar() {
+   const x = asrVer(); if (!x || x.err.length || x.faltan.length) return;
+   const w = x.d.semana, l = lunesDe(w), ref = uref('asr', w); $('asrGo').disabled = true;
+   const v = { rango: ddmmF(l) + '–' + ddmmF(sumDias(l, 4)), fecha: hoyES(), ejecucion: x.d.ejecucion, conclusion: x.d.conclusion, difs: x.mal, origen: 'pegado', at: Date.now() };
++  if (x.d.decisiones) v.decisiones = x.d.decisiones;
+   if (x.d.tarjeta !== 'no aplica') v.tarjetaCumplida = x.d.tarjeta === 'si' ? 'Sí' : 'No';
+   try {
+     const ya = await getDoc(ref); if (ya.exists() && !ya.data().abierto) throw new Error('ese ASR ya está guardado y cerrado.');
+     await setDoc(ref, v); TJ_FALTAN = TJ_FALTAN.filter(y => y !== w);
+     $('trOv').querySelector('.bx').innerHTML = '<b style="font-size:17px">✓ ASR ' + semCorta(w) + ' guardado y cerrado</b><div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" class="pri" id="trOvC">Listo</button></div>';
+-    if (IS_ADMIN) await cargarTarjeta(); renderHoy();
++    await cargarTarjeta(); renderHoy(); if (VIEW === 'asr') asrPantalla(); // RF-89: desde la pantalla ASR se actualiza sin recargar
+   } catch (e) { $('asrRes').innerHTML = '<div class="neg">✗ No se guardó: ' + esc(e.message) + '</div>'; $('asrGo').disabled = false; }
+ }
+ async function asrReabrir(uid) { // admin: lo guardado se conserva hasta que lo vuelva a guardar
+@@ -3093,7 +3129,8 @@ async function asrReabrir(uid) { // admin: lo guardado se conserva hasta que lo
+   try {
+     await setDoc(doc(db, 'users', uid, 'asr', w), { abierto: true, abiertoAt: Date.now() }, { merge: true });
+     await setDoc(doc(db, 'config', 'tarjetas'), { visto: { [w]: { [uid]: null } } }, { merge: true });
+-    if (TJ.visto[w]) TJ.visto[w][uid] = null; TJ_PEND = TJ_PEND.filter(x => !(x.w === w && x.uid === uid)); delete ASR_D[uid];
++    if (TJ.visto[w]) TJ.visto[w][uid] = null; TJ_PEND = TJ_PEND.filter(x => !(x.w === w && x.uid === uid));
++    if (ASR_TODOS[uid]) { delete ASR_TODOS[uid].pres[w]; if (ASR_TODOS[uid].calc[w]) ASR_TODOS[uid].calc[w] = Object.assign({}, ASR_TODOS[uid].calc[w], { abierto: true }); } // la tarjeta sigue con lo guardado
+     $('asrMsg').className = 'msg ok'; $('asrMsg').textContent = 'ASR reabierto.'; asrPintar();
+   } catch (e) { $('asrMsg').className = 'msg err'; $('asrMsg').textContent = 'No se reabrió: ' + e.message; }
+ }
+@@ -3128,63 +3165,96 @@ function tjCumplida(t, sig) {
+   const e = sig.ejecucion || {}, f = e.fallos || {}, p = t.p || (t.id === 'turno' ? 'P7' : ''); // RF-108: asignada antes de que existiera P7
+   return num(e.trades) > 0 && f[p] != null ? (num(f[p]) ? 'No' : 'Sí') : '—';
+ }
+-async function asrAdm() {
+-  const act = semISO(hoyES());
++// RF-89 A: pantalla ASR. La tabla es el selector de persona; debajo, su historial.
++const asrRango = w => { const l = lunesDe(w), v = sumDias(l, 4); return (l.slice(5, 7) === v.slice(5, 7) ? l.slice(8, 10) : ddmmF(l)) + '–' + ddmmF(v); };
++// RF-89 E: marca de reset del historial. Las P salen de los trades de los días de la racha, solo las de RACHA_P.
++function resetMarca(r, trades) {
++  const P = [...new Set((trades || []).filter(t => r.dias.includes(t.fecha) && t.fuente !== 'Bot').flatMap(pregDe).filter(x => RACHA_P.includes(x)))].sort();
++  const fechas = r.desde.slice(5, 7) === r.fin.slice(5, 7) ? r.desde.slice(8, 10) + '–' + ddmmF(r.fin) : ddmmF(r.desde) + '–' + ddmmF(r.fin);
++  return 'Reset ' + fechas + (P.length ? ' · ' + P.join(', ') : '');
++}
++// Trades y meta/asr3 de la persona elegida, solo al elegirla y una vez por visita. Si fallan, historial sin marcas y sin error a la vista.
++async function asrDatos(uid) {
++  if (uid === vuid()) return ASR_DATOS[uid] = { trades: TRADES, resets: rachas().resets }; // la persona cargada: siempre al día, sin leer
++  if (ASR_DATOS[uid] !== undefined) return ASR_DATOS[uid];
++  ASR_DATOS[uid] = null; // cargando
+   try {
+-    if (!ASR_SEM) { const fin = [0, 6].includes(new Date(hoyES() + 'T12:00:00Z').getUTCDay()); ASR_SEM = fin || asrSem(hoyES()) < TJ_DESDE || Object.keys(await asrLeer(act)).length ? act : asrSem(hoyES()); }
+-    const w = ASR_SEM, sig = semISO(sumDias(lunesDe(w), 7)), [D, N] = await Promise.all([asrLeer(w), w < asrSem(hoyES()) ? asrLeer(sig) : {}]);
+-    if (w !== ASR_SEM) return; // se cambió de semana mientras cargaba
+-    ASR_D = D; ASR_N = N; asrPintar();
+-  } catch (e) { $('asrMsg').className = 'msg err'; $('asrMsg').textContent = 'No se pudo leer el ASR: ' + e.message; }
++    const meta = k => getDoc(doc(db, 'users', uid, 'meta', k)), [ts, a3, rs] = await Promise.all([getDocs(collection(db, 'users', uid, 'trades')), meta('asr3'), meta('reset')]);
++    const trades = ts.docs.map(d => Object.assign({ _id: d.id }, d.data()));
++    ASR_DATOS[uid] = { trades, resets: rachas({ trades, uid, asr3: a3.exists() ? a3.data() : {}, ov: rs.exists() ? rs.data() : {} }).resets }; // meta/reset: sus fechas a mano
++  } catch (e) { ASR_DATOS[uid] = { trades: [], resets: [] }; }
++  return ASR_DATOS[uid];
++}
++function asrDatosSel() { const uid = ASR_SEL; if (uid === vuid() || ASR_DATOS[uid] === undefined) asrDatos(uid).then(() => { if (VIEW === 'asr' && ASR_SEL === uid) asrPintar(); }); }
++async function asrPantalla() {
++  const seq = ++ASR_SEQ;
++  try {
++    if (IS_ADMIN && !RO() && !VA_USERS.length) await vaUsuarios();
++    ASR_GENTE = asrPersonas();
++    if (!ASR_GENTE.some(g => g.uid === ASR_SEL)) ASR_SEL = ASR_GENTE[0].uid; // al entrar sale Javier (o la única fila)
++    await Promise.all(ASR_GENTE.map(async g => { ASR_TODOS[g.uid] = await asrTodos(g.uid); }));
++    if (seq !== ASR_SEQ) return; // se cambió de persona o de semana mientras cargaba: no se pinta lo viejo
++    if (!ASR_SEM) { // la semana con que abre, como hoy
++      const act = semISO(hoyES()), fin = [0, 6].includes(new Date(hoyES() + 'T12:00:00Z').getUTCDay());
++      ASR_SEM = fin || asrSem(hoyES()) < TJ_DESDE || ASR_GENTE.some(g => ASR_TODOS[g.uid].pres[act]) ? act : asrSem(hoyES());
++    }
++    $('asrMsg').textContent = ''; asrPintar(); asrDatosSel();
++  } catch (e) { if (seq === ASR_SEQ) { $('asrMsg').className = 'msg err'; $('asrMsg').textContent = 'No se pudo leer el ASR: ' + e.message; } }
+ }
+ function asrPintar() {
+-  const w = ASR_SEM, vieja = w < asrSem(hoyES()), P = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'], G = asrGente();
+-  $('asrWk').textContent = semCorta(w);
++  const w = ASR_SEM; if (!w || !$('asrTb')) return;
++  const vieja = w < asrSem(hoyES());
++  $('asrWk').textContent = semCorta(w); $('asrRango').textContent = asrRango(w);
+   document.querySelector('[data-asrs="-7"]').disabled = w <= TJ_DESDE; document.querySelector('[data-asrs="7"]').disabled = w >= semISO(hoyES());
+-  $('asrTb').innerHTML = '<tr><th></th><th class="c">Trades</th><th class="c">Sin fallo</th><th class="c">Con fallo</th><th class="c">Sin ASR</th>' + P.map(p => '<th class="c">' + p + '</th>').join('') + '<th>Tarjeta</th>' + (vieja ? '<th>Cumplida</th>' : '') + '</tr>'
+-    + G.map(g => {
+-      const a = ASR_D[g.uid], t = tjDe(w, g.uid);
+-      if (!a) return '<tr><td><b>' + esc(g.nom) + '</b></td><td colspan="13" class="mut">Falta su ASR</td></tr>';
+-      const e = a.ejecucion || {}, f = e.fallos || {}, v = x => x == null ? '–' : num(x), cu = vieja ? tjCumplida(t, ASR_N[g.uid]) : '', ab = ASR_AB === g.uid;
+-      const L = t && !TJ.lista.some(x => x.id === t.id) ? TJ.lista.concat([t]) : TJ.lista;
+-      return '<tr><td><button type="button" class="link" data-asrab="' + esc(g.uid) + '" style="color:var(--text)">' + (ab ? '▾ ' : '▸ ') + esc(g.nom) + '</button></td><td class="c">' + v(e.trades) + '</td><td class="c pos">' + v(e.perfectas) + '</td><td class="c">' + v(e.con_fallo) + '</td><td class="c' + (num(e.sin_apuntar) ? ' r' : '') + '">' + v(e.sin_apuntar) + '</td>'
+-        + P.map(p => '<td class="c ' + (num(f[p]) ? 'f' : 'mut') + '">' + (p === 'P7' && f[p] == null ? '–' : num(f[p])) + '</td>').join('')
+-        + '<td>' + (vieja ? (t ? esc(t.texto) : '—') : '<select data-asrt="' + esc(g.uid) + '"><option value="">Elegí tarjeta…</option>' + L.map(x => '<option value="' + esc(x.id) + '"' + (t && t.id === x.id ? ' selected' : '') + '>' + (x.p ? esc(x.p) + ' · ' : '') + esc(x.texto) + '</option>').join('') + '<option value="__nueva"' + (ASR_NUEVO === g.uid ? ' selected' : '') + '>+ Nueva tarjeta…</option></select>') + '</td>'
++  $('asrTb').innerHTML = '<tr><th></th><th class="c">Trades</th><th class="c">Sin fallo</th><th class="c">Con fallo</th><th class="c">Sin ASR</th>' + ASR_P.map(p => '<th class="c">' + p + '</th>').join('') + '<th>Tarjeta</th>' + (vieja ? '<th>Cumplida</th>' : '') + '</tr>'
++    + ASR_GENTE.map(g => {
++      const T = ASR_TODOS[g.uid] || { calc: {}, pres: {} }, a = T.pres[w], ab = ASR_SEL === g.uid;
++      if (!a) return '<tr class="per' + (ab ? ' sel' : '') + '" data-asrper="' + esc(g.uid) + '"><td><b>' + (ab ? '▾ ' : '▸ ') + esc(g.nom) + '</b></td><td colspan="13" class="mut">Falta su ASR' + (g.uid === vuid() && !RO() && TJ_FALTAN.includes(w) ? ' &nbsp;<button type="button" class="link" data-asrpegar="1">Pegar ASR →</button>' : '') + '</td>' + (vieja ? '<td></td>' : '') + '</tr>';
++      const e = a.ejecucion || {}, f = e.fallos || {}, v = x => x == null ? '–' : num(x), t = tjCalc(T.calc, w, tjDe('2026-W52', g.uid));
++      const cu = vieja ? tjCumplida(t, T.pres[semISO(sumDias(lunesDe(w), 7))]) : '';
++      return '<tr class="per' + (ab ? ' sel' : '') + '" data-asrper="' + esc(g.uid) + '"><td><b>' + (ab ? '▾ ' : '▸ ') + esc(g.nom) + '</b></td><td class="c">' + v(e.trades) + '</td><td class="c pos">' + v(e.perfectas) + '</td><td class="c">' + v(e.con_fallo) + '</td><td class="c' + (num(e.sin_apuntar) ? ' r' : '') + '">' + v(e.sin_apuntar) + '</td>'
++        + ASR_P.map(p => '<td class="c ' + (num(f[p]) ? 'f' : 'mut') + '">' + (p === 'P7' && f[p] == null ? '–' : num(f[p])) + '</td>').join('')
++        + '<td class="tj">' + (t ? esc(t.texto) + (t.motivo ? '<span class="mot">' + esc(t.motivo) + '</span>' : '') : '—') + '</td>'
+         + (vieja ? '<td class="' + (cu === 'Sí' ? 'pos' : cu === 'No' ? 'neg' : 'mut') + '"><b>' + cu + '</b></td>' : '') + '</tr>'
+-        + (ab ? '<tr class="d"><td colspan="14">' + esc(a.conclusion || 'Sin conclusión en este ASR.') + (a.difs && a.difs.length ? '<div class="neg">No cuadra con sus trades: ' + esc(a.difs.join(', ')) + '</div>' : '') + (a._suyo && g.uid !== U.uid ? ' <button type="button" class="link" data-asrre="' + esc(g.uid) + '">Reabrir</button>' : '') + '</td></tr>' : '');
++        + (ab ? '<tr class="d"><td colspan="' + (vieja ? 15 : 14) + '"><div class="det">' + esc(a.conclusion || 'Sin conclusión en este ASR.')
++          + (a.decisiones ? '<div style="margin-top:6px"><b>Decisiones:</b> ' + esc(a.decisiones) + '</div>' : '')
++          + (a.difs && a.difs.length ? '<div class="neg" style="margin-top:6px">No cuadra con sus trades: ' + esc(a.difs.join(', ')) + '</div>' : '')
++          + (IS_ADMIN && !RO() && a._suyo && g.uid !== U.uid ? ' <button type="button" class="link" data-asrre="' + esc(g.uid) + '">Reabrir</button>' : '')
++          + '</div></td></tr>' : '');
+     }).join('');
+-  const n = G.find(g => g.uid === ASR_NUEVO);
+-  $('asrNv').innerHTML = n ? '<div class="row" style="margin-top:10px"><b>Nueva tarjeta para ' + esc(n.nom) + '</b><input id="asrNt" maxlength="' + TJ_MAX + '" placeholder="Texto corto" style="flex:1;min-width:180px"><select id="asrNp"><option value="">Sin P</option>' + ['P0'].concat(P).map(p => '<option>' + p + '</option>').join('') + '</select><button type="button" class="pri" id="asrNg">Guardar</button></div>' : '';
+-}
+-async function tjAsignar(uid, t, lista) {
+-  const w = ASR_SEM, v = t ? { id: t.id, texto: t.texto, p: t.p || '', at: Date.now() } : null;
+-  try {
+-    await setDoc(doc(db, 'config', 'tarjetas'), Object.assign({ asig: { [w]: { [uid]: v } } }, lista ? { lista } : {}), { merge: true });
+-    TJ.asig[w] = Object.assign({}, TJ.asig[w], { [uid]: v }); if (lista) TJ.lista = lista;
+-    ASR_NUEVO = ''; $('asrMsg').className = 'msg ok'; $('asrMsg').textContent = v ? 'Tarjeta guardada.' : 'Tarjeta quitada.';
+-    const g = asrGente().find(x => x.uid === uid); TJ_PEND = TJ_PEND.filter(x => !(x.w === w && x.uid === uid)); if (v) tjVisto(w, uid); else if (g) TJ_PEND.push({ w, uid, nom: g.nom });
+-  } catch (e) { $('asrMsg').className = 'msg err'; $('asrMsg').textContent = 'No se guardó: ' + e.message; }
+-  asrPintar();
++  asrHistPintar();
++}
++function asrHistPintar() {
++  const g = ASR_GENTE.find(x => x.uid === ASR_SEL); if (!g) { $('asrHist').innerHTML = ''; return; }
++  const T = ASR_TODOS[g.uid] || { calc: {}, pres: {} }, semanas = Object.keys(T.pres).sort(), ult = semanas[semanas.length - 1];
++  const datos = ASR_DATOS[g.uid], marcas = {};
++  if (datos) datos.resets.forEach(r => { const k = semISO(r.desde); (marcas[k] = marcas[k] || []).push(resetMarca(r, datos.trades)); });
++  const filas = semanas.filter(x => x < ult).reverse().map(w => {
++    const a = T.pres[w], e = a.ejecucion || {}, f = e.fallos || {}, t = tjCalc(T.calc, w, tjDe('2026-W52', g.uid));
++    const cu = tjCumplida(t, T.pres[semISO(sumDias(lunesDe(w), 7))]);
++    const fallo = ASR_P.filter(p => num(f[p])).map(p => p + (num(f[p]) > 1 ? ' ×' + num(f[p]) : '')).join(' · ') || '—';
++    return '<tr data-asrhist="' + w + '"' + (w === ASR_SEM ? ' class="act"' : '') + '><td><b>' + semCorta(w) + '</b> <span class="mut">' + asrRango(w) + '</span>'
++      + (marcas[w] ? '<span class="mot">' + marcas[w].map(m => '<span class="tag warn">' + esc(m) + '</span>').join(' ') + '</span>' : '') + '</td>'
++      + '<td class="c">' + (e.trades == null ? '–' : num(e.trades)) + '</td><td class="c">' + (e.con_fallo == null ? '–' : num(e.con_fallo)) + '</td><td>' + fallo + '</td>'
++      + '<td class="tj">' + (t ? esc(t.texto) + (t.motivo ? '<span class="mot">' + esc(t.motivo) + '</span>' : '') : '—') + '</td>'
++      + '<td class="' + (cu === 'Sí' ? 'pos' : cu === 'No' ? 'neg' : 'mut') + '"><b>' + cu + '</b></td></tr>';
++  }).join('');
++  $('asrHist').innerHTML = '<div class="sec"><h2>Historial · ' + esc(g.nom) + '</h2></div><div class="card tbl" style="padding:4px 16px">'
++    + (filas ? '<table id="histTb"><tr><th>Semana</th><th class="c">Trades</th><th class="c">Con fallo</th><th>Falló</th><th>Tarjeta</th><th>Cumplida</th></tr>' + filas + '</table>' : '<div class="empty">Sin semanas anteriores.</div>') + '</div>';
+ }
+ document.addEventListener('click', ev => {
+-  const el = ev.target.closest && ev.target.closest('button'); if (!el || !IS_ADMIN) return;
+-  if (el.dataset.asrir) { ASR_SEM = el.dataset.asrir; ASR_NUEVO = ''; ASR_AB = el.dataset.asruid; if (tjDe(ASR_SEM, ASR_AB) || asrVieja(ASR_SEM)) tjVisto(ASR_SEM, ASR_AB); return ir('admin'); }
+-  if (el.dataset.asrs) { ASR_SEM = semISO(sumDias(lunesDe(ASR_SEM), +el.dataset.asrs)); ASR_NUEVO = ASR_AB = $('asrMsg').textContent = ''; return asrAdm(); }
+-  if (el.dataset.asrab) { ASR_AB = ASR_AB === el.dataset.asrab ? '' : el.dataset.asrab; return asrPintar(); }
+-  if (el.dataset.asrre) return asrReabrir(el.dataset.asrre); // v56 · RF-128
+-  if (el.id === 'asrNg') {
+-    const texto = $('asrNt').value.trim().replace(/\s+/g, ' '), k = tjNorm(texto);
+-    if (k.length < 5) { $('asrMsg').className = 'msg err'; $('asrMsg').textContent = 'Escribí el texto de la tarjeta.'; return; }
+-    const ya = TJ.lista.find(x => tjNorm(x.texto) === k); if (ya) return tjAsignar(ASR_NUEVO, ya);
+-    const t = { id: k.replace(/ /g, '-') + '-' + Date.now().toString(36), texto, p: $('asrNp').value };
+-    return tjAsignar(ASR_NUEVO, t, TJ.lista.concat([t]));
++  const el = ev.target.closest && ev.target.closest('button,tr'); if (!el) return;
++  if (el.dataset.asrir) { if (!IS_ADMIN) return; ASR_SEM = el.dataset.asrir; ASR_SEL = el.dataset.asruid; tjVisto(ASR_SEM, ASR_SEL); return ir('asr'); } // RF-89 C
++  if (el.dataset.asrpegar) return asrVentana();
++  if (el.dataset.asrre) { if (IS_ADMIN && !RO()) asrReabrir(el.dataset.asrre); return; } // v56 · RF-128
++  if (el.dataset.asrs) {
++    if (VIEW !== 'asr' || !ASR_SEM) return;
++    if (+el.dataset.asrs < 0 && ASR_SEM <= TJ_DESDE) return;
++    if (+el.dataset.asrs > 0 && ASR_SEM >= semISO(hoyES())) return;
++    ASR_SEM = semISO(sumDias(lunesDe(ASR_SEM), +el.dataset.asrs)); $('asrMsg').textContent = ''; return asrPintar();
+   }
+-});
+-document.addEventListener('change', ev => {
+-  const s = ev.target; if (!IS_ADMIN || !s.dataset || !s.dataset.asrt) return;
+-  $('asrMsg').textContent = '';
+-  if (s.value === '__nueva') { ASR_NUEVO = s.dataset.asrt; asrPintar(); $('asrNt').focus(); return; }
+-  ASR_NUEVO = ''; tjAsignar(s.dataset.asrt, TJ.lista.find(x => x.id === s.value) || (s.value ? tjDe(ASR_SEM, s.dataset.asrt) : null));
++  if (el.dataset.asrhist) { ASR_SEM = el.dataset.asrhist; $('asrMsg').textContent = ''; asrPintar(); window.scrollTo(0, 0); return; }
++  if (el.dataset.asrper) { ASR_SEL = el.dataset.asrper; $('asrMsg').textContent = ''; asrPintar(); asrDatosSel(); }
+ });
+ // ---------- fin RF-115 ----------
+ 
+@@ -4169,8 +4239,6 @@ document.addEventListener('click', async ev => {
+   if (el.dataset.advres) return guardarPata(+el.dataset.advres, false);
+   if (el.id === 'frmCancel') { F_EDIT = null; F_PREG = false; F_ADV = null; nuevoForm(); ir('trades'); return; }
+   if (el.id === 'btnNuevoTr') return abrirForm(null);
+-  if (el.dataset.srreg) return abrirForm(null, el.dataset.srreg); // v55 · RF-125
+-  if (el.dataset.srno) return noOpere(el.dataset.srno);
+   if (el.id === 'asrPegar') return asrVentana(); // v56 · RF-128
+   if (el.dataset.ver) return verTrade(el.dataset.ver);
+   if (el.dataset.editr) { const o = $('trOv'); if (o) o.remove(); return abrirForm(el.dataset.editr); }
+diff --git a/tests/cuentaturno.test.mjs b/tests/cuentaturno.test.mjs
+index f608ee9..2fcd40b 100644
+--- a/tests/cuentaturno.test.mjs
++++ b/tests/cuentaturno.test.mjs
+@@ -7,7 +7,7 @@ import vm from 'node:vm';
+ const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+ const corta = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
+ const ctx = {}; vm.createContext(ctx);
+-vm.runInContext("var F={},F_ERR='',CUENTAS=[{id:'A',nombre:'Cuenta A'},{id:'B',nombre:'Cuenta B'}],esc=x=>x,num=v=>+v||0;" + corta('const P7_DESDE', 'const VENTANA_NY') + corta('const csRegla', '\n') + corta('function tjCumplida', '\nasync function asrAdm')
++vm.runInContext("var F={},F_ERR='',CUENTAS=[{id:'A',nombre:'Cuenta A'},{id:'B',nombre:'Cuenta B'}],esc=x=>x,num=v=>+v||0;" + corta('const P7_DESDE', 'const VENTANA_NY') + corta('const csRegla', '\n') + corta('function tjCumplida', '\n// RF-89 A: pantalla ASR')
+   + ';globalThis.X={set:f=>{F=f;return F;},turnoDe,rotTocaba,rotFuera,rotCuenta,aplicarRot,rotHtml,csRegla,tjCumplida};', ctx);
+ const X = ctx.X, D = '2026-12-28', J = x => JSON.parse(JSON.stringify(x));
+ const f = x => ({ fecha: D, cuenta: 'A', preguntas: [], plan: '', p0: 'Sí', rot: '', captura: null, turno: { fecha: D, cuenta: 'A', cuentas: ['A'] }, ...x });
+diff --git a/tests/pantallaasr.test.mjs b/tests/pantallaasr.test.mjs
+new file mode 100644
+index 0000000..d5dc89c
+--- /dev/null
++++ b/tests/pantallaasr.test.mjs
+@@ -0,0 +1,263 @@
++// RF-89 · pantalla ASR: la tarjeta sale sola (tjCalc), Decisiones, aviso, resets de otra persona y qué ve cada uno.
++// Carga el código REAL de index.html. Ejecutar: node --test tests/*.test.mjs
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import vm from 'node:vm';
++
++const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
++const corta = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, 'no encuentro «' + a + '»'); return src.slice(i, j); };
++const codigo = [corta('const num = ', '\n'), corta('const ddmmF = ', '\n'),
++corta('const RESET_DIAS', 'const RACHA_DESDE'), corta('const RACHA_DESDE', 'function resets()'),
++  corta('const TJ_DESDE', '// ---------- fin RF-115')].join('\n');
++const J = x => JSON.parse(JSON.stringify(x));
++
++function app(o = {}) {
++  const els = {}, handlers = [], ctx = {
++    console, hoyES: () => o.hoy || '2026-12-29', horaTz: () => '12:00', diaTz: d => d.toISOString().slice(0, 10),
++    U: { uid: 'uJ', displayName: 'Javier Paredes', email: 'franjaparedes90@gmail.com' }, IS_ADMIN: true,
++    RO: () => false, vuid: () => 'uJ', VU: null, VA_USERS: [], ALLOW: {}, TRADES: [], ASR3: {}, RESET_OV: {}, CHKS: {},
++    VIEW: 'asr', descansoHoy: () => false, resetEn: () => null, esc: x => String(x ?? ''),
++    SEED_ALLOW: { 'franjaparedes90@gmail.com': 'Javier', 'agustinpar92@gmail.com': 'José', 'pedropar0595@gmail.com': 'Pedro' },
++    esSesion: f => { const w = new Date(Date.parse(f)).getUTCDay(); return w > 0 && w < 6; },
++    $: id => els[id] || (els[id] = { innerHTML: '', textContent: '', className: '', disabled: false, focus() {}, addEventListener() {} }),
++    document: { addEventListener: (t, f) => handlers.push(f), querySelector: sel => els[sel] || (els[sel] = { disabled: false }),
++      createElement: () => ({}), body: { appendChild() {} } },
++    window: { scrollTo() {} }, db: {},
++    collection: (db, ...path) => ({ path }), doc: (db, ...path) => ({ path }),
++    getDocs: async () => ({ docs: [] }), getDoc: async () => ({ exists: () => false, data: () => ({}) }), setDoc: async () => {},
++    uref: (...path) => ({ path }), ucol: c => ({ path: ['users', ctx.vuid(), c] }),
++    ir: v => { ctx.VIEW = v; }, roNom: () => 'Pedro', vaUsuarios: async () => {},
++    ...o.ctx
++  };
++  vm.createContext(ctx);
++  vm.runInContext(codigo + ';globalThis.T={tjCalc,tjCumplida,tjPend,asrParse,avisoAsrHtml,asrPersonas,asrTodos,asrDatos,asrPantalla,asrPintar,rachas,asr3De,resetMarca,asrRango,semISO,lunesDe};', ctx);
++  ctx.els = els; ctx.handlers = handlers;
++  ctx.set = code => vm.runInContext(code, ctx);
++  return ctx;
++}
++const A = (t, sf, cf, f, x = {}) => ({ ejecucion: { trades: t, perfectas: sf, con_fallo: cf, sin_apuntar: 0,
++  fallos: { P0: 0, P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0, P7: 0, ...f } }, conclusion: 'Conclusión.', ...x });
++// Los datos inventados del mockup aprobado (W49–W53), que cuadran con la regla.
++const MOCK = {
++  javier: { '2026-W49': A(5, 3, 2, { P3: 2 }), '2026-W50': A(6, 4, 2, { P1: 1, P4: 1 }), '2026-W51': A(4, 3, 1, { P4: 1 }),
++    '2026-W52': A(5, 3, 2, { P2: 1, P3: 1 }), '2026-W53': A(6, 4, 2, { P3: 2 }) },
++  pedro: { '2026-W49': A(4, 2, 2, { P6: 2 }), '2026-W50': A(5, 3, 2, { P6: 1, P2: 1 }), '2026-W51': A(3, 3, 0, {}),
++    '2026-W52': A(5, 2, 3, { P6: 2, P3: 1 }), '2026-W53': A(5, 2, 3, { P3: 2, P6: 1 }) },
++  jose: { '2026-W49': A(3, 1, 2, { P7: 2 }), '2026-W50': A(2, 2, 0, {}), '2026-W51': A(4, 2, 2, { P1: 2 }),
++    '2026-W52': A(3, 2, 1, { P5: 1 }), '2026-W53': A(4, 3, 1, { P1: 1 }) }
++};
++const sig = (T, w) => T.semISO(new Date(Date.parse(T.lunesDe(w)) + 7 * 864e5).toISOString().slice(0, 10));
++
++test('1 · las 15 filas del mockup dan su tarjeta, motivo y «Cumplida»', () => {
++  const { T } = app();
++  const esperado = {
++    javier: [['P3', 'P3 ×2', 'Sí'], ['P1', 'P1 ×1 · empate', 'Sí'], ['P4', 'P4 ×1', 'Sí'], ['P2', 'P2 ×1 · empate', 'Sí'], ['P3', 'P3 ×2', '—']],
++    pedro: [['P6', 'P6 ×2', 'No'], ['P6', 'P6 ×1 · empate', 'Sí'], ['P6', 'sin fallos, sigue', 'No'], ['P6', 'P6 ×2', 'No'], ['P3', 'P3 ×2', '—']],
++    jose: [['P7', 'P7 ×2', 'Sí'], ['P7', 'sin fallos, sigue', 'Sí'], ['P1', 'P1 ×2', 'Sí'], ['P5', 'P5 ×1', 'Sí'], ['P1', 'P1 ×1', '—']]
++  };
++  for (const [uid, asrs] of Object.entries(MOCK)) Object.keys(asrs).sort().forEach((w, i) => {
++    const t = T.tjCalc(asrs, w);
++    assert.deepEqual([t.p, t.motivo, T.tjCumplida(t, asrs[sig(T, w)])], esperado[uid][i], uid + ' ' + w);
++    assert.ok(t.id && t.texto, uid + ' ' + w);
++  });
++  assert.equal(T.tjCalc(MOCK.pedro, '2026-W53').texto, 'Verificar los lotes antes de entrar');
++  assert.equal(T.tjCalc(MOCK.pedro, '2026-W49').texto, 'Registrar con capturas y comentario'); // P6 nueva
++});
++
++test('2 · empates: con la anterior, sin la anterior, las dos antes y la anterior sin ASR', () => {
++  const { T } = app(), a = f => A(4, 2, 2, f);
++  // la que también falló la semana inmediatamente anterior
++  assert.equal(T.tjCalc({ '2026-W52': a({ P4: 1 }), '2026-W53': a({ P2: 1, P4: 1 }) }, '2026-W53').p, 'P4');
++  // ninguna falló antes → la de número más bajo
++  assert.equal(T.tjCalc({ '2026-W52': a({ P1: 1 }), '2026-W53': a({ P2: 1, P4: 1 }) }, '2026-W53').p, 'P2');
++  // fallaron las dos la semana anterior → también la más baja
++  const dos = T.tjCalc({ '2026-W52': a({ P2: 1, P4: 1 }), '2026-W53': a({ P2: 1, P4: 1 }) }, '2026-W53');
++  assert.deepEqual([dos.p, dos.motivo], ['P2', 'P2 ×1 · empate']);
++  // la semana anterior no tiene ASR (aunque la de antes sí) → la más baja
++  assert.equal(T.tjCalc({ '2026-W51': a({ P4: 2 }), '2026-W53': a({ P2: 1, P4: 1 }) }, '2026-W53').p, 'P2');
++  // sin empate no dice «empate»
++  assert.equal(T.tjCalc({ '2026-W53': a({ P3: 2, P4: 1 }) }, '2026-W53').motivo, 'P3 ×2');
++});
++
++test('3 · sin fallos: una semana, dos seguidas, hueco en medio, sin anterior y cambio de año', () => {
++  const { T } = app(), a = f => A(3, 3, 0, f);
++  const una = T.tjCalc({ '2026-W52': a({ P3: 1 }), '2026-W53': a({}) }, '2026-W53');
++  assert.deepEqual([una.p, una.motivo], ['P3', 'sin fallos, sigue']);
++  assert.equal(T.tjCalc({ '2026-W51': a({ P3: 1 }), '2026-W52': a({}), '2026-W53': a({}) }, '2026-W53').p, 'P3'); // dos seguidas
++  assert.equal(T.tjCalc({ '2026-W51': a({ P5: 1 }), '2026-W53': a({}) }, '2026-W53').p, 'P5'); // una semana sin ASR en medio
++  assert.equal(T.tjCalc({ '2026-W53': a({}) }, '2026-W53'), null); // sin ninguna anterior: «—» y no sale la ventana
++  assert.equal(T.tjCalc({ '2026-W53': a({ P3: 2 }), '2027-W01': a({}) }, '2027-W01').p, 'P3'); // W53 → W01
++  assert.equal(T.tjCalc({}, '2026-W53'), null);
++});
++
++test('4 · W52 con y sin asig; W53 no mira un asig viejo; P6 sin lista guardada; P7=?', () => {
++  const { T } = app(), asig = { id: 'setup', texto: 'Entrar solo con setup válido', p: 'P1' };
++  const con = T.tjCalc({ '2026-W52': A(5, 3, 2, { P3: 2 }) }, '2026-W52', asig);
++  assert.deepEqual(J(con), { id: 'setup', texto: 'Entrar solo con setup válido', p: 'P1', motivo: '' }); // W52 manda lo asignado, sin motivo
++  assert.equal(T.tjCalc({ '2026-W52': A(5, 3, 2, { P3: 2 }) }, '2026-W52', null).p, 'P3'); // sin asig, sale sola
++  assert.equal(T.tjCalc({ '2026-W52': A(5, 3, 2, { P3: 2 }), '2026-W53': A(5, 4, 1, { P4: 1 }) }, '2026-W53', asig).p, 'P4');
++  // la lista guardada en Firestore puede no tener P6: el texto sale de TJ_SEED igual
++  assert.deepEqual(J(T.tjCalc({ '2026-W53': A(4, 2, 2, { P6: 2 }) }, '2026-W53')),
++    { id: 'registrar', texto: 'Registrar con capturas y comentario', p: 'P6', motivo: 'P6 ×2' });
++  // P7=? no suma como fallo ni rompe el cálculo
++  const sinP7 = A(4, 3, 1, { P3: 1 }); delete sinP7.ejecucion.fallos.P7;
++  assert.equal(T.tjCalc({ '2026-W53': sinP7 }, '2026-W53').p, 'P3');
++});
++
++test('5 · ASR reabierto: falta en la tabla, pero la tarjeta sigue con lo guardado', async () => {
++  const docs = [{ id: '2026-W52', data: () => ({ ...A(5, 3, 2, { P3: 2 }), abierto: true, _suyo: true }) },
++    { id: '2026-W53', data: () => A(3, 3, 0, {}) }];
++  const ctx = app({ ctx: { getDocs: async () => ({ docs }) } });
++  const t = await ctx.T.asrTodos('uP');
++  assert.equal(t.pres['2026-W52'], undefined); // en la tabla sale «Falta su ASR»
++  assert.equal(ctx.T.tjCalc(t.calc, '2026-W53').p, 'P3'); // sin fallos: sigue la del reabierto
++  assert.equal(ctx.T.tjCalc(t.calc, '2026-W52').p, 'P3');
++});
++
++const B = (o = {}) => { const v = { Semana: '2026-W53', Trades: 3, Perfectas: 1, 'Con fallo': 2, 'Sin apuntar': 0,
++  Fallos: 'P3=1, P6=1', 'Tarjeta cumplida': 'Sí', 'Conclusión': 'Bien.', ...o };
++  return ['RF-ASR v1', ...Object.entries(v).filter(x => x[1] !== null).map(x => x.join(': ')), 'FIN'].join('\n'); };
++const BD = dec => ['RF-ASR v1', 'Semana: 2026-W53', 'Trades: 3', 'Perfectas: 1', 'Con fallo: 2', 'Sin apuntar: 0',
++  'Fallos: P3=1, P6=1', 'Tarjeta cumplida: Sí', ...(dec === null ? [] : ['Decisiones: ' + dec]), 'Conclusión: Bien.', 'FIN'].join('\n');
++
++test('6 · Decisiones: con, sin, vacía, «ninguna», en varias líneas y repetida', () => {
++  const { T } = app(), p = txt => J(T.asrParse(txt));
++  assert.equal(p(BD('Bajar el riesgo a 0,8 %.')).d.decisiones, 'Bajar el riesgo a 0,8 %.');
++  assert.deepEqual(p(BD(null)).err, []); assert.equal(p(BD(null)).d.decisiones, ''); // los ASR sin la línea siguen valiendo
++  assert.equal(p(BD('')).d.decisiones, '');
++  assert.equal(p(BD('ninguna')).d.decisiones, ''); assert.equal(p(BD('Ninguna.')).d.decisiones, '');
++  assert.equal(p(BD('Primera decisión.\nSegunda decisión, con: dos puntos.')).d.decisiones,
++    'Primera decisión. Segunda decisión, con: dos puntos.');
++  assert.match(p(BD('Una.') + '').err.join('|'), /^$/);
++  const rep = BD('Una.').replace('Conclusión:', 'Decisiones: Otra.\nConclusión:');
++  assert.match(p(rep).err.join('|'), /Línea repetida: Decisiones/);
++  assert.equal(p(BD('x'.repeat(700))).d.decisiones.length, 600);
++  assert.deepEqual(p(B()).err, []);
++});
++
++test('7 · resets: rachas() sin argumentos como siempre; con datos de otro, los suyos; globales intactas', () => {
++  const ms = (f, h = '17:00') => Date.parse(f + 'T' + h + ':00+01:00');
++  const T3 = (fecha, P) => ({ fecha, rr: -1, plan: 'No', preguntas: P, registrado: ms(fecha), cuenta: 'A' });
++  const mios = [T3('2026-12-18', []), T3('2026-12-21', ['P3']), T3('2026-12-22', [])];
++  const dePedro = [T3('2026-12-16', ['P1']), T3('2026-12-17', []), T3('2026-12-18', [])];
++  const ctx = app({ ctx: { TRADES: mios, VU: 'uJ' } });
++  ctx.set("ASR3={'2026-12-22':{at:" + ms('2026-12-22', '18:30') + ",reset:true,motivo:'P3'}};globalThis.__asr3=ASR3;");
++  const antes = { trades: ctx.TRADES, asr3: ctx.__asr3, vu: ctx.VU };
++  const r = ctx.T.rachas();
++  assert.equal(r.resets.length, 1);
++  assert.deepEqual(J(r.resets[0].dias), ['2026-12-18', '2026-12-21', '2026-12-22']);
++  assert.equal(r.resets[0].desde, '2026-12-23'); assert.equal(r.resets[0].fin, '2026-12-25');
++  assert.equal(ctx.T.resetMarca(r.resets[0], mios), 'Reset 23–25/12 · P3');
++  const rp = ctx.T.rachas({ trades: dePedro, asr3: { '2026-12-18': { at: ms('2026-12-18', '18:30'), reset: true } }, uid: 'uP', ov: {} });
++  assert.equal(rp.resets.length, 1); assert.equal(rp.resets[0].desde, '2026-12-19');
++  assert.equal(ctx.T.resetMarca(rp.resets[0], dePedro), 'Reset 19–21/12 · P1');
++  ctx.set('globalThis.__asr3b=ASR3;');
++  assert.equal(ctx.TRADES, antes.trades); assert.equal(ctx.__asr3b, antes.asr3); assert.equal(ctx.VU, antes.vu);
++  // asr3De con otra persona: su meta/asr3 + lo que Javier corrió por él en config/tarjetas.asr3
++  ctx.set("TJ.asr3={'2026-12-18':{uP:{reset:true},uJ:{reset:false}}};");
++  assert.deepEqual(J(ctx.T.asr3De('uP', {})), { '2026-12-18': { reset: true } });
++  // marca que cruza de mes y P fuera de RACHA_P
++  assert.equal(ctx.T.resetMarca({ desde: '2026-12-30', fin: '2027-01-02', dias: ['2026-12-29'] },
++    [{ fecha: '2026-12-29', preguntas: ['P5', 'P7'] }]), 'Reset 30/12–02/01 · P5');
++  assert.equal(ctx.T.resetMarca({ desde: '2026-12-30', fin: '2027-01-02', dias: ['2026-12-29'] }, []), 'Reset 30/12–02/01');
++});
++
++test('8 · aviso: pendiente, revisado, propio y con «No cuadra»; Revisar abre la pantalla', () => {
++  const ctx = app();
++  assert.equal(ctx.T.tjPend('2026-W53', 'uP'), true);
++  assert.equal(ctx.T.tjPend('2026-W53', 'uJ'), false); // el propio no queda pendiente
++  ctx.set("TJ.visto={'2026-W53':{uP:123}};");
++  assert.equal(ctx.T.tjPend('2026-W53', 'uP'), false); // ya revisado
++  ctx.set(`TJ_OK=true;TJ_FALTAN=[];TJ_PEND=[{w:'2026-W53',uid:'uP',nom:'Pedro',difs:['P6 (ASR 1 · RF 2)'],
++    tj:{id:'lotes',texto:'Verificar los lotes antes de entrar',p:'P3',motivo:'P3 ×2'}}];`);
++  const h = ctx.T.avisoAsrHtml();
++  assert.match(h, /ASR W53 de Pedro listo\./);
++  assert.match(h, /No cuadra: P6 \(ASR 1 · RF 2\)\. Tarjeta: «Verificar los lotes antes de entrar» · P3 ×2/);
++  assert.match(h, /Revisar →/); assert.doesNotMatch(h, /Falta elegir|Elegir →/);
++  // tocar Revisar: abre ASR en esa semana con Pedro elegido y marca visto
++  const el = { dataset: { asrir: '2026-W53', asruid: 'uP' } };
++  ctx.handlers.forEach(f => f({ target: { closest: () => el } }));
++  assert.equal(ctx.VIEW, 'asr');
++  ctx.set('globalThis.__sel=ASR_SEL;globalThis.__sem=ASR_SEM;');
++  assert.equal(ctx.__sel, 'uP'); assert.equal(ctx.__sem, '2026-W53');
++});
++
++test('pantalla: Javier con Pedro elegido, historial con reset y semana pasada con Cumplida', () => {
++  const ctx = app();
++  const pedro = { ...MOCK.pedro, '2026-W53': { ...MOCK.pedro['2026-W53'], decisiones: 'Bajar el riesgo a 0,8 %.', difs: ['P6 (ASR 1 · RF 2)'], _suyo: true } };
++  ctx.set(`ASR_GENTE=[{uid:'uJ',nom:'Javier'},{uid:'uP',nom:'Pedro'},{uid:'uJo',nom:'José'}];
++    ASR_TODOS={uJ:{calc:${JSON.stringify(MOCK.javier)},pres:${JSON.stringify(MOCK.javier)}},
++      uP:{calc:${JSON.stringify(pedro)},pres:${JSON.stringify(pedro)}},
++      uJo:{calc:${JSON.stringify(MOCK.jose)},pres:${JSON.stringify(MOCK.jose)}}};
++    ASR_SEL='uP';ASR_SEM='2026-W53';
++    ASR_DATOS={uP:{trades:[{fecha:'2026-12-21',preguntas:['P3']}],resets:[{desde:'2026-12-23',fin:'2026-12-25',dias:['2026-12-21']}]}};`);
++  ctx.T.asrPintar();
++  const tb = ctx.els.asrTb.innerHTML, hist = ctx.els.asrHist.innerHTML;
++  assert.match(tb, /<th class="c">P0<\/th>/); // P0 nueva
++  assert.match(tb, /class="per sel" data-asrper="uP"/);
++  assert.match(tb, /Verificar los lotes antes de entrar<span class="mot">P3 ×2<\/span>/);
++  assert.match(tb, /<b>Decisiones:<\/b> Bajar el riesgo a 0,8 %\./);
++  assert.match(tb, /No cuadra con sus trades: P6 \(ASR 1 · RF 2\)/);
++  assert.match(tb, /data-asrre="uP">Reabrir/);
++  assert.doesNotMatch(tb, /<select|Elegí tarjeta|Nueva tarjeta/);
++  assert.match(hist, /Historial · Pedro/);
++  assert.match(hist, /Reset 23–25\/12 · P3/);
++  assert.match(hist, /data-asrhist="2026-W52"/);
++  assert.doesNotMatch(hist, /data-asrhist="2026-W53"/); // la última no se repite en el historial
++  // semana pasada: columna Cumplida
++  ctx.hoyES = () => '2027-01-04'; // ya es semana pasada
++  ctx.set("ASR_SEM='2026-W52';"); ctx.T.asrPintar();
++  assert.match(ctx.els.asrTb.innerHTML, /<th>Cumplida<\/th>/);
++  assert.match(ctx.els.asrHist.innerHTML, /class="act"/);
++  assert.equal(ctx.T.asrRango('2026-W53'), '28/12–01/01');
++  assert.equal(ctx.T.asrRango('2026-W50'), '07–11/12');
++});
++
++test('pantalla: falta el ASR propio (Pegar) y en Vista administrador no se pega ni se reabre', () => {
++  const ctx = app();
++  ctx.set(`ASR_GENTE=[{uid:'uJ',nom:'Javier'}];ASR_TODOS={uJ:{calc:{},pres:{}}};ASR_SEL='uJ';ASR_SEM='2026-W53';ASR_DATOS={uJ:{trades:[],resets:[]}};`);
++  ctx.T.asrPintar();
++  assert.match(ctx.els.asrTb.innerHTML, /Falta su ASR/);
++  assert.doesNotMatch(ctx.els.asrTb.innerHTML, /Pegar ASR/); // la semana todavía no terminó
++  ctx.set(`TJ_FALTAN=['2026-W53'];`); ctx.T.asrPintar();
++  assert.match(ctx.els.asrTb.innerHTML, /data-asrpegar="1">Pegar ASR →/);
++  assert.match(ctx.els.asrHist.innerHTML, /Sin semanas anteriores\./);
++  const ro = app({ ctx: { RO: () => true, vuid: () => 'uP' } });
++  ro.set(`ASR_GENTE=[{uid:'uP',nom:'Pedro'}];ASR_TODOS={uP:{calc:{},pres:{}}};ASR_SEL='uP';ASR_SEM='2026-W53';ASR_DATOS={uP:{trades:[],resets:[]}};`);
++  ro.T.asrPintar();
++  assert.match(ro.els.asrTb.innerHTML, /Falta su ASR/);
++  assert.doesNotMatch(ro.els.asrTb.innerHTML, /Pegar ASR|Reabrir/);
++});
++
++test('como Pedro: solo su fila y ninguna lectura que las reglas no le permiten', async () => {
++  const leidos = [];
++  const reglas = path => { // docs/firestore.rules: users/{uid}/** solo el dueño o el admin; allow y users, no
++    leidos.push(path.join('/'));
++    if (path[0] === 'allow' || (path[0] === 'users' && path.length === 1)) throw new Error('permission-denied');
++    if (path[0] === 'users' && path[1] !== 'uP') throw new Error('permission-denied');
++  };
++  const ctx = app({ ctx: {
++    U: { uid: 'uP', displayName: 'Pedro Paredes', email: 'pedropar0595@gmail.com' }, IS_ADMIN: false,
++    vuid: () => 'uP', VA_USERS: null, // si pasara por asrGente()/vaUsuarios(), esto revienta
++    getDocs: async ref => { reglas(ref.path); return { docs: [
++      { id: '2026-W52', data: () => MOCK.pedro['2026-W52'] }, { id: '2026-W53', data: () => MOCK.pedro['2026-W53'] }] }; },
++    getDoc: async ref => { reglas(ref.path); return { exists: () => false, data: () => ({}) }; }
++  } });
++  assert.deepEqual(J(ctx.T.asrPersonas()), [{ uid: 'uP', nom: 'Pedro' }]);
++  await ctx.T.asrPantalla();
++  assert.deepEqual(leidos, ['users/uP/asr']); // ni allow, ni users, ni los ASR de Javier o José
++  const tb = ctx.els.asrTb.innerHTML;
++  assert.match(tb, /Pedro/); assert.doesNotMatch(tb, /Javier|José|Reabrir/);
++  assert.match(ctx.els.asrHist.innerHTML, /Historial · Pedro/);
++  assert.match(ctx.els.asrHist.innerHTML, /data-asrhist="2026-W52"/);
++});
++
++test('resets: la persona cargada siempre al día; de otra se lee también su meta/reset', async () => {
++  const leidas = [], ctx = app({ ctx: { getDoc: async r => { leidas.push(r.path.join('/')); return { exists: () => false, data: () => ({}) }; } } });
++  assert.equal((await ctx.T.asrDatos('uJ')).trades.length, 0);
++  ctx.TRADES.push({ fecha: '2026-12-28', plan: 'Sí' });
++  assert.equal((await ctx.T.asrDatos('uJ')).trades.length, 1); assert.deepEqual(leidas, []);
++  await ctx.T.asrDatos('uP'); assert.deepEqual(leidas.sort(), ['users/uP/meta/asr3', 'users/uP/meta/reset']);
++  await ctx.T.asrDatos('uP'); assert.equal(leidas.length, 2); // una vez por visita
++});
+diff --git a/tests/registro.test.mjs b/tests/registro.test.mjs
+index 4f98d82..625fb3f 100644
+--- a/tests/registro.test.mjs
++++ b/tests/registro.test.mjs
+@@ -1,26 +1,18 @@
+-// RF-125 + RF-69 · v55 · días sin trades y trades sin completar. Carga el bloque REAL de index.html.
++// RF-69 · v55 · trades sin completar (v59: fuera «Trades sin registrar»). Carga el bloque REAL de index.html.
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { readFileSync } from 'node:fs';
+ import vm from 'node:vm';
+ const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+ const corta = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
+-const codigo = [corta('const num = ', '\n'), corta('const sumDias = ', '\n'), corta('const SR_DESDE', 'function registroHtml')].join('\n');
++const codigo = [corta('const num = ', '\n'), corta('const sumDias = ', '\n'), corta('const diaCerrado', 'const avRacha')].join('\n');
+ function app(hoy, hora, o = {}) {
+-  const ctx = { hoyES: () => hoy, horaTz: () => hora, RACHA_HORA: '17:30', CUENTAS: o.cuentas || [{ estado: 'Activa' }], TRADES: o.trades || [], CHKS: o.chks || {}, resetEn: o.reset || (() => null),
++  const ctx = { esc: x => String(x), hoyES: () => hoy, horaTz: () => hora, RACHA_HORA: '17:30', CUENTAS: o.cuentas || [{ estado: 'Activa' }], TRADES: o.trades || [], CHKS: o.chks || {}, resetEn: o.reset || (() => null),
+     esSesion: f => { const w = new Date(f).getUTCDay(); return w > 0 && w < 6 && f !== '2027-01-01'; } };
+-  vm.createContext(ctx); vm.runInContext(codigo + ';globalThis.T={sinRegistrar,sinCompletar};', ctx);
+-  return { dias: ctx.T.sinRegistrar().join(), inc: ctx.T.sinCompletar().map(t => t.num).join() };
++  vm.createContext(ctx); vm.runInContext(codigo + ';globalThis.T={sinCompletar,registroHtml};', ctx);
++  return { html: ctx.T.registroHtml(), inc: ctx.T.sinCompletar().map(t => t.num).join() };
+ }
+-test('sin registrar: hoy desde las 17:30, sin mirar antes del 28/12', () => {
+-  assert.equal(app('2026-12-27', '20:00').dias, ''); assert.equal(app('2026-12-28', '17:29').dias, ''); assert.equal(app('2026-12-28', '17:30').dias, '2026-12-28');
+-});
+-test('sin registrar: ni fines de semana, ni festivos, ni reset, ni «No operé»; un trade de bot no vale', () => {
+-  assert.equal(app('2027-01-05', '10:00').dias, '2026-12-28,2026-12-29,2026-12-30,2026-12-31,2027-01-04');
+-  const o = { chks: { '2026-12-28': { noOpere: true } }, trades: [{ fecha: '2026-12-29' }, { fecha: '2026-12-30', fuente: 'Bot' }], reset: f => f === '2026-12-31' ? {} : null };
+-  assert.equal(app('2027-01-01', '20:00', o).dias, '2026-12-30');
+-  assert.equal(app('2026-12-30', '10:00', { cuentas: [{ estado: 'Quemada' }] }).dias, '');
+-});
++test('un día sin trades no avisa nada', () => { assert.equal(app('2027-01-05', '18:00').html, ''); });
+ test('sin completar: registro rápido de días cerrados, en orden', () => {
+   const t = (n, fecha, x) => ({ num: n, fecha, rapido: true, ...x });
+   const trades = [t(86, '2026-12-23'), t(63, '2026-12-11'), t(85, '2026-12-22', { completo: true }), t(87, '2026-12-28')];

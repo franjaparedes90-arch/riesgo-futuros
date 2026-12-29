@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const corta = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext("var F={},F_ERR='',CUENTAS=[{id:'A',nombre:'Cuenta A'},{id:'B',nombre:'Cuenta B'}],esc=x=>x,num=v=>+v||0;" + corta('const P7_DESDE', 'const VENTANA_NY') + corta('const csRegla', '\n') + corta('function tjCumplida', '\nasync function asrAdm')
+vm.runInContext("var F={},F_ERR='',CUENTAS=[{id:'A',nombre:'Cuenta A'},{id:'B',nombre:'Cuenta B'}],esc=x=>x,num=v=>+v||0;" + corta('const P7_DESDE', 'const VENTANA_NY') + corta('const csRegla', '\n') + corta('function tjCumplida', '\n// RF-89 A: pantalla ASR')
   + ';globalThis.X={set:f=>{F=f;return F;},turnoDe,rotTocaba,rotFuera,rotCuenta,aplicarRot,rotHtml,csRegla,tjCumplida};', ctx);
 const X = ctx.X, D = '2026-12-28', J = x => JSON.parse(JSON.stringify(x));
 const f = x => ({ fecha: D, cuenta: 'A', preguntas: [], plan: '', p0: 'Sí', rot: '', captura: null, turno: { fecha: D, cuenta: 'A', cuentas: ['A'] }, ...x });

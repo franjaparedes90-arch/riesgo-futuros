@@ -4,6 +4,16 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v59 · RF-89 + RF-125 · Pantalla ASR y fuera «Trades sin registrar» (29/12/2026)
+Mockup aprobado: `Mockups/2026-12-29_RF-89_pantalla-asr.html`. Código de Muse (torre-ux, PR 29), revisado y corregido por Claude.
+- «ASR» en ANÁLISIS, para los tres. La tabla sale de Ajustes · Admin, suma P0 y es el selector de persona; debajo, el historial con marca de reset. Pedro, José y la Vista administrador ven solo una fila y no leen nada de los demás (`asrPersonas`).
+- La tarjeta sale sola (`tjCalc`, no se guarda): P más repetida; empate, la que falló la semana anterior o la de número más bajo; sin fallos, sigue. P6 nueva: «Registrar con capturas y comentario». En W52 manda la puesta a mano (`config/tarjetas.asig`); desde W53, `asig` no se mira. Un ASR reabierto conserva su tarjeta.
+- Pegar ASR: línea «Decisiones:» opcional (`decisiones`, 600 caracteres). Las skills se cambian después de esta versión.
+- Resets de otra persona: `rachas(dat)` con sus trades, `meta/asr3` y `meta/reset`; sin argumentos, igual que antes.
+- Corregido en la revisión: los resets propios se calculan siempre con lo último; «Pegar ASR →» solo si a esa semana le toca.
+- RF-125: fuera el aviso «Trades sin registrar» y «No operé» (Javier): un día sin registro rápido es un día no operado. Los `checklists/{fecha}.noOpere` guardados quedan, sin uso. «Trades sin completar» sigue.
+- Sin cambio de reglas de Firestore. Archivos: index.html, tests/pantallaasr.test.mjs (nuevo), tests/registro.test.mjs, tests/cuentaturno.test.mjs. Diff: Claude outputs/RF-89_v59_diff.txt. Navegador con Firebase simulado y datos reales.
+
 ## v58 · RF-127 + RF-119 · Tarjetas de Cuentas y lo que se cobra en un retiro (29/12/2026)
 Mockup aprobado: `Mockups/2026-12-29_RF-127_RF-119_tarjetas-cuentas.html`. Código de Muse (torre-ux, PR 27), revisado y corregido por Claude.
 - Tarjeta (`tarjeta`): fase · situación, Progress, Margin to Max DD y una sola etiqueta (inactividad › payout › último retiro › puede cobrar › objetivo alcanzado). Pasada y Quemada, sin barras.
