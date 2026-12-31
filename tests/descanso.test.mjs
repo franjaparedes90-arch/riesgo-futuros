@@ -60,7 +60,7 @@ test('línea de descanso (sábado y festivo)', () => {
   assert.match(s.descansoHtml(), /Sábado · descanso — hoy no se opera.*Próxima sesión: lun 14\/12/);
   const m = app('2027-01-18', 'NY');
   assert.match(m.descansoHtml(), /Lun 18\/01 · festivo EE\. UU\. \(MLK\) — hoy no se opera.*Próxima sesión: mar 19\/01/);
-  assert.equal(app('2027-01-18', 'LND').descansoHoy(), false);
+  assert.equal(app('2026-11-26', 'LND').descansoHoy(), false); // festivo de NY con LND abierta (desde 2027, LND en pausa: RF-132)
   assert.equal(app('2026-12-10', 'NY').descansoHoy(), false);
 });
 

@@ -4,6 +4,13 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v61 · RF-132 · Londres en pausa (31/12/2026)
+Decisión de Javier: desde el 01/01/2027 no se opera LND hasta tener más datos (20 trades reales entre los tres, WR 25 %, −9,0R; NY +18,5R). Mientras, BT de Londres y ver la parte algorítmica; se revisa en el cierre de Q1 (26/03/2027). Mockup aprobado: `Mockups/2026-12-31_RF-132_londres-en-pausa.html`.
+- `LND_PAUSA` (fecha de inicio; '' = se vuelve a operar), `enPausaLnd`, `lndPausa`, `lndPausaHtml`. En horario LND (antes de las 13:00) no salen la checklist, la tarjeta de riesgo ni las demás cuentas. Los avisos siguen. Finde y cierres completos: modo descanso, como antes.
+- Sin registro rápido en ese horario: se carga desde Trades → «+ Nuevo trade». El trade LND se guarda con plan = No y P5 (`lndPausa: true`), y al editarlo no se puede quitar. Cuenta para la estadística (solo P1 la quita).
+- La ventana de la tarjeta de la semana sale con NY (`descansoHoy`).
+- Archivos: index.html, tests/lndpausa.test.mjs (nuevo), tests/descanso.test.mjs (el caso de LND abierta en festivo pasa a una fecha de 2026). Diff: Claude outputs/RF-132_v61_diff.txt. Navegador con Firebase simulado: LND, NY, finde, 31/12, celular y oscuro.
+
 ## v60 · RF-116 + RF-74 · Columnas de Monte Carlo y normas que mandan (31/12/2026)
 Cierre de trimestre (RF-52). Mockup aprobado: `Mockups/2026-12-29_RF-116_RF-74_monte-carlo-columnas.html`. Código de Muse (torre-ux, PR 26), revisado y corregido por Claude; hecho sobre la v57 y pasado a la v59.1 (un solo choque, en `ir()`).
 - RF-116: ⚙ en Challenge › Monte Carlo. Management fija; de entrada, las cinco de siempre; nuevas: Cost per funded, Days to pass, P(≥1 funded) y Max burns in a row. Se recuerdan por usuario en `meta/prefs.mcCols`; se atenúan con menos de 50 trades. Cost per funded = precio medio de compra de esa firma y tamaño (sin resets) × cuentas cerradas ÷ pasadas.
