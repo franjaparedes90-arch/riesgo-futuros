@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RF-116 + RF-74 · Mockup Risk engine › Challenge</title>
+<style>
+:root{color-scheme:light;--bg:#d4e5fa;--card:#eaf3ff;--card-2:#fff;--line:#c5d8f1;--line-2:#a8c3e8;--text:#12223b;--text-2:#36506f;--muted:#5a6f90;--pos:#0e8a5c;--sel:#185FA5;--warn:#7a5200;--warn-bg:#fdf1d6;--warn-line:#e6c272;--mono:ui-monospace,Menlo,Consolas,monospace}
+html[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--card:#111a2e;--card-2:#0d1528;--line:#1f2b45;--line-2:#2c3d61;--text:#dbe4f3;--text-2:#a9b7cf;--muted:#7d8aa5;--pos:#22c55e;--sel:#2563eb;--warn:#fcd34d;--warn-bg:#3a2a10;--warn-line:#8a6418}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,'Segoe UI',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 16px 60px}
+.mockbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:12px;color:var(--muted)}
+.mockbar b{color:var(--text);font-size:13px;margin-right:4px}
+.mockbar button{padding:4px 10px;font-size:12px}
+.mockbar button.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.row{display:flex;align-items:center}.mut{color:var(--muted)}
+button{font:600 13px Inter,system-ui,sans-serif;color:var(--text);background:var(--card-2);border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.tab.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.chips{display:inline-flex;gap:4px}.chip{padding:3px 9px;font-size:12px;border-radius:99px}
+.chip.on{background:var(--sel);border-color:var(--sel);color:#fff}
+input,select{background:var(--card-2);color:var(--text);border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;font:14px Inter,sans-serif;max-width:100%}
+.pill{font:600 11px var(--mono);background:var(--card-2);border:1px solid var(--line-2);border-radius:99px;padding:3px 9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.hlp{width:17px;height:17px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:var(--card-2);color:var(--text-2);font-size:11px;line-height:1;cursor:pointer;flex:none}
+.hlpTx{font-size:12px;margin:6px 0 0;padding:7px 10px;border-left:2px solid var(--line-2);background:var(--card-2);border-radius:0 6px 6px 0;color:var(--text-2);max-width:720px}
+.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);border-radius:8px}
+.tbl{overflow-x:auto}
+table.re{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.re th,table.re td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.re th{font-weight:500;color:var(--muted)}
+table.re th:first-child,table.re td:first-child{text-align:left;position:sticky;left:0;background:var(--card);padding-right:12px;z-index:1}
+table.re th.poca{color:color-mix(in srgb,var(--muted) 45%,var(--card))}table.re .iz{text-align:left;padding-left:14px}
+table.re tr.win td{background:rgba(14,138,92,.14);color:var(--pos);font-weight:600}
+table.re tr.win td:first-child{background:linear-gradient(rgba(14,138,92,.14),rgba(14,138,92,.14)),var(--card)}
+#mcCols{position:absolute;right:0;top:26px;z-index:5;width:270px;max-width:calc(100vw - 32px);background:var(--card-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;color:var(--text)}
+#mcCols label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+#mcCols label.no{cursor:default;color:var(--muted)}
+#mcCols label span:last-child{margin-left:auto;font:11px var(--mono);color:var(--muted)}
+.selwrap{position:relative;display:inline-flex;gap:6px;align-items:center}
+#g{font-size:13px}
+@media(max-width:700px){.wrap{padding:10px 10px 50px}.card{padding:12px 10px}}
+</style></head><body>
+<div class="wrap">
+<div class="mockbar"><b>RF-116 + RF-74 · mockup</b><span>datos inventados</span>
+<button type="button" data-est="1">1 · Al entrar</button><button type="button" data-est="2">2 · ⚙ abierto</button><button type="button" data-est="3">3 · Nueve columnas</button><button type="button" data-est="4">4 · Pocos trades</button><button type="button" data-est="5">5 · Otra firma</button><button type="button" data-est="6">6 · «?» abierto</button>
+<button type="button" id="tema" style="margin-left:auto">Oscuro</button></div>
+
+<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+<div class="row" style="gap:6px"><button type="button" class="tab on">Challenge</button><button type="button" class="tab">Funded</button></div>
+<div class="row" style="gap:6px"><span class="mut" style="font-size:12px">Sesión</span><select><option>NY</option><option>LND</option><option>Todas</option></select><span class="pill" id="pill">Manda: Monte Carlo</span><button type="button">⬇ CSV</button></div>
+</div>
+
+<div class="card">
+<div class="row mut" style="font-size:12px;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+<div class="chips"><button type="button" class="chip on">Monte Carlo</button><button type="button" class="chip">Paralelo</button><button type="button" class="chip">Encadenada</button></div>
+<select id="reChN"><option>1 cuenta</option><option>2 cuentas</option><option>3 cuentas</option><option selected>4 cuentas</option><option>5 cuentas</option></select>
+<select id="reChF"><optgroup label="Lucid">
+<option value="50">Lucid 25K · 50 %</option>
+<option value="40" selected>Lucid 25K · 40 %</option>
+</optgroup></select>
+<span>Riesgo <input id="reChR" type="number" min="1" step="1" value="250" style="width:76px"> $</span>
+<span>· 10.000 secuencias</span>
+<span class="selwrap"><button type="button" class="hlp" id="q" aria-expanded="false">?</button><button type="button" class="hlp" id="g" title="Elegir columnas" aria-label="Elegir columnas" aria-expanded="false">⚙</button><span id="mcCols" hidden></span></span>
+</div>
+<div class="mut hlpTx" id="hlpCh" hidden>Baraja los días reales (los trades de cada día van juntos y en su orden) y simula 10.000 secuencias con la rotación real: cada trade va a la cuenta en turno, TP o BE se queda y SL pasa el turno. Usa las normas de las fichas: objetivo, MLL trailing EOD y consistencia. <b>Pass rate</b> es la media de cuentas pasadas sobre cerradas, y <b>P10–P90</b> el rango donde cae en 8 de cada 10 secuencias. <b>Beats current</b> es el % de secuencias en que esa gestión pasa más cuentas que la vigente, jugando las mismas secuencias; un empate cuenta como media. Manda si llega al 80 %. <b>Avg P / B / O</b>: cuentas pasadas / quemadas / abiertas al final, de media por secuencia. <b>Trades to pass</b>: media redondeada de trades de las cuentas que pasaron.<br>
+<b>Cost per funded</b>: $ en challenges por cada cuenta fondeada: precio medio de tus compras de esa firma y tamaño × cuentas cerradas ÷ pasadas.<br>
+<b>Days to pass</b>: días operados, de media, de las cuentas que pasan.<br>
+<b>P(≥1 funded)</b>: % de secuencias con al menos una fondeada.<br>
+<b>Max burns in a row</b>: quemadas seguidas en la peor racha, de media por secuencia.<br>
+<b>Cabecera atenuada</b>: todavía hay menos de 50 trades reales; el número se ve, pero aún no es fiable.<br>
+Decide siempre con tu configuración real: tus challenges en rotación y las normas que más se repiten entre ellas (si empatan, la compra más reciente). Los selectores son solo para probar.</div>
+<div class="tbl"><table class="re" id="t"></table></div>
+<div class="warn" id="aviso" hidden style="margin:10px 0 0;padding:5px 10px;font-size:12px"></div>
+<div style="margin-top:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px"><div class="row" style="font-size:13px;gap:6px"><b>Decisión</b><span class="mut" style="font-size:12px">(ya existe, resumida; no cambia)</span></div><div class="tbl"><table class="re" id="dec"></table></div></div>
+<div class="mut" style="font-size:11px;margin-top:6px" id="pie"></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// Columnas Monte Carlo: def = visible al entrar (las de hoy) · min = trades reales mínimos (50 en todas)
+const C=[
+ {k:'rate',n:'Pass rate',def:1,min:50},{k:'p1090',n:'P10–P90',def:1,min:50},{k:'avg',n:'Avg P / B / O',def:1,min:50},
+ {k:'beats',n:'Beats current',def:1,min:50},{k:'ttp',n:'Trades to pass',def:1,min:50},
+ {k:'cpf',n:'Cost per funded',min:50},{k:'dtp',n:'Days to pass',min:50},
+ {k:'p1f',n:'P(≥1 funded)',min:50},{k:'mbr',n:'Max burns in a row',min:50}];
+// Datos inventados pero posibles. vig = vigente. Dos juegos: firma 40 % (real) y 50 % (prueba).
+const R40=[
+ ['1,5R fijo',1,'62 %','48–74 %','2,6 / 1,6 / 0,8','—','17','162 $','6,4','97 %','1,2'],
+ ['2R fijo',0,'58 %','43–71 %','2,4 / 1,8 / 0,8','41 %','13','175 $','4,9','95 %','1,3'],
+ ['1R fijo',0,'55 %','40–68 %','2,3 / 1,9 / 0,8','33 %','24','183 $','8,7','94 %','1,4'],
+ ['1,5R + BE 1R',0,'52 %','37–66 %','2,2 / 2,0 / 0,8','29 %','19','191 $','7,1','92 %','1,5'],
+ ['2R + BE 1R',0,'47 %','32–61 %','2,0 / 2,3 / 0,7','18 %','16','215 $','6,0','89 %','1,7']];
+const R50=[
+ ['1,5R fijo',1,'66 %','52–78 %','2,8 / 1,4 / 0,8','—','17','150 $','6,4','98 %','1,1'],
+ ['2R fijo',0,'62 %','47–75 %','2,6 / 1,6 / 0,8','43 %','13','162 $','4,9','97 %','1,2'],
+ ['1R fijo',0,'59 %','44–72 %','2,5 / 1,7 / 0,8','35 %','24','168 $','8,7','96 %','1,3'],
+ ['1,5R + BE 1R',0,'56 %','41–70 %','2,4 / 1,8 / 0,8','31 %','19','175 $','7,1','94 %','1,4'],
+ ['2R + BE 1R',0,'51 %','36–65 %','2,2 / 2,0 / 0,8','20 %','16','191 $','6,0','91 %','1,5']];
+let on=C.map(c=>!!c.def), trades=128, firma='40';
+function render(){
+ const R=firma==='40'?R40:R50;
+ $('t').innerHTML='<tr><th>Management</th>'+C.map((c,i)=>on[i]?'<th class="'+(c.min&&trades<c.min?'poca':'')+'">'+c.n+'</th>':'').join('')+'</tr>'
+  +R.map(r=>'<tr><td>'+r[0]+(r[1]?' <span class="mut">· vigente</span>':'')+'</td>'+C.map((c,i)=>on[i]?'<td>'+r[i+2]+'</td>':'').join('')+'</tr>').join('');
+ $('mcCols').innerHTML='<label class="no"><input type="checkbox" checked disabled><span>Management</span><span>fija</span></label>'
+  +C.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(on[i]?' checked':'')+'><span>'+c.n+'</span><span>'+(c.min&&trades<c.min?trades+' / '+c.min:'✓')+'</span></label>').join('');
+ $('pie').textContent=trades+' trades reales · '+(trades<50?12:41)+' días barajados · comisión media −0,04R/trade descontada';
+ $('pill').textContent=trades<50?'Informativo · real '+trades+'/50 · manda regla v7':'Manda: Monte Carlo';
+ $('dec').innerHTML='<tr><th></th><th>Trades</th><th class="iz">Vigente</th><th class="iz">Mejor candidata</th><th class="iz">Beats current</th><th class="iz">Resultado</th></tr><tr><td><b>General</b></td><td>'+trades+' / 50'+(trades<50?'':' ✓')+'</td><td class="iz"><b>1,5R fijo</b></td><td class="iz">2R fijo</td><td class="iz">'+R[1][5]+'</td><td class="iz">'+(trades<50?'informativo':'<b>se mantiene</b>')+'</td></tr>';
+ const prueba=firma!=='40';
+ $('reChF').style.cssText=prueba?'border-color:var(--warn-line);box-shadow:0 0 0 1px var(--warn-line)':'';
+ $('aviso').hidden=!prueba;
+ if(prueba)$('aviso').textContent='Prueba con Lucid 25K · 50 % · no cambia la vigente (decide la configuración real: 4 cuentas · 40 %)';
+}
+function estado(n){
+ on=C.map(c=>!!c.def); trades=128; firma='40'; $('reChF').value='40';
+ $('mcCols').hidden=true; $('hlpCh').hidden=true; $('g').setAttribute('aria-expanded','false'); $('q').setAttribute('aria-expanded','false');
+ if(n===2){$('mcCols').hidden=false;$('g').setAttribute('aria-expanded','true');}
+ if(n===3)on=C.map(()=>true);
+ if(n===4){on=C.map(()=>true);trades=32;}
+ if(n===5){firma='50';$('reChF').value='50';}
+ if(n===6){$('hlpCh').hidden=false;$('q').setAttribute('aria-expanded','true');}
+ document.querySelectorAll('[data-est]').forEach(b=>b.classList.toggle('on',+b.dataset.est===n));
+ render();
+}
+document.querySelectorAll('[data-est]').forEach(b=>b.onclick=()=>estado(+b.dataset.est));
+$('g').onclick=e=>{e.stopPropagation();const p=$('mcCols');p.hidden=!p.hidden;$('g').setAttribute('aria-expanded',String(!p.hidden));};
+$('q').onclick=()=>{const p=$('hlpCh');p.hidden=!p.hidden;$('q').setAttribute('aria-expanded',String(!p.hidden));};
+document.addEventListener('click',e=>{if(!$('mcCols').hidden&&!e.target.closest('#mcCols,#g')){$('mcCols').hidden=true;$('g').setAttribute('aria-expanded','false');}});
+$('mcCols').addEventListener('change',e=>{on[+e.target.dataset.i]=e.target.checked;render();});
+$('reChF').onchange=e=>{firma=e.target.value;render();};
+$('tema').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'';$('tema').textContent=d?'Claro':'Oscuro';};
+const q=new URLSearchParams(location.search);
+if(q.get('tema')==='oscuro')$('tema').click();
+estado(Math.min(6,Math.max(1,+q.get('estado')||1)));
+</script></body></html>

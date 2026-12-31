@@ -9,7 +9,10 @@ const lin = a => { const i = src.indexOf('\n' + a); assert.ok(i >= 0, a); return
 const bloque = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
 
 const HOY = '2026-12-29'; // martes
-const ctx = { console };
+// Reloj fijo en HOY: con el real, la prueba 3 fallaba desde el 30/12 (daba el día por cerrado)
+const RD = Date, AHORA = RD.parse(HOY + 'T15:00:00Z');
+class FD extends RD { constructor(...a) { a.length ? super(...a) : super(AHORA); } static now() { return AHORA; } }
+const ctx = { console, Date: FD };
 vm.createContext(ctx);
 vm.runInContext(`
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };

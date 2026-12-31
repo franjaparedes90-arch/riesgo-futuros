@@ -4,6 +4,14 @@ El más reciente primero. Una entrada por RF: qué, por qué, archivos, versión
 
 ---
 
+## v60 · RF-116 + RF-74 · Columnas de Monte Carlo y normas que mandan (31/12/2026)
+Cierre de trimestre (RF-52). Mockup aprobado: `Mockups/2026-12-29_RF-116_RF-74_monte-carlo-columnas.html`. Código de Muse (torre-ux, PR 26), revisado y corregido por Claude; hecho sobre la v57 y pasado a la v59.1 (un solo choque, en `ir()`).
+- RF-116: ⚙ en Challenge › Monte Carlo. Management fija; de entrada, las cinco de siempre; nuevas: Cost per funded, Days to pass, P(≥1 funded) y Max burns in a row. Se recuerdan por usuario en `meta/prefs.mcCols`; se atenúan con menos de 50 trades. Cost per funded = precio medio de compra de esa firma y tamaño (sin resets) × cuentas cerradas ÷ pasadas.
+- RF-74: `reChReal()` usa las normas que más se repiten entre las challenges en rotación; empate, la compra más reciente. Fuera la consistencia más restrictiva de todas.
+- Vigente sin cambio: el 31/12 hay 3 challenges en rotación, las tres Lucid 25K al 40 %.
+- Prueba arreglada: `tarjetacuentas.test.mjs` usaba el reloj real y fallaba desde el 30/12; ahora va con la fecha fija. No era un fallo de la app.
+- Archivos: index.html, tests/mccolumnas.test.mjs (nuevo), tests/tarjetacuentas.test.mjs. Diff: Claude outputs/RF-116_RF-74_v60_diff.txt. Navegador con Firebase simulado y datos inventados: 1440, 1240 y 390, claro y oscuro; Monte Carlo, Paralelo y Encadenada dan lo mismo que la v59.1.
+
 ## v59.1 · RF-89 · Decisiones guardadas como lista (29/12/2026)
 Visto en vivo al publicar la v59: los ASR de Javier los escribe su skill con `decisiones` = lista de { decision, desde, motivo, segmento }, y salía «[object Object]». `asrDec()` lee las dos formas. Archivos: index.html, tests/pantallaasr.test.mjs. Diff: Claude outputs/RF-89_v59.1_diff.txt.
 
